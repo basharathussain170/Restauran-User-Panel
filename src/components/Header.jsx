@@ -1,23 +1,24 @@
 import { useState } from 'react'
-
+import { NavLink } from 'react-router-dom'
+ 
 const navItems = [
-  'HOME',
-  'MENU',
-  'CATERING',
-  'BOOK A TABLE',
-  'ORDER ONLINE',
-  'GALLERY',
-  'BLOGS',
-  'CONTACT US',
-  'ABOUT US',
+  { label: 'HOME', to: '/' },
+  { label: 'MENU', to: '/menu' },
+  { label: 'CATERING', to: '/catering' },
+  { label: 'BOOK A TABLE', to: '/book-a-table' },
+  { label: 'ORDER ONLINE', to: '/order-online' },
+  { label: 'GALLERY', to: '/gallery' },
+  { label: 'BLOGS', to: '/blogs' },
+  { label: 'CONTACT US', to: '/contact-us' },
+  { label: 'ABOUT US', to: '/about-us' },
 ]
-
+ 
 function Header() {
   const [mobileOpen, setMobileOpen] = useState(false)
   return (
     <header className="fixed top-0 left-0 right-0 z-50 bg-header text-white">
       <div className="relative flex items-center justify-between px-4 md:px-8 py-3">
-        <a href="#home" className="flex flex-col shrink-0">
+        <NavLink to="/" className="flex flex-col shrink-0" onClick={() => setMobileOpen(false)}>
           <span className="text-lg md:text-xl font-bold tracking-widest uppercase">
             THE SECOND WIFE
           </span>
@@ -25,7 +26,7 @@ function Header() {
           <span className="inline-block mt-1 px-2 py-0.5 bg-yellow-400 text-black text-[0.65rem] tracking-widest uppercase font-semibold w-fit">
             AUTHENTIC INDIAN FOOD
           </span>
-        </a>
+        </NavLink>
         <button
           className="lg:hidden p-2 text-white"
           onClick={() => setMobileOpen(!mobileOpen)}
@@ -41,13 +42,19 @@ function Header() {
         </button>
         <nav className={`${mobileOpen ? 'flex' : 'hidden'} lg:flex absolute lg:relative top-full left-0 right-0 lg:top-auto bg-header flex-col lg:flex-row items-center gap-1 mx-0 lg:mx-4 flex-1 justify-center py-4 lg:py-0`}>
           {navItems.map((item, i) => (
-            <span key={item} className="flex items-center">
-              <a
-                href={item === 'HOME' ? '#home' : `#${item.toLowerCase().replace(/\s/g, '-')}`}
-                className="text-white/95 no-underline text-xs font-semibold tracking-wider uppercase py-2 px-2 hover:text-white transition-colors"
+            <span key={item.to} className="flex items-center">
+              <NavLink
+                to={item.to}
+                onClick={() => setMobileOpen(false)}
+                className={({ isActive }) =>
+                  [
+                    'text-white/95 no-underline text-xs font-semibold tracking-wider uppercase py-2 px-2 hover:text-white transition-colors',
+                    isActive ? 'text-white' : '',
+                  ].join(' ')
+                }
               >
-                {item}
-              </a>
+                {item.label}
+              </NavLink>
               {i < navItems.length - 1 && (
                 <span className="text-white/50 text-xs mx-1">|</span>
               )}
@@ -67,5 +74,7 @@ function Header() {
     </header>
   )
 }
-
+ 
 export default Header
+ 
+ 
