@@ -18,6 +18,8 @@ module.exports = {
       fontFamily: {
         serif: ['Cormorant Garamond', 'Georgia', 'serif'],
         sans: ['Montserrat', 'system-ui', 'sans-serif'],
+         cinzel: ["Cinzel", "serif"],
+          sans: ["Playfair Display", "serif"],
       },
     },
   },

@@ -26,3 +26,22 @@
   -ms-overflow-style: none;
   scrollbar-width: none;
 }
+
+/* ===== HIDE VERTICAL SCROLLBAR (BUT KEEP SCROLL) ===== */
+
+/* Chrome, Edge, Safari */
+html::-webkit-scrollbar,
+body::-webkit-scrollbar {
+  display: none;
+}
+
+/* Firefox */
+html,
+body {
+  scrollbar-width: none;
+}
+
+/* Old Edge / IE */
+body {
+  -ms-overflow-style: none;
+}
