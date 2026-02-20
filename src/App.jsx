@@ -1,6 +1,7 @@
 import Header from './components/Header'
 import Footer from './components/Footer'
 import { Route, Routes } from 'react-router-dom'
+import { useLocation } from "react-router-dom";
  
 import HomePage from './pages/HomePage'
 import MenuPage from './pages/MenuPage'
@@ -11,8 +12,23 @@ import GalleryPage from './pages/GalleryPage'
 import BlogsPage from './pages/BlogsPage'
 import ContactUsPage from './pages/ContactUsPage'
 import AboutUsPage from './pages/AboutUsPage'
+import Login from './pages/Login'
+import ForgetPassword from './pages/Forgetpassword'
+import Register from './pages/Register'
  
 function App() {
+  const location = useLocation();
+  const hideFooterRoutes = [
+  "/menu",
+  "/catering",
+  "/book-a-table",
+  "/gallery",
+  "/blogs",
+  "/login",
+  "/forget-password",
+  "/register",
+  "/order-online",
+];
   return (
     <div className="min-h-screen flex flex-col">
       <Header />
@@ -27,9 +43,12 @@ function App() {
           <Route path="/blogs" element={<BlogsPage />} />
           <Route path="/contact-us" element={<ContactUsPage />} />
           <Route path="/about-us" element={<AboutUsPage />} />
+          <Route path="/login" element={<Login/>} />  
+          <Route path="/forget-password" element={<ForgetPassword/>} /> 
+          <Route path='/register' element={<Register/>} />
         </Routes>
       </main>
-      <Footer />
+       {!hideFooterRoutes.includes(location.pathname) && <Footer />}
     </div>
   )
 }

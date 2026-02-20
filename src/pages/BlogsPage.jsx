@@ -31,12 +31,12 @@ export default function BlogsPage() {
   return (
     <section className="w-full bg-[#efefef] py-[50px] px-[15px] min-h-[60vh]">
       
-      {/* ⭐ HEADING */}
+      {/*  HEADING */}
       <h2 className="text-center text-[20px] font-semibold text-[#c87400] mb-8">
         The Second Wife's Featured Blogs
       </h2>
 
-      {/* ⭐ LOADER (LIKE ORIGINAL SITE) */}
+      {/*  LOADER (LIKE ORIGINAL SITE) */}
       {loading && (
         <div className="flex justify-center items-center mt-10">
           <div className="bg-black rounded-lg p-5">
@@ -45,7 +45,7 @@ export default function BlogsPage() {
         </div>
       )}
 
-      {/* ⭐ BLOGS */}
+      {/*  BLOGS */}
       {!loading && blogs.length > 0 && (
         <div className="max-w-6xl mx-auto grid md:grid-cols-2 gap-6">
           {blogs.map((blog) => (
@@ -79,7 +79,7 @@ export default function BlogsPage() {
         </div>
       )}
 
-      {/* ⭐ NO BLOGS FOUND */}
+      {/*  NO BLOGS FOUND */}
       {!loading && blogs.length === 0 && (
         <p className="text-center text-gray-500 mt-6">
           No Blogs Found
