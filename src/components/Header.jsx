@@ -21,6 +21,9 @@ function Header() {
   return (
     <header className="fixed top-0 left-0 right-0 z-50 bg-header text-white">
       <div className="relative flex items-center justify-between px-4 md:px-8 py-3">
+<<<<<<< HEAD
+        {/* <NavLink to="/" className="flex flex-col shrink-0" onClick={() => setMobileOpen(false)}>
+=======
         
         {/* LOGO */}
         <NavLink
@@ -28,6 +31,7 @@ function Header() {
           className="flex flex-col shrink-0"
           onClick={() => setMobileOpen(false)}
         >
+>>>>>>> b6be9771b777c7181bc7ba17264ce68e778cccd7
           <span className="text-lg md:text-xl font-bold tracking-widest uppercase">
             THE SECOND WIFE
           </span>
@@ -39,9 +43,13 @@ function Header() {
           <span className="inline-block mt-1 px-2 py-0.5 bg-yellow-400 text-black text-[0.65rem] tracking-widest uppercase font-semibold w-fit">
             AUTHENTIC INDIAN FOOD
           </span>
+<<<<<<< HEAD
+        </NavLink> */}
+=======
         </NavLink>
 
         {/* MOBILE MENU ICON */}
+>>>>>>> b6be9771b777c7181bc7ba17264ce68e778cccd7
         <button
           className="lg:hidden p-2 text-white"
           onClick={() => setMobileOpen(!mobileOpen)}
@@ -67,9 +75,16 @@ function Header() {
                 to={item.to}
                 onClick={() => setMobileOpen(false)}
                 className={({ isActive }) =>
+<<<<<<< HEAD
+                  [
+                    'text-white/95 no-underline text-sm font-cinzel font-bold tracking-wider uppercase py-2 px-2 hover:text-white transition-colors',
+                    isActive ? 'text-white' : '',
+                  ].join(' ')
+=======
                   `text-white/95 text-xs font-semibold tracking-wider uppercase py-2 px-2 transition ${
                     isActive ? "text-white" : "hover:text-white"
                   }`
+>>>>>>> b6be9771b777c7181bc7ba17264ce68e778cccd7
                 }
               >
                 {item.label}
