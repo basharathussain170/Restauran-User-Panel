@@ -23,6 +23,7 @@ export default function GalleryPage() {
   const [pageLoading, setPageLoading] = useState(true); // full loader
   const [gallery, setGallery] = useState([]);
   const [imagesLoaded, setImagesLoaded] = useState({}); // shimmer control
+  const [lightboxImg, setLightboxImg] = useState(null); // fullscreen image
 
   useEffect(() => {
     setTimeout(() => {
@@ -41,36 +42,73 @@ export default function GalleryPage() {
   }
 
   return (
-    <section className="w-full px-[15px] py-[70px]">
-      <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-[15px]">
-        {gallery.map((item) => (
-          <div
-            key={item.id}
-            className="aspect-square rounded-xl overflow-hidden relative group"
-          >
-            {/* ⭐ SHIMMER UNTIL IMAGE LOAD */}
-            {!imagesLoaded[item.id] && (
-              <div className="absolute inset-0 bg-gray-200 animate-pulse"></div>
-            )}
+    <>
+      <section className="w-full mt-10 px-[15px] py-[70px]">
+        <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-[15px]">
+          {gallery.map((item) => (
+            <div
+              key={item.id}
+              role="button"
+              tabIndex={0}
+              onClick={() => setLightboxImg(item.img)}
+              onKeyDown={(e) => e.key === "Enter" && setLightboxImg(item.img)}
+              className="aspect-square rounded-xl overflow-hidden relative group cursor-pointer focus:outline-none focus:ring-2 focus:ring-orange-500 focus:ring-offset-2"
+            >
+              {/* ⭐ SHIMMER UNTIL IMAGE LOAD */}
+              {!imagesLoaded[item.id] && (
+                <div className="absolute inset-0 bg-gray-200 animate-pulse"></div>
+              )}
 
-            <img
-              src={item.img}
-              alt="restaurant-gallery"
-              loading="lazy"
-              onLoad={() =>
-                setImagesLoaded((prev) => ({
-                  ...prev,
-                  [item.id]: true,
-                }))
-              }
-              className={`
-                w-full h-full object-cover
-                ${imagesLoaded[item.id] ? "opacity-100" : "opacity-0"}
-              `}
-            />
-          </div>
-        ))}
-      </div>
-    </section>
+              <img
+                src={item.img}
+                alt="restaurant-gallery"
+                loading="lazy"
+                onLoad={() =>
+                  setImagesLoaded((prev) => ({
+                    ...prev,
+                    [item.id]: true,
+                  }))
+                }
+                className={`
+                  w-full h-full object-cover
+                  ${imagesLoaded[item.id] ? "opacity-100" : "opacity-0"}
+                `}
+              />
+            </div>
+          ))}
+        </div>
+      </section>
+
+      {/* Fullscreen lightbox with close (X) */}
+      {lightboxImg && (
+        <div
+          className="fixed inset-0 z-[100] flex items-center justify-center bg-black/90 p-4"
+          onClick={() => setLightboxImg(null)}
+          role="dialog"
+          aria-modal="true"
+          aria-label="Image fullscreen view"
+        >
+          <button
+            type="button"
+            onClick={(e) => {
+              e.stopPropagation();
+              setLightboxImg(null);
+            }}
+            className="absolute top-4 right-4 z-10 w-10 h-10 flex items-center justify-center rounded-full bg-white/10 text-white hover:bg-white/20 transition focus:outline-none focus:ring-2 focus:ring-white"
+            aria-label="Close"
+          >
+            <svg className="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M6 18L18 6M6 6l12 12" />
+            </svg>
+          </button>
+          <img
+            src={lightboxImg}
+            alt="Gallery fullscreen"
+            className="max-w-full max-h-[90vh] w-auto h-auto object-contain rounded"
+            onClick={(e) => e.stopPropagation()}
+          />
+        </div>
+      )}
+    </>
   );
 }
