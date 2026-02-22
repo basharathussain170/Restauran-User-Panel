@@ -41,10 +41,11 @@ function App() {
   "/register",
   "/order-online",
 ];
+
   return (
     <div className="min-h-screen flex flex-col">
       <Header isScrolled={isScrolled} />
-      <main className={`transition-[padding] duration-300 ${isScrolled ? "pt-24 sm:pt-28 md:pt-36 lg:pt-16" : "pt-24 sm:pt-28 md:pt-36 lg:pt-52"}`}>
+      <main className="transition-[padding] duration-300 pt-0 mt-10">
         <Routes>
           <Route path="/" element={<HomePage />} />
           <Route path="/menu" element={<MenuPage />} />
