@@ -1,36 +1,45 @@
 import { useState } from "react";
+import { useNavigate } from "react-router-dom";
+import { DayPicker } from "react-day-picker";
+import "react-day-picker/dist/style.css";
+import bookTableImg from "../assets/book_table_img.svg";
 
 export default function BookTablePage() {
 
   const [openPeopleModal, setOpenPeopleModal] = useState(false);
   const [people, setPeople] = useState("");
 
+  const [openDateModal, setOpenDateModal] = useState(false);
+  const [date, setDate] = useState("");
+
+  const [openTimeModal, setOpenTimeModal] = useState(false);
+  const [time, setTime] = useState("");
+
+  const [showLoginPopup, setShowLoginPopup] = useState(false);
+
+  const navigate = useNavigate();
+
   return (
     <>
-      {/* ===== MAIN SECTION ===== */}
       <section className="max-w-6xl mx-auto px-4 md:px-8 py-14">
 
-        {/* TITLE */}
         <div className="text-center mb-10">
           <h1 className="text-3xl md:text-4xl tracking-widest font-medium border-y inline-block py-2">
             BOOK A TABLE
           </h1>
         </div>
 
-        {/* CARD */}
         <div className="border border-orange-400 rounded-2xl p-6 md:p-10 bg-neutral-100">
           <div className="grid grid-cols-1 md:grid-cols-2 gap-10 items-center">
 
-            {/* ===== LEFT IMAGE (HIDDEN ON MOBILE) ===== */}
             <div className="hidden md:block">
               <img
-                src="/images/reservation.jpg"
+                src={bookTableImg}
                 alt="reservation"
-                className="w-full h-full object-cover rounded-md"
+                className="w-full h-full object-contain rounded-md"
               />
             </div>
 
-            {/* ===== RIGHT FORM ===== */}
             <div>
               <h2 className="text-2xl md:text-3xl tracking-wide mb-6 text-center md:text-left">
                 MAKE A RESERVATION
@@ -42,8 +51,11 @@ export default function BookTablePage() {
                 <div>
                   <label className="block mb-1 text-sm">Date to come</label>
                   <input
-                    type="date"
-                    className="w-full bg-gray-200 rounded-lg px-4 py-3 outline-none"
+                    readOnly
+                    value={date}
+                    onClick={() => setOpenDateModal(true)}
+                    placeholder="Select Date"
+                    className="w-full bg-gray-200 rounded-lg px-4 py-3 outline-none cursor-pointer"
                   />
                 </div>
 
@@ -51,8 +63,11 @@ export default function BookTablePage() {
                 <div>
                   <label className="block mb-1 text-sm">Time to come</label>
                   <input
-                    type="time"
-                    className="w-full bg-gray-200 rounded-lg px-4 py-3 outline-none"
+                    readOnly
+                    value={time}
+                    onClick={() => setOpenTimeModal(true)}
+                    placeholder="Select Time"
+                    className="w-full bg-gray-200 rounded-lg px-4 py-3 outline-none cursor-pointer"
                   />
                 </div>
 
@@ -81,9 +96,9 @@ export default function BookTablePage() {
                   />
                 </div>
 
-                {/* BUTTON */}
                 <button
                   type="button"
+                  onClick={() => setShowLoginPopup(true)}
                   className="w-full bg-orange-600 hover:bg-orange-700 text-white font-semibold py-3 rounded-xl mt-4 transition"
                 >
                   CHECK AVAILABILITY
@@ -96,11 +111,22 @@ export default function BookTablePage() {
         </div>
       </section>
 
-      {/* ===== PEOPLE MODAL ===== */}
+      {openDateModal && (
+        <DateModal setOpen={setOpenDateModal} setDate={setDate} />
+      )}
+
+      {openTimeModal && (
+        <TimeModal setOpen={setOpenTimeModal} setTime={setTime} />
+      )}
+
       {openPeopleModal && (
-        <PeopleModal
-          setOpen={setOpenPeopleModal}
-          setPeople={setPeople}
+        <PeopleModal setOpen={setOpenPeopleModal} setPeople={setPeople} />
+      )}
+
+      {showLoginPopup && (
+        <LoginRequiredModal
+          setOpen={setShowLoginPopup}
+          onOk={() => navigate("/login")}
         />
       )}
     </>
@@ -109,7 +135,125 @@ export default function BookTablePage() {
 
 
 /* =====================================
-   PEOPLE MODAL COMPONENT
+   DATE MODAL
+===================================== */
+
+function DateModal({ setOpen, setDate }) {
+
+  const [selected, setSelected] = useState();
+
+  return (
+    <div className="fixed inset-0 bg-black/40 flex items-center justify-center z-50">
+      <div className="bg-white rounded-3xl p-8 w-[90%] max-w-[420px] shadow-xl">
+
+        <h2 className="text-center text-lg tracking-wide mb-6">
+          SELECT DATE
+        </h2>
+
+        <DayPicker
+          mode="single"
+          selected={selected}
+          onSelect={setSelected}
+          className="mx-auto"
+        />
+
+        <div className="flex justify-between mt-8">
+          <button
+            onClick={() => setOpen(false)}
+            className="px-5 py-2 bg-gray-200 rounded-lg"
+          >
+            CANCEL
+          </button>
+
+          <button
+            onClick={() => {
+              if (selected)
+                setDate(
+                  selected.toLocaleDateString("en-GB", {
+                    day: "2-digit",
+                    month: "short",
+                    year: "numeric",
+                  })
+                );
+              setOpen(false);
+            }}
+            className="px-5 py-2 bg-orange-600 text-white rounded-lg"
+          >
+            SUBMIT
+          </button>
+        </div>
+
+      </div>
+    </div>
+  );
+}
+
+
+/* =====================================
+   TIME MODAL
+===================================== */
+
+function TimeModal({ setOpen, setTime }) {
+
+  const times = [
+    "10:00 AM","10:30 AM","11:00 AM","11:30 AM",
+    "12:00 PM","12:30 PM","01:00 PM","01:30 PM",
+    "02:00 PM","02:30 PM","03:00 PM","03:30 PM",
+    "04:00 PM","04:30 PM","05:00 PM","05:30 PM",
+    "06:00 PM","06:30 PM","07:00 PM","07:30 PM",
+    "08:00 PM","08:30 PM","09:00 PM","09:30 PM"
+  ];
+
+  const [selectedTime, setSelectedTime] = useState("");
+
+  return (
+    <div className="fixed inset-0 bg-black/40 flex items-center justify-center z-50">
+      <div className="bg-white rounded-3xl p-8 w-[90%] max-w-[420px] shadow-xl">
+
+        <h2 className="text-center text-lg tracking-wide mb-6">
+          SELECT TIME
+        </h2>
+
+        <div className="grid grid-cols-3 gap-3 max-h-[300px] overflow-y-auto">
+          {times.map((t) => (
+            <button
+              key={t}
+              onClick={() => setSelectedTime(t)}
+              className={`rounded-lg py-2 text-sm ${
+                selectedTime===t
+                  ? "bg-orange-600 text-white"
+                  : "bg-gray-200 hover:bg-orange-200"
+              }`}
+            >
+              {t}
+            </button>
+          ))}
+        </div>
+
+        <div className="flex justify-between mt-8">
+          <button onClick={() => setOpen(false)} className="px-5 py-2 bg-gray-200 rounded-lg">
+            CANCEL
+          </button>
+
+          <button
+            onClick={()=>{
+              setTime(selectedTime);
+              setOpen(false);
+            }}
+            className="px-5 py-2 bg-orange-600 text-white rounded-lg"
+          >
+            SUBMIT
+          </button>
+        </div>
+
+      </div>
+    </div>
+  );
+}
+
+
+/* =====================================
+   PEOPLE MODAL
 ===================================== */
 
 function PeopleModal({ setOpen, setPeople }) {
@@ -118,14 +262,12 @@ function PeopleModal({ setOpen, setPeople }) {
 
   return (
     <div className="fixed inset-0 bg-black/40 flex items-center justify-center z-50">
-
       <div className="bg-white rounded-3xl p-8 w-[90%] max-w-[420px] shadow-xl">
 
         <h2 className="text-center text-lg tracking-wide mb-6">
           NUMBER OF PEOPLE
         </h2>
 
-        {/* GRID */}
         <div className="grid grid-cols-4 gap-3">
           {peopleList.map((num) => (
             <button
@@ -138,22 +280,51 @@ function PeopleModal({ setOpen, setPeople }) {
           ))}
         </div>
 
-        {/* FOOTER */}
         <div className="flex justify-between mt-8">
-          <button
-            onClick={() => setOpen(false)}
-            className="px-5 py-2 bg-gray-200 rounded-lg"
-          >
+          <button onClick={() => setOpen(false)} className="px-5 py-2 bg-gray-200 rounded-lg">
             CANCEL
           </button>
 
-          <button
-            onClick={() => setOpen(false)}
-            className="px-5 py-2 bg-orange-600 text-white rounded-lg"
-          >
+          <button onClick={() => setOpen(false)} className="px-5 py-2 bg-orange-600 text-white rounded-lg">
             SUBMIT
           </button>
         </div>
+
+      </div>
+    </div>
+  );
+}
+
+
+/* =====================================
+   LOGIN REQUIRED MODAL ⭐
+===================================== */
+
+function LoginRequiredModal({ setOpen, onOk }) {
+  return (
+    <div className="fixed inset-0 bg-black/40 flex items-center justify-center z-50">
+
+      <div className="bg-white rounded-3xl p-8 w-[90%] max-w-[360px] shadow-xl text-center">
+
+        <div className="text-red-500 text-2xl mb-2">⚠️</div>
+
+        <h2 className="text-lg font-semibold mb-2">
+          YOU ARE NOT LOGGED IN
+        </h2>
+
+        <p className="text-sm text-gray-600 mb-6">
+          Please login to use this feature
+        </p>
+
+        <button
+          onClick={() => {
+            setOpen(false);
+            onOk();
+          }}
+          className="w-full bg-orange-600 hover:bg-orange-700 text-white py-3 rounded-xl"
+        >
+          OK
+        </button>
 
       </div>
     </div>

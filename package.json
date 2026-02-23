@@ -12,7 +12,11 @@
   "dependencies": {
     "@fontsource/cinzel": "^5.2.8",
     "@fontsource/sansita": "^5.2.8",
+    "date-fns": "^4.1.0",
     "react": "^18.2.0",
+    "react-calendar": "^6.0.0",
+    "react-datepicker": "^9.1.0",
+    "react-day-picker": "^9.13.2",
     "react-dom": "^18.2.0",
     "react-icons": "^5.5.0",
     "react-router-dom": "^7.13.0"

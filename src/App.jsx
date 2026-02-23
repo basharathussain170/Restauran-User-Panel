@@ -25,27 +25,34 @@ function App() {
 
   useEffect(() => {
     const handleScroll = () => setIsScrolled(window.scrollY > SCROLL_THRESHOLD);
-    handleScroll(); // initial check
+    handleScroll();
     window.addEventListener("scroll", handleScroll, { passive: true });
     return () => window.removeEventListener("scroll", handleScroll);
   }, []);
 
   const hideFooterRoutes = [
-  "/menu",
-  "/catering",
-  "/book-a-table",
-  "/gallery",
-  "/blogs",
-  "/login",
-  "/forget-password",
-  "/register",
-  "/order-online",
-];
+    "/menu",
+    "/catering",
+    "/book-a-table",
+    "/gallery",
+    "/blogs",
+    "/login",
+    "/forget-password",
+    "/register",
+    "/order-online",
+  ];
 
   return (
     <div className="min-h-screen flex flex-col">
       <Header isScrolled={isScrolled} />
-      <main className="transition-[padding] duration-300 pt-0 mt-10">
+
+      <main
+        className={`transition-[padding] duration-300 ${
+          isScrolled
+            ? "pt-20 sm:pt-24 md:pt-28 lg:pt-28"
+            : "pt-24 sm:pt-28 md:pt-28 lg:pt-36"
+        }`}
+      >
         <Routes>
           <Route path="/" element={<HomePage />} />
           <Route path="/menu" element={<MenuPage />} />
@@ -61,11 +68,10 @@ function App() {
           <Route path='/register' element={<Register/>} />
         </Routes>
       </main>
-       {!hideFooterRoutes.includes(location.pathname) && <Footer />}
+
+      {!hideFooterRoutes.includes(location.pathname) && <Footer />}
     </div>
   )
 }
  
 export default App
- 
- 
