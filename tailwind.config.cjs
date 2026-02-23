@@ -25,7 +25,7 @@ module.exports = {
         // playfair: ["Playfair Display", "serif"],
         // cinzel: ["Cinzel", "serif"],
         // sansita: ["Sansita", "sans-serif"],
-        sans: ["Sansita", "sans-serif"], // default tailwind font
+        sansita: ["Sansita", "sans-serif"], // default tailwind font
         cinzel: ["Cinzel", "serif"],
       },
     },

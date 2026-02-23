@@ -10,6 +10,8 @@
     "clean": "rimraf dist node_modules/.vite"
   },
   "dependencies": {
+    "@fontsource/cinzel": "^5.2.8",
+    "@fontsource/sansita": "^5.2.8",
     "react": "^18.2.0",
     "react-dom": "^18.2.0",
     "react-icons": "^5.5.0",
