@@ -1,6 +1,6 @@
 import Hero from "../components/Hero";
 import FeaturesSection from "../components/FeaturesSection";
-import AboutSection from "../components/AboutSection";
+// import AboutSection from "../components/AboutSection";
 import OrderOnlineSection from "../components/OrderOnlineSection";
 import Reservation from "../components/Reservation";
 import FeaturedDishesh from "../components/FeaturedDishesh";
