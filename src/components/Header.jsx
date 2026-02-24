@@ -34,9 +34,7 @@ function Header({ isScrolled = false }) {
   }, [mobileOpen]);
 
   return (
-    <header
-      className="fixed  top-0 left-0 right-0 z-50 text-white transition-all duration-300 bg-[#DA8700]"
-    >
+    <header className="fixed  top-0 left-0 right-0 z-50 text-white transition-all duration-300 bg-[#DA8700]">
       {/* Desktop: expanded = stacked (logo top, nav bottom); compact = single row */}
       <div
         className={`relative flex flex-col transition-all duration-300 ${
@@ -122,10 +120,8 @@ function Header({ isScrolled = false }) {
                 <NavLink
                   to={item.to}
                   className={({ isActive }) =>
-                    `text-white/95 text-lg font-semibold tracking-wider uppercase py-2 px-1 transition border-b-2 border-transparent ${
-                      isActive
-                        ? "text-white border-tagline-red"
-                        : "hover:text-white"
+                    `text-lg font-semibold tracking-wider uppercase py-2 px-1 transition border-b-2 border-transparent ${
+                      isActive ? "text-white font-black" : "text-slate-100"
                     }`
                   }
                 >
@@ -198,9 +194,6 @@ function Header({ isScrolled = false }) {
                 alt="The Second Wife"
                 className="h-auto w-auto max-h-16 object-contain"
               />
-              <p className="text-white text-sm mt-2 tracking-wider uppercase">
-                AUTHENTIC INDIAN FOOD
-              </p>
             </NavLink>
           </div>
 
