@@ -1,6 +1,9 @@
 import { useState } from "react";
 import Lottie from "lottie-react";
 import emailAnimation from "../assets/contact_us.json";
+import { FiPhone } from "react-icons/fi";
+import { MdOutlineEmail } from "react-icons/md";
+import { RiMapPinLine } from "react-icons/ri";
 
 export default function ContactPage() {
 
@@ -35,7 +38,7 @@ export default function ContactPage() {
   };
 
   return (
-    <section className="w-full bg-[#efefef] py-12 px-4 sm:px-6 font-['Playfair_Display',serif]">
+    <section className="w-full  lg:mt-20  py-12 px-4 sm:px-6 font-['Playfair_Display',serif]">
 
       {/* FONT */}
       <link
@@ -44,12 +47,12 @@ export default function ContactPage() {
       />
 
       {/* ================= HEADER ================= */}
-      <div className="max-w-7xl mx-auto bg-[#DA8700] rounded-[20px] sm:rounded-[28px] py-8 sm:py-10 text-center text-white">
+      <div className="max-w-6xl mx-auto bg-[#DA8700] rounded-[20px] sm:rounded-[28px] py-8 sm:py-10 text-center text-white">
         <span className="bg-white text-[#DA8700] text-[12px] sm:text-[13px] px-4 py-2 rounded-xl font-semibold">
           WRITE TO US
         </span>
 
-        <h2 className="mt-4 text-[24px] sm:text-[30px] font-semibold tracking-wide">
+        <h2 className="mt-4 text-[20px] sm:text-[30px] font-semibold tracking-wide">
           GET IN TOUCH
         </h2>
       </div>
@@ -62,7 +65,7 @@ export default function ContactPage() {
 
           <h3 className="text-[20px] sm:text-[22px] font-semibold">LET’S TALK!</h3>
 
-          <p className="text-[#444] text-[14px] sm:text-[15px] mt-1">
+          <p className="text-[#444] text-[18px] sm:text-[15px] mt-1">
             Get in touch us using the enquiry form or contact details below
           </p>
 
@@ -78,7 +81,7 @@ export default function ContactPage() {
                 value={form.name}
                 onChange={handleChange}
                 placeholder="Enter full name"
-                className={`w-full bg-[#e9e9e9] rounded-lg px-4 py-3 outline-none ${
+                className={`w-full placeholder:text-gray-900 bg-[#e9e9e9] rounded-lg px-4 py-3 outline-none ${
                   errors.name ? "border border-red-500" : ""
                 }`}
               />
@@ -92,7 +95,7 @@ export default function ContactPage() {
                 value={form.email}
                 onChange={handleChange}
                 placeholder="Enter email address"
-                className={`w-full bg-[#e9e9e9] rounded-lg px-4 py-3 outline-none ${
+                className={`w-full placeholder:text-gray-900 bg-[#e9e9e9] rounded-lg px-4 py-3 outline-none ${
                   errors.email ? "border border-red-500" : ""
                 }`}
               />
@@ -106,7 +109,7 @@ export default function ContactPage() {
                 value={form.phone}
                 onChange={handleChange}
                 placeholder="Enter phone number"
-                className={`w-full bg-[#e9e9e9] rounded-lg px-4 py-3 outline-none ${
+                className={`w-full placeholder:text-gray-900 bg-[#e9e9e9] rounded-lg px-4 py-3 outline-none ${
                   errors.phone ? "border border-red-500" : ""
                 }`}
               />
@@ -121,7 +124,8 @@ export default function ContactPage() {
                 onChange={handleChange}
                 rows={4}
                 placeholder="Enter message"
-                className={`w-full bg-[#e9e9e9] rounded-lg px-4 py-3 outline-none ${
+                className={`w-full bg-[#e9e9e9] placeholder:text-gray-900
+                  rounded-lg px-4 py-3 outline-none ${
                   errors.message ? "border border-red-500" : ""
                 }`}
               />
@@ -144,39 +148,45 @@ export default function ContactPage() {
           <Lottie
             animationData={emailAnimation}
             loop
-            className="w-[220px] sm:w-[260px] mb-10 opacity-90"
+            className="w-[250px] sm:w-[350px] mb-10 opacity-90"
           />
 
           {/* CONTACT DETAILS */}
-          <div className="space-y-6">
+       <div className="space-y-6">
 
-            <div className="flex gap-4">
-              <div className="w-10 h-10 rounded-lg border border-[#ccc] flex items-center justify-center">📞</div>
-              <div>
-                <p className="text-[18px] font-medium">Phone Number</p>
-                <p className="text-[#444]">(408) 963-6690</p>
-              </div>
-            </div>
+  <div className="flex gap-4">
+    <div className="w-10 h-10 rounded-lg border border-[#ccc] flex items-center justify-center">
+      <FiPhone size={20}  className="text-[#DA8700]" />
+    </div>
+    <div>
+      <p className="text-[20px] font-medium">Phone Number</p>
+      <p className="text-black">(408) 963-6690</p>
+    </div>
+  </div>
 
-            <div className="flex gap-4">
-              <div className="w-10 h-10 rounded-lg border border-[#ccc] flex items-center justify-center">✉️</div>
-              <div>
-                <p className="text-[18px] font-medium">Email Address</p>
-                <p className="text-[#444]">thesecondwifeusa@gmail.com</p>
-              </div>
-            </div>
+  <div className="flex gap-4">
+    <div className="w-10 h-10 rounded-lg border border-[#ccc] flex items-center justify-center">
+      <MdOutlineEmail size={20}  className="text-[#DA8700]" />
+    </div>
+    <div>
+      <p className="text-[20px] font-medium">Email Address</p>
+      <p className="text-black">thesecondwifeusa@gmail.com</p>
+    </div>
+  </div>
 
-            <div className="flex gap-4">
-              <div className="w-10 h-10 rounded-lg border border-[#ccc] flex items-center justify-center">📍</div>
-              <div>
-                <p className="text-[18px] font-semibold">Address</p>
-                <p className="text-[#444] text-[14px]">
-                  Address: 50 Skyport drive, suite 40, San Jose, CA 95110
-                </p>
-              </div>
-            </div>
+  <div className="flex gap-4">
+    <div className="w-10 h-10 rounded-lg border border-[#ccc] flex items-center justify-center">
+      <RiMapPinLine size={20}  className="text-[#DA8700]"/>
+    </div>
+    <div>
+      <p className="text-[20px] font-semibold">Address</p>
+      <p className="text-black text-[14px]">
+        Address: 50 Skyport drive, suite 40, San Jose, CA 95110
+      </p>
+    </div>
+  </div>
 
-          </div>
+</div>
         </div>
 
       </div>

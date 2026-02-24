@@ -23,7 +23,7 @@ export default function BookTablePage() {
     <>
       <section className="max-w-7xl mx-auto px-8 md:px-8 lg:px-10 py-10 md:py-14">
 
-        <div className="text-center mb-10">
+        <div className="text-center  lg:mt-10 mb-10">
           <h1 className="text-xl sm:text-xl md:text-xl tracking-widest font-medium border-y inline-block py-2">
             BOOK A TABLE
           </h1>

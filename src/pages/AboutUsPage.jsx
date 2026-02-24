@@ -10,7 +10,7 @@ export default function AboutUs() {
     <div className="w-full bg-white">
 
       {/* ================= SECTION 1 ================= */}
-      <section className="py-12 sm:py-16 md:py-20 overflow-hidden">
+      <section className="py-2 sm:py-1 md:py-20 overflow-hidden">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 
                         grid md:grid-cols-2 gap-8 md:gap-12 lg:gap-16 items-center">
 
@@ -18,36 +18,39 @@ export default function AboutUs() {
           <div className="w-full md:max-w-xl">
             <div className="flex items-center gap-3 mb-4">
               <span className="w-10 md:w-12 h-[2px] bg-[#DA8700]" />
-              <p className="text-[#DA8700] uppercase tracking-widest text-[11px] md:text-sm">
+              <p className="text-[#DA8700] uppercase tracking-widest text-[18px] md:text-sm">
                 About Us
               </p>
             </div>
 
             <h2 className="text-lg sm:text-2xl md:text-4xl font-semibold leading-snug mb-3">
-              Welcome to The Second Wife
+              WELCOME TO THE SECOND WIFE SHE ATE IN PLACE-BECAUSE THE SECOND WIFE COOKED IN STYLE
             </h2>
 
-            <h3 className="text-sm md:text-lg font-medium mb-4">
-              She Ate in Peace—Because the Second Wife Cooked in Style!
-            </h3>
-
-            <p className="text-gray-700 mb-4 text-[13px] md:text-base">
-              She deserves more than just a break—she deserves flavor crafted with care.
-              At The Second Wife, every dish is a love letter from our kitchen to your table.
+            <p className="text-gray-700 mb-4 text-[16px] md:text-base">
+              She deserves more than just a break—she deserves flavor 
+              crafted with care. At The Second Wife, every dish is a love
+               letter from our kitchen to your table. Let her sit back, savor,
+                and be truly served — because the second wife 
+              cherishes and honors her devotion, resilience and wisdom.
             </p>
 
-            <p className="text-gray-700 mb-8 text-[13px] md:text-base">
-              At The Second Wife, we believe that great food brings people together.
+            <p className="text-gray-700 mb-8 text-[16px] md:text-base">
+             At The Second Wife, we believe that great
+              food brings people together. Nestled in the heart of
+               [City or Neighborhood], our restaurant is more than just a place to 
+               dine—it's a place to create memories, celebrate moments, 
+             and savor flavors that linger long after your meal.
             </p>
 
             <div className="flex items-center gap-3 mb-4">
               <span className="w-10 md:w-12 h-[2px] bg-[#DA8700]" />
-              <p className="text-[#DA8700] uppercase tracking-widest text-[11px] md:text-sm">
+              <p className="text-[#DA8700] uppercase tracking-widest text-[18px] md:text-sm">
                 Our Promise
               </p>
             </div>
 
-            <ul className="space-y-2 font-semibold text-[13px] md:text-base">
+            <ul className="space-y-2 font-semibold text-[20px] md:text-base">
               <li>• Fresh Ingredients. Bold Flavors</li>
               <li>• Warm, Welcoming Ambiance</li>
               <li>• Passionate Service from Our Family to Yours</li>
@@ -57,10 +60,10 @@ export default function AboutUs() {
           {/* RIGHT IMAGE */}
           <div className="flex justify-center md:justify-end">
             <div className="relative 
-                            w-[260px] h-[200px]
-                            sm:w-[360px] sm:h-[260px]
-                            md:w-[420px] md:h-[300px]
-                            lg:w-[620px] lg:h-[420px]">
+                            w-[290px] h-[220px]
+                            sm:w-[380px] sm:h-[280px]
+                            md:w-[450px] md:h-[340px]
+                            lg:w-[650px] lg:h-[450px]">
               <img
                 src={aboutSvg}
                 alt="about"
@@ -82,11 +85,11 @@ export default function AboutUs() {
                         grid md:grid-cols-2 gap-8 md:gap-12 lg:gap-16 items-center">
 
           {/* LEFT IMAGE */}
-          <div className="flex justify-center md:justify-start">
-            <div className="relative 
-                            sm:w-[360px] sm:h-[260px]
-                            md:w-[420px] md:h-[300px]
-                            lg:w-[690px] lg:h-[360px] overflow-hidden">
+          <div className="flex justify-center  md:justify-start">
+            <div className="relative  rounded-2xl
+                            sm:w-[630px] sm:h-[260px]
+                            md:w-[520px] md:h-[300px]
+                            lg:w-[790px] lg:h-[360px] overflow-hidden">
               <img
                 src={aboutFood}
                 alt="food"
@@ -104,14 +107,17 @@ export default function AboutUs() {
               </p>
             </div>
 
-            <h2 className="text-xl sm:text-xl md:text-2xl font-semibold mb-4">
-              Experience the perfect blend of taste,
-              ambiance, and hospitality.
+            <h2 className="text-2xl sm:text-2xl md:text-3xl font-semibold mb-4">
+              EXPERIENCE THE PERFECT BLEND OF TASTE, AMBIANCE, AND HOSPITALITY
             </h2>
 
-            <p className="text-gray-700 mb-6 text-[13px] md:text-base">
-              At our restaurant, we take pride in offering deliciously crafted dishes made
-              with the freshest ingredients in a warm and welcoming environment.
+            <p className="text-gray-700 mb-6 text-[16px] md:text-base">
+              At our restaurant, we take pride in offering deliciously crafted dishes 
+              made with the freshest ingredients, all served in a warm and
+               welcoming environment. Whether you're joining us for a casual
+                meal, a special occasion, or just a relaxing evening out, we’re 
+                here to make it unforgettable. Come savor the flavors and let us
+                 treat you to an exceptional dining experience.
             </p>
 
             <div className="flex items-center gap-6 flex-wrap">
