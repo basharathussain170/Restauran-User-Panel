@@ -35,7 +35,7 @@ function Header({ isScrolled = false }) {
 
   return (
     <header
-      className="fixed  top-0 left-0 right-0 z-50 text-white transition-all duration-300 bg-[#DA8700]"
+      className="fixed  top-0 left-0   right-0 z-50 text-white transition-all duration-300 bg-[#DA8700]"
     >
       {/* Desktop: expanded = stacked (logo top, nav bottom); compact = single row */}
       <div

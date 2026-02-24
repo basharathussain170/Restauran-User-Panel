@@ -470,8 +470,7 @@ const Menu = () => {
             Explore Menu Options
           </h2>
 
-          {/* <div className="h-[1px] w-24 bg-gray-500"></div> */}
-        </div>
+         
       </div>
       <div className="bg-[#f3f3f3] m-10 min-h-screen">
         {/* CATEGORY BAR */}
