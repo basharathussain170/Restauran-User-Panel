@@ -14,18 +14,14 @@ const categories = [
   "Beverages",
 ];
 
-/* 
-   🔥 Fake Backend Data (Simulated)
-   In future this will come from backend API
-*/
-
 const menuData = {
   "Appetizer & Tandoor": [
     {
       id: 1,
       name: "Tandoori Chicken Full",
       price: "26.99",
-      description: "Roasted chicken with bones & special blend of spices",
+      description:
+        "Roasted chicken with bones & special blend of spicesRoasted chicken with bones & special blend of spices",
       image: "https://images.unsplash.com/photo-1604908176997-125f25cc6f3d",
     },
     {
@@ -455,7 +451,7 @@ const Menu = () => {
   return (
     <div>
       {/* TOP HEADER SECTION */}
-      <div className="text-center py-12 bg-[#f3f3f3]">
+      <div className="text-center py-12 ">
         {/* Small Heading */}
         <h3 className="text-[#DA8700] text-xl font-sansita  tracking-widest ">
           Featured Dishes
@@ -472,31 +468,37 @@ const Menu = () => {
 
          
       </div>
-      <div className="bg-[#f3f3f3] m-10 min-h-screen">
+      <div className=" m-10 min-h-screen">
         {/* CATEGORY BAR */}
-        <div className="bg-white shadow-sm sticky top-0 z-20">
+        <div className=" shadow-sm sticky top-0 z-20">
           <div className="flex gap-8 px-6 py-4 overflow-x-auto whitespace-nowrap scrollbar-hide">
             {categories.map((cat) => (
               <button
                 key={cat}
                 onClick={() => setActiveCategory(cat)}
-                className={`pb-2 text-sm font-semibold transition-all duration-300 ${
-                  activeCategory === cat
-                    ? "text-[#c58b2b] border-b-2 border-[#c58b2b]"
-                    : "text-gray-600 hover:text-[#c58b2b]"
-                }`}
+                className={`relative px-4 py-2 rounded-md text-lg font-cinzel 
+              flex items-center justify-center transition-all duration-300 ${
+                activeCategory === cat
+                  ? "text-[#DA8700] font-semibold"
+                  : "text-gray-600 hover:bg-gray-100 "
+              }`}
               >
                 {cat}
+
+                {/* Smaller Rounded Bottom Border */}
+                {activeCategory === cat && (
+                  <span
+                    className="absolute bottom-0 left-1/2 -translate-x-1/2 
+                     h-1 w-2/3 bg-[#DA8700] rounded-full"
+                  ></span>
+                )}
               </button>
             ))}
           </div>
         </div>
 
         {/* FOOD GRID */}
-        <div
-          className="max-w-7xl mx-auto px-6 py-10 
-                      grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-10"
-        >
+        <div className="max-w-7xl mx-auto px-6 py-10 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-10">
           {items.length > 0 ? (
             items.map((item) => (
               <div key={item.id} className="group">
@@ -511,25 +513,20 @@ const Menu = () => {
 
                 {/* CONTENT */}
                 <div className="mt-4">
-                  <div className="flex items-center gap-4">
-                    <h3
-                      className="text-xl md:text-2xl font-semibold 
-                                 text-[#c58b2b] font-serif leading-snug"
-                    >
+                  <div className="flex items-center gap-3">
+                    <h3 className="text-xl md:text-xl font-semibold  text-[#DA8700] font-serif leading-snug flex-1 min-w-0">
                       {item.name}
                     </h3>
 
-                    <div className="flex-1 border-b border-gray-400"></div>
+                    {/* Center & Increased Length Line */}
+                    <div className="border-b-2 border-gray-600 w-24 sm:w-32 md:w-40"></div>
 
-                    <span
-                      className="text-xl md:text-2xl font-semibold 
-                                   text-[#c58b2b] font-serif"
-                    >
+                    <span className="text-xl md:text-xltext-[#DA8700] whitespace-nowrap">
                       ${item.price}
                     </span>
                   </div>
 
-                  <p className="mt-3 text-gray-800 text-lg font-serif leading-relaxed">
+                  <p className="mt-3 text-gray-800 text-xl font-sansita leading-relaxed">
                     {item.description}
                   </p>
                 </div>

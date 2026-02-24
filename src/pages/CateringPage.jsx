@@ -161,8 +161,12 @@ const menusByPackage = {
 export default function CateringPage() {
   const [active, setActive] = useState(1);
   const [showModal, setShowModal] = useState(false);
- const [showDatePicker, setShowDatePicker] = useState(false);
-const [selectedDate, setSelectedDate] = useState(null);
+
+  const [openModal, setOpenModal] = useState(null);
+  const [selectedDate, setSelectedDate] = useState("");
+  const [tempDate, setTempDate] = useState("");
+
+  const [viewDate, setViewDate] = useState(new Date());
 
   const cateringMenus = menusByPackage[active] || menusByPackage[1];
 
@@ -227,16 +231,21 @@ const [selectedDate, setSelectedDate] = useState(null);
   };
 
   const Section = ({ title, note, items, sectionKey }) => (
-    <div className="mt-10">
-      <h2 className="text-xl md:text-2xl font-semibold tracking-wide">
+    <div className="mt-8 min-[380px]:mt-10 md:mt-12">
+      {/* HEADING */}
+      <h2 className="font-cinzel text-[18px] font-bold  text-gray-800">
         {title}
       </h2>
 
+      {/* NOTE */}
       {note && (
-        <p className="text-[#DA8700] italic text-sm mt-1">{note}</p>
+        <p className="font-sansita text-[#DA8700] italic text-[16px] ">
+          {note}
+        </p>
       )}
 
-      <div className="grid gap-4 mt-5 grid-cols-1 sm:grid-cols-2 lg:grid-cols-3">
+      {/* CARDS GRID */}
+      <div className="grid gap-4 mt-6 grid-cols-1 min-[380px]:grid-cols-2 min-[690px]:grid-cols-3 xl:grid-cols-4">
         {items.map((item, i) => (
           <Card key={i} text={item} sectionKey={sectionKey} />
         ))}
@@ -244,9 +253,27 @@ const [selectedDate, setSelectedDate] = useState(null);
     </div>
   );
 
+  const days = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"];
+
+  const getDaysInMonth = (date) => {
+    const year = date.getFullYear();
+    const month = date.getMonth();
+    return new Date(year, month + 1, 0).getDate();
+  };
+
+  const getFirstDayOfMonth = (date) => {
+    return new Date(date.getFullYear(), date.getMonth(), 1).getDay();
+  };
+
+  const formatDate = (dateObj) => {
+    const y = dateObj.getFullYear();
+    const m = String(dateObj.getMonth() + 1).padStart(2, "0");
+    const d = String(dateObj.getDate()).padStart(2, "0");
+    return `${y}-${m}-${d}`; // ✅ FINAL FORMAT
+  };
+
   return (
     <section className="max-w-7xl mx-auto px-4 md:px-8 py-6">
-
       {/* PACKAGE TABS */}
       <div className="w-full overflow-x-auto scrollbar-hide border-b pb-3">
         <div className="flex flex-nowrap justify-center whitespace-nowrap gap-6 text-sm md:text-base min-w-max mx-auto">
@@ -254,10 +281,10 @@ const [selectedDate, setSelectedDate] = useState(null);
             <button
               key={i}
               onClick={() => setActive(i)}
-              className={`pb-2 font-medium flex-shrink-0 ${
+              className={`pb-2 px-3 py-1  font-cinzel text-lg font-bold flex-shrink-0 transition ${
                 active === i
                   ? "text-[#DA8700] border-b-2 border-[#a10f18]"
-                  : "text-gray-500"
+                  : "text-black hover:bg-gray-100"
               }`}
             >
               {pkg}
@@ -321,7 +348,7 @@ const [selectedDate, setSelectedDate] = useState(null);
       )}
 
       <Section
-        title="APPETIZERS"
+        title="APPETIZERS VEGG"
         note="Please select any 2 items"
         items={cateringMenus.appetizers}
         sectionKey="appetizers"
@@ -354,53 +381,67 @@ const [selectedDate, setSelectedDate] = useState(null);
       />
 
       {/* ORDER BUTTON */}
-   <button
-  onClick={() => setShowModal(true)}
-  className="w-full mt-14 bg-[#d09515] text-white py-4 rounded-xl text-lg font-semibold transition"
->
-  Order Now
-</button>
-  {/* MAIN FORM MODAL */}
-{showModal && (
-  <div className="fixed inset-0 z-[999] flex items-center justify-center bg-black/40 backdrop-blur-sm px-4">
-
-    <div className="bg-white w-full max-w-2xl rounded-3xl shadow-2xl p-6 relative">
-
-      {/* CLOSE BUTTON */}
       <button
-        onClick={() => setShowModal(false)}
-        className="absolute top-3 right-4 text-gray-500 text-xl"
+        onClick={() => setShowModal(true)}
+        className="w-full mt-14 bg-[#DA8700] text-white py-2 rounded-xl text-lg font-semibold transition font-cinzel"
       >
-        ✕
+        Order Now
       </button>
+      {/* MAIN FORM MODAL */}
+      {showModal && (
+        <div className="fixed inset-0 z-[999] flex items-center justify-center bg-black/40 backdrop-blur-sm px-4">
+          <div className="bg-white w-full max-w-2xl rounded-3xl shadow-2xl p-6 relative">
+            {/* CLOSE BUTTON */}
+            <button
+              onClick={() => setShowModal(false)}
+              className="absolute top-3 right-4 text-gray-500 text-xl"
+            >
+              ✕
+            </button>
 
-      <h2 className="text-center text-2xl font-semibold mb-1">
-        LET'S TALK!
-      </h2>
+            <h2 className="text-center text-2xl font-semibold mb-1">
+              LET'S TALK!
+            </h2>
 
-      <p className="text-center text-sm text-gray-500 mb-4">
-        Get in touch using the enquiry form or contact details below
-      </p>
+            <p className="text-center text-lg text-black mb-4">
+              Get in touch using the enquiry form or contact details below
+            </p>
 
-      <form className="space-y-3">
+            <form className="space-y-3">
+              <input
+                placeholder="Enter full name"
+                className="w-full border rounded-lg p-2 bg-gray-100 text-black placeholder:text-black"
+              />
 
-        <input
-          placeholder="Enter full name"
-          className="w-full border rounded-lg p-3 bg-gray-100"
-        />
+              <input
+                placeholder="Enter email address"
+                className="w-full border rounded-lg p-2 bg-gray-100 text-black placeholder:text-black"
+              />
 
-        <input
-          placeholder="Enter email address"
-          className="w-full border rounded-lg p-3 bg-gray-100"
-        />
+              <input
+                placeholder="Enter phone number"
+                className="w-full border rounded-lg p-2 bg-gray-100 text-black placeholder:text-black"
+              />
 
-        <input
-          placeholder="Enter phone number"
-          className="w-full border rounded-lg p-3 bg-gray-100"
-        />
+              {/* DATE + PERSONS */}
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
+                {/* ⭐ CUSTOM DATE INPUT */}
+                <input
+                  readOnly
+                  value={selectedDate}
+                  placeholder="Select date"
+                  onClick={() => {
+                    setOpenModal("date");
+                    setTempDate(selectedDate);
+                  }}
+                  className="border rounded-lg p-2 bg-gray-100 cursor-pointer text-black placeholder:text-black"
+                />
 
-        {/* DATE + PERSONS */}
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
+                <input
+                  placeholder="Enter number of persons"
+                  className="border rounded-lg p-2 bg-gray-100 text-black placeholder:text-black"
+                />
+              </div>
 
           {/*  CUSTOM DATE INPUT */}
           <input
@@ -411,31 +452,183 @@ const [selectedDate, setSelectedDate] = useState(null);
             className="border rounded-lg p-3 bg-gray-100 cursor-pointer"
           />
 
-          <input
-            placeholder="Enter number of persons"
-            className="border rounded-lg p-3 bg-gray-100"
-          />
+              <button
+                type="button"
+                className="w-full bg-[#d09515] text-white py-2 rounded-lg font-semibold"
+              >
+                SUBMIT
+              </button>
+            </form>
+          </div>
         </div>
+      )}
+      {/* DATE POPUP */}
+      {openModal === "date" && (
+        <div className="fixed inset-0 bg-black/40 flex items-center justify-center z-[1000] px-4">
+          <div className="bg-white w-[92%] sm:w-[85%] md:w-[70%] lg:w-[520px] rounded-2xl p-6 md:p-8 relative overflow-hidden">
+            {/* Heading */}
+            <div className="text-center mb-6">
+              <h3 className="font-cinzel text-xl md:text-2xl font-semibold uppercase">
+                Select Date
+              </h3>
+            </div>
 
-        <div>
-          <p className="text-sm mb-1">Notes (Optional)</p>
-          <textarea
-            placeholder="Enter note"
-            className="w-full border rounded-lg p-3 bg-gray-100"
-          />
+            {/* Month Header */}
+            <div className="flex items-center justify-between mb-6">
+              {/* Left grey month box */}
+              <div className="bg-gray-200 px-5 py-3 rounded-md min-w-[240px] font-cinzel text-gray-600 flex items-center gap-2">
+                <select
+                  value={viewDate.getMonth()}
+                  onChange={(e) =>
+                    setViewDate(
+                      new Date(
+                        viewDate.getFullYear(),
+                        Number(e.target.value),
+                        1,
+                      ),
+                    )
+                  }
+                  className="bg-transparent outline-none cursor-pointer"
+                >
+                  {[
+                    "January",
+                    "February",
+                    "March",
+                    "April",
+                    "May",
+                    "June",
+                    "July",
+                    "August",
+                    "September",
+                    "October",
+                    "November",
+                    "December",
+                  ].map((m, i) => (
+                    <option key={m} value={i}>
+                      {m}
+                    </option>
+                  ))}
+                </select>
+
+                <select
+                  value={viewDate.getFullYear()}
+                  onChange={(e) =>
+                    setViewDate(
+                      new Date(Number(e.target.value), viewDate.getMonth(), 1),
+                    )
+                  }
+                  className="bg-transparent outline-none cursor-pointer"
+                >
+                  {Array.from({ length: 10 }).map((_, i) => {
+                    const year = new Date().getFullYear() - 5 + i;
+                    return (
+                      <option key={year} value={year}>
+                        {year}
+                      </option>
+                    );
+                  })}
+                </select>
+              </div>
+
+              {/* Right arrows */}
+              <div className="flex gap-6 text-2xl text-gray-500">
+                <button
+                  onClick={() =>
+                    setViewDate(
+                      new Date(
+                        viewDate.getFullYear(),
+                        viewDate.getMonth() - 1,
+                        1,
+                      ),
+                    )
+                  }
+                  className="hover:text-black"
+                >
+                  ‹
+                </button>
+
+                <button
+                  onClick={() =>
+                    setViewDate(
+                      new Date(
+                        viewDate.getFullYear(),
+                        viewDate.getMonth() + 1,
+                        1,
+                      ),
+                    )
+                  }
+                  className="hover:text-black"
+                >
+                  ›
+                </button>
+              </div>
+            </div>
+
+            {/* Days name */}
+            <div className="grid grid-cols-7 text-center text-gray-600 mb-3 font-cinzel">
+              {["S", "M", "T", "W", "T", "F", "S"].map((d) => (
+                <div key={d}>{d}</div>
+              ))}
+            </div>
+
+            {/* Dates grid */}
+            <div className="grid grid-cols-7 gap-3 text-center text-gray-700">
+              {Array.from({ length: getFirstDayOfMonth(viewDate) }).map(
+                (_, i) => (
+                  <div key={`empty-${i}`} />
+                ),
+              )}
+
+              {Array.from({ length: getDaysInMonth(viewDate) }).map((_, i) => {
+                const dateObj = new Date(
+                  viewDate.getFullYear(),
+                  viewDate.getMonth(),
+                  i + 1,
+                );
+
+                const formatted = formatDate(dateObj);
+
+                return (
+                  <button
+                    key={i}
+                    onClick={() => setTempDate(formatted)}
+                    className={`h-10 w-10 mx-auto flex items-center justify-center rounded-full transition
+                    ${
+                      tempDate === formatted
+                        ? "bg-[#DA8700] text-white"
+                        : "hover:bg-[#DA8700] hover:text-white text-gray-700"
+                    }
+                    `}
+                  >
+                    {i + 1}
+                  </button>
+                );
+              })}
+            </div>
+
+            {/* Buttons */}
+            <div className="flex justify-between mt-8">
+              <button
+                onClick={() => setOpenModal(null)}
+                className="bg-gray-200 px-6 py-2 rounded-xl font-cinzel"
+              >
+                Cancel
+              </button>
+
+              <button
+                onClick={() => {
+                  setSelectedDate(tempDate); // ✅ only YYYY-MM-DD
+                  setTempDate("");
+                  setOpenModal(null);
+                }}
+                className="bg-[#DA8700] text-white px-6 py-2 rounded-xl font-cinzel"
+              >
+                Submit
+              </button>
+            </div>
+          </div>
         </div>
-
-        <button
-          type="button"
-          className="w-full bg-[#d09515] text-white py-3 rounded-lg font-semibold"
-        >
-          SUBMIT
-        </button>
-
-      </form>
-    </div>
-  </div>
-)}
+      )}
     </section>
   );
 }
