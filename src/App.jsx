@@ -1,8 +1,9 @@
+import { useState, useEffect } from 'react'
 import Header from './components/Header'
 import Footer from './components/Footer'
 import { Route, Routes } from 'react-router-dom'
 import { useLocation } from "react-router-dom";
- 
+
 import HomePage from './pages/HomePage'
 import MenuPage from './pages/MenuPage'
 import CateringPage from './pages/CateringPage'
@@ -16,23 +17,42 @@ import Login from './pages/Login'
 import ForgetPassword from './pages/Forgetpassword'
 import Register from './pages/Register'
  
+const SCROLL_THRESHOLD = 80;
+
 function App() {
   const location = useLocation();
+  const [isScrolled, setIsScrolled] = useState(false);
+
+  useEffect(() => {
+    const handleScroll = () => setIsScrolled(window.scrollY > SCROLL_THRESHOLD);
+    handleScroll();
+    window.addEventListener("scroll", handleScroll, { passive: true });
+    return () => window.removeEventListener("scroll", handleScroll);
+  }, []);
+
   const hideFooterRoutes = [
-  "/menu",
-  "/catering",
-  "/book-a-table",
-  "/gallery",
-  "/blogs",
-  "/login",
-  "/forget-password",
-  "/register",
-  "/order-online",
-];
+    "/menu",
+    "/catering",
+    "/book-a-table",
+    "/gallery",
+    "/blogs",
+    "/login",
+    "/forget-password",
+    "/register",
+    "/order-online",
+  ];
+
   return (
     <div className="min-h-screen flex flex-col">
-      <Header />
-      <main className="pt-16">
+      <Header isScrolled={isScrolled} />
+
+      <main
+        className={`transition-[padding] duration-300 ${
+          isScrolled
+            ? "pt-20 sm:pt-24 md:pt-28 lg:pt-28"
+            : "pt-24 sm:pt-28 md:pt-28 lg:pt-36"
+        }`}
+      >
         <Routes>
           <Route path="/" element={<HomePage />} />
           <Route path="/menu" element={<MenuPage />} />
@@ -48,11 +68,10 @@ function App() {
           <Route path='/register' element={<Register/>} />
         </Routes>
       </main>
-       {!hideFooterRoutes.includes(location.pathname) && <Footer />}
+
+      {!hideFooterRoutes.includes(location.pathname) && <Footer />}
     </div>
   )
 }
  
 export default App
- 
- 
