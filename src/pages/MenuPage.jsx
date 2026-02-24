@@ -457,9 +457,16 @@ const Menu = () => {
           Featured Dishes
         </h3>
 
-        <h2 className="inline-block text-xl md:text-2xl border-t-2 border-b-2 border-gray-900 px-4 py-1 font-cinzel tracking-[3px] uppercase text-gray-800 mt-2">
-          Explore Menu Options
-        </h2>
+  {/* Small Heading */}
+  <h3 className="text-[#DA8700] text-lg font-semibold tracking-widest uppercase">
+    Featured Dishes
+  </h3>
+
+          <h2 className="inline-block text-xl md:text-2xl border-t-2 border-b-2 border-gray-900 px-4 py-1 font-cinzel tracking-[3px] uppercase text-gray-800">
+            Explore Menu Options
+          </h2>
+
+         
       </div>
       <div className=" m-10 min-h-screen">
         {/* CATEGORY BAR */}

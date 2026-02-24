@@ -42,17 +42,31 @@ function App() {
     "/order-online",
   ];
 
+  // ✅ Added for hiding header
+  const hideHeaderRoutes = [
+    "/login",
+    "/forget-password",
+    "/register",
+  ];
+
   return (
     <div className="min-h-screen flex flex-col">
-      <Header isScrolled={isScrolled} />
 
+      {/* ✅ Header hidden on auth pages */}
+      {!hideHeaderRoutes.includes(location.pathname) && (
+        <Header isScrolled={isScrolled} />
+      )}
+
+     
       <main
-        className={`transition-[padding] duration-300 ${
-          isScrolled
-            ? "pt-20 sm:pt-24 md:pt-28 lg:pt-28"
-            : "pt-24 sm:pt-28 md:pt-28 lg:pt-36"
-        }`}
-      >
+  className={`${
+    hideHeaderRoutes.includes(location.pathname)
+      ? "pt-0"
+      : isScrolled
+      ? "pt-20"
+      : "pt-24"
+  }`}
+>
         <Routes>
           <Route path="/" element={<HomePage />} />
           <Route path="/menu" element={<MenuPage />} />
@@ -63,9 +77,9 @@ function App() {
           <Route path="/blogs" element={<BlogsPage />} />
           <Route path="/contact-us" element={<ContactUsPage />} />
           <Route path="/about-us" element={<AboutUsPage />} />
-          <Route path="/login" element={<Login/>} />  
-          <Route path="/forget-password" element={<ForgetPassword/>} /> 
-          <Route path='/register' element={<Register/>} />
+          <Route path="/login" element={<Login />} />  
+          <Route path="/forget-password" element={<ForgetPassword />} /> 
+          <Route path='/register' element={<Register />} />
         </Routes>
       </main>
 

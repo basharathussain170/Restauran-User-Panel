@@ -188,19 +188,7 @@ export default function CateringPage() {
     });
   }, [active]);
 
-  useEffect(() => {
-    if (openModal) {
-      document.body.style.overflow = "hidden";
-    } else {
-      document.body.style.overflow = "auto";
-    }
-
-    return () => {
-      document.body.style.overflow = "auto";
-    };
-  }, [openModal]);
-
-  const limits = { appetizers: 2, soup: 1, main: 1, desserts: 1 };
+  const limits = { appetizers: 2, soup: 1, main: 1, };
 
   const handleSelect = (section, item) => {
     const current = selected[section];
@@ -231,15 +219,11 @@ export default function CateringPage() {
     return (
       <div
         onClick={() => handleSelect(sectionKey, text)}
-        className={`font-cinzel cursor-pointer font-bold rounded-xl
-          px-3 min-[380px]:px-4 py-3
-          text-[13.5px] min-[380px]:text-[14px] md:text-[16px]
-          leading-snug tracking-wide
-          transition-all duration-200 ${
-            isActive
-              ? "bg-[#DA8700] text-white shadow-[0_2px_12px_rgba(0,0,0,0.15)]"
-              : "text-gray-700 shadow-[0_2px_10px_rgba(0,0,0,0.12)] hover:shadow-[0_4px_16px_rgba(0,0,0,0.18)]"
-          }`}
+        className={`cursor-pointer rounded-xl shadow-lg px-4 py-3 text-sm md:text-base font-medium transition ${
+          isActive
+            ? "bg-[#DA8700] text-white"
+            : "bg-[#f5f5f5] text-gray-700 hover:shadow-lg"
+        }`}
       >
         {text}
       </div>
@@ -291,8 +275,8 @@ export default function CateringPage() {
   return (
     <section className="max-w-7xl mx-auto px-4 md:px-8 py-6">
       {/* PACKAGE TABS */}
-      <div className="w-full overflow-x-auto border-b pb-3 scrollbar-hide">
-        <div className="flex flex-nowrap justify-center whitespace-nowrap gap-6 text-sm md:text-base min-w-max mx-auto mt-6">
+      <div className="w-full overflow-x-auto scrollbar-hide border-b pb-3">
+        <div className="flex flex-nowrap justify-center whitespace-nowrap gap-6 text-sm md:text-base min-w-max mx-auto">
           {packages.map((pkg, i) => (
             <button
               key={i}
@@ -311,31 +295,51 @@ export default function CateringPage() {
 
       {/* HERO BANNER */}
       <div
-        className="relative mt-6 rounded-2xl overflow-hidden h-[260px] md:h-[350px] bg-center bg-cover flex items-center justify-center text-center px-6"
-        style={{ backgroundImage: `url(${bannerLogo})` }}
-      >
-        <div className="absolute inset-0 bg-black/40"></div>
+  className="relative mt-6 rounded-2xl overflow-hidden 
+             h-[200px] sm:h-[240px] md:h-[280px] lg:h-[320px]
+             bg-center bg-cover flex items-center justify-center text-center
+             px-4 sm:px-6 w-full"
+  style={{ backgroundImage: `url(${bannerLogo})` }}
+>
+  {/* overlay */}
+  <div className="absolute inset-0 bg-black/40"></div>
 
-        <div className="relative z-10 w-full">
-          <h1 className="text-[#DA8700] font-extrabold tracking-widest text-3xl md:text-5xl flex items-center justify-center gap-2">
-            THE SEC
-            <span className="inline-block bg-red-500 rounded-full w-[0.9em] h-[0.9em]"></span>
-            ND WIFE
-          </h1>
+  <div className="relative z-10 w-full max-w-5xl mx-auto">
+    {/* TITLE */}
+    <h1 className="text-[#DA8700] font-extrabold tracking-widest 
+                   text-2xl sm:text-3xl md:text-5xl 
+                   flex items-center justify-center gap-2">
+      THE SEC
+      <span className="inline-block bg-red-500 rounded-full w-[0.8em] h-[0.8em] sm:w-[0.9em] sm:h-[0.9em]"></span>
+      ND WIFE
+    </h1>
 
-          <p className="text-red-400 italic mt-1">its not what you think 😉</p>
+    {/* TAGLINE */}
+    <p className="text-red-400 italic mt-1 text-xs sm:text-sm md:text-base">
+      its not what you think 😉
+    </p>
 
-          <span className="inline-block mt-3 bg-orange-500 text-black font-semibold tracking-[3px] text-xs md:text-sm px-4 py-1 rounded-md">
-            AUTHENTIC INDIAN FOOD
-          </span>
+    {/* BADGE */}
+    <span className="inline-block mt-3 bg-[#DA8700] text-red-900 font-bold 
+                     tracking-[2px] sm:tracking-[3px]
+                     text-[10px] sm:text-xs md:text-sm 
+                     px-3 sm:px-4 py-1 rounded-md">
+      AUTHENTIC INDIAN FOOD
+    </span>
 
-          <p className="text-[#FFFFFF] mt-5 max-w-4xl mx-auto">
-            Delicious, homemade Indian and Asian catering for your next event!
-            The Second Wife brings the authentic taste of home-cooked meals
-            right to you.
-          </p>
-        </div>
-      </div>
+    {/* DESCRIPTION */}
+    <p className="text-white mt-4 sm:mt-5 
+                  text-xs sm:text-sm md:text-base 
+                  leading-relaxed sm:leading-7
+                  max-w-3xl lg:max-w-4xl mx-auto px-2">
+      Delicious, homemade Indian and Asian catering for your next event! 
+      The Second Wife brings the authentic taste of home-cooked meals right to you. 
+      Enjoy a wide array of classic Indian dishes and popular Asian favorites, 
+      all prepared fresh with quality ingredients. Perfect for any occasion where 
+      you crave comforting and flavorful food made with care.
+    </p>
+  </div>
+</div>
 
       {warning && (
         <div className="fixed bottom-6 left-1/2 -translate-x-1/2 bg-gray-800 text-white px-6 py-3 rounded-xl shadow-lg z-50">
@@ -439,13 +443,14 @@ export default function CateringPage() {
                 />
               </div>
 
-              <div>
-                <p className="text-sm mb-1">Notes (Optional)</p>
-                <textarea
-                  placeholder="Enter note"
-                  className="w-full border rounded-lg p-3 bg-gray-100 text-black placeholder:text-black"
-                />
-              </div>
+          {/*  CUSTOM DATE INPUT */}
+          <input
+            readOnly
+            value={selectedDate ? selectedDate.toDateString() : ""}
+            placeholder="Select date"
+            onClick={() => setShowDatePicker(true)}
+            className="border rounded-lg p-3 bg-gray-100 cursor-pointer"
+          />
 
               <button
                 type="button"

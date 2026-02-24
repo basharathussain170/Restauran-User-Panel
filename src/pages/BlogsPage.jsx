@@ -29,7 +29,7 @@ export default function BlogsPage() {
   }, []);
 
   return (
-    <section className="w-full bg-[#efefef] py-[50px] px-[15px] min-h-[60vh]">
+    <section className="w-full lg:mt-10 bg-[#efefef] py-[50px] px-[15px] min-h-[60vh]">
       
       {/*  HEADING */}
       <h2 className="text-center text-[20px] font-semibold text-[#c87400] mb-8">
