@@ -2,7 +2,7 @@ import { useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { DayPicker } from "react-day-picker";
 import "react-day-picker/dist/style.css";
-import bookTableImg from "../assets/book_table_img.svg";
+import bookTableImg from "../image/booktable.webp";
 
 export default function BookTablePage() {
 
@@ -21,27 +21,31 @@ export default function BookTablePage() {
 
   return (
     <>
-      <section className="max-w-6xl mx-auto px-4 md:px-8 py-14">
+      <section className="max-w-7xl mx-auto px-8 md:px-8 lg:px-10 py-10 md:py-14">
 
         <div className="text-center mb-10">
-          <h1 className="text-3xl md:text-4xl tracking-widest font-medium border-y inline-block py-2">
+          <h1 className="text-xl sm:text-xl md:text-xl tracking-widest font-medium border-y inline-block py-2">
             BOOK A TABLE
           </h1>
         </div>
 
-        <div className="border border-orange-400 rounded-2xl p-6 md:p-10 bg-neutral-100">
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-10 items-center">
+        <div className="border border-orange-400 rounded-2xl p-4 sm:p-6 md:p-10 bg-neutral-100 overflow-hidden">
 
-            <div className="hidden md:block">
+          {/* ⭐ GRID FIXED FOR MEDIUM */}
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-6 md:gap-10 items-stretch">
+
+            {/* IMAGE SIDE */}
+            <div className="hidden md:block w-full h-full">
               <img
                 src={bookTableImg}
                 alt="reservation"
-                className="w-full h-full object-contain rounded-md"
+                className="w-full h-[80%] object-cover rounded-xl"
               />
             </div>
 
+            {/* FORM SIDE */}
             <div>
-              <h2 className="text-2xl md:text-3xl tracking-wide mb-6 text-center md:text-left">
+              <h2 className="text-xl sm:text-xl md:text-xl tracking-wide mb-6 text-center md:text-left">
                 MAKE A RESERVATION
               </h2>
 
@@ -54,7 +58,7 @@ export default function BookTablePage() {
                     readOnly
                     value={date}
                     onClick={() => setOpenDateModal(true)}
-                    placeholder="Select Date"
+                    placeholder="Select date"
                     className="w-full bg-gray-200 rounded-lg px-4 py-3 outline-none cursor-pointer"
                   />
                 </div>
@@ -66,7 +70,7 @@ export default function BookTablePage() {
                     readOnly
                     value={time}
                     onClick={() => setOpenTimeModal(true)}
-                    placeholder="Select Time"
+                    placeholder="Select time"
                     className="w-full bg-gray-200 rounded-lg px-4 py-3 outline-none cursor-pointer"
                   />
                 </div>
@@ -99,7 +103,7 @@ export default function BookTablePage() {
                 <button
                   type="button"
                   onClick={() => setShowLoginPopup(true)}
-                  className="w-full bg-orange-600 hover:bg-orange-700 text-white font-semibold py-3 rounded-xl mt-4 transition"
+                  className="w-full bg-[#DA8700] text-white font-semibold py-3 rounded-xl mt-6 hover:bg-[#b96f00] transition"
                 >
                   CHECK AVAILABILITY
                 </button>
@@ -177,7 +181,7 @@ function DateModal({ setOpen, setDate }) {
                 );
               setOpen(false);
             }}
-            className="px-5 py-2 bg-orange-600 text-white rounded-lg"
+            className="px-5 py-2 bg-[#DA8700] text-white rounded-lg"
           >
             SUBMIT
           </button>
@@ -196,32 +200,35 @@ function DateModal({ setOpen, setDate }) {
 function TimeModal({ setOpen, setTime }) {
 
   const times = [
+    "7:00 AM","7:30 AM","8:00 AM","8:30 AM",
+    "9.00 AM","9.30 AM",
     "10:00 AM","10:30 AM","11:00 AM","11:30 AM",
     "12:00 PM","12:30 PM","01:00 PM","01:30 PM",
     "02:00 PM","02:30 PM","03:00 PM","03:30 PM",
     "04:00 PM","04:30 PM","05:00 PM","05:30 PM",
     "06:00 PM","06:30 PM","07:00 PM","07:30 PM",
-    "08:00 PM","08:30 PM","09:00 PM","09:30 PM"
+    "08:00 PM","08:30 PM","09:00 PM","09:30 PM",
+    "10:00  PM","10:30 PM","11:00 PM","11:30 PM"
   ];
 
   const [selectedTime, setSelectedTime] = useState("");
 
   return (
     <div className="fixed inset-0 bg-black/40 flex items-center justify-center z-50">
-      <div className="bg-white rounded-3xl p-8 w-[90%] max-w-[420px] shadow-xl">
+      <div className="bg-white rounded-3xl p-8 w-[90%] max-w-[500px]  shadow-xl">
 
         <h2 className="text-center text-lg tracking-wide mb-6">
           SELECT TIME
         </h2>
 
-        <div className="grid grid-cols-3 gap-3 max-h-[300px] overflow-y-auto">
+        <div className="grid grid-cols-2 gap-3 max-h-[460px] overflow-y-auto">
           {times.map((t) => (
             <button
               key={t}
               onClick={() => setSelectedTime(t)}
               className={`rounded-lg py-2 text-sm ${
                 selectedTime===t
-                  ? "bg-orange-600 text-white"
+                  ? "bg-[#DA8700] text-white"
                   : "bg-gray-200 hover:bg-orange-200"
               }`}
             >
@@ -240,7 +247,7 @@ function TimeModal({ setOpen, setTime }) {
               setTime(selectedTime);
               setOpen(false);
             }}
-            className="px-5 py-2 bg-orange-600 text-white rounded-lg"
+            className="px-5 py-2 bg-[#DA8700] text-white rounded-lg"
           >
             SUBMIT
           </button>
@@ -297,7 +304,7 @@ function PeopleModal({ setOpen, setPeople }) {
 
 
 /* =====================================
-   LOGIN REQUIRED MODAL ⭐
+   LOGIN REQUIRED MODAL
 ===================================== */
 
 function LoginRequiredModal({ setOpen, onOk }) {
@@ -321,7 +328,7 @@ function LoginRequiredModal({ setOpen, onOk }) {
             setOpen(false);
             onOk();
           }}
-          className="w-full bg-orange-600 hover:bg-orange-700 text-white py-3 rounded-xl"
+          className="w-full bg-[#DA8700] text-white py-3 rounded-xl"
         >
           OK
         </button>

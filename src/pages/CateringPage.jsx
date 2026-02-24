@@ -217,7 +217,7 @@ const [selectedDate, setSelectedDate] = useState(null);
         onClick={() => handleSelect(sectionKey, text)}
         className={`cursor-pointer rounded-xl shadow px-4 py-3 text-sm md:text-base font-medium transition ${
           isActive
-            ? "bg-orange-500 text-white"
+            ? "bg-[#DA8700] text-white"
             : "bg-[#f5f5f5] text-gray-700 hover:shadow-lg"
         }`}
       >
@@ -233,7 +233,7 @@ const [selectedDate, setSelectedDate] = useState(null);
       </h2>
 
       {note && (
-        <p className="text-orange-500 italic text-sm mt-1">{note}</p>
+        <p className="text-[#DA8700] italic text-sm mt-1">{note}</p>
       )}
 
       <div className="grid gap-4 mt-5 grid-cols-1 sm:grid-cols-2 lg:grid-cols-3">
@@ -256,7 +256,7 @@ const [selectedDate, setSelectedDate] = useState(null);
               onClick={() => setActive(i)}
               className={`pb-2 font-medium flex-shrink-0 ${
                 active === i
-                  ? "text-orange-600 border-b-2 border-orange-600"
+                  ? "text-[#DA8700] border-b-2 border-[#a10f18]"
                   : "text-gray-500"
               }`}
             >
@@ -274,7 +274,7 @@ const [selectedDate, setSelectedDate] = useState(null);
         <div className="absolute inset-0 bg-black/40"></div>
 
         <div className="relative z-10 w-full">
-          <h1 className="text-orange-500 font-extrabold tracking-widest text-3xl md:text-5xl flex items-center justify-center gap-2">
+          <h1 className="text-[#DA8700] font-extrabold tracking-widest text-3xl md:text-5xl flex items-center justify-center gap-2">
             THE SEC
             <span className="inline-block bg-red-500 rounded-full w-[0.9em] h-[0.9em]"></span>
             ND WIFE
@@ -288,7 +288,7 @@ const [selectedDate, setSelectedDate] = useState(null);
             AUTHENTIC INDIAN FOOD
           </span>
 
-          <p className="text-white/90 mt-5 max-w-4xl mx-auto">
+          <p className="text-[#FFFFFF] mt-5 max-w-4xl mx-auto">
             Delicious, homemade Indian and Asian catering for your next event!
             The Second Wife brings the authentic taste of home-cooked meals
             right to you.

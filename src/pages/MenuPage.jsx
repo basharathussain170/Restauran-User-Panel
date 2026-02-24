@@ -465,7 +465,7 @@ const Menu = () => {
 <div className="text-center py-12 bg-[#f3f3f3]">
 
   {/* Small Heading */}
-  <h3 className="text-[#c58b2b] text-lg font-semibold tracking-widest uppercase">
+  <h3 className="text-[#DA8700] text-lg font-semibold tracking-widest uppercase">
     Featured Dishes
   </h3>
 
