@@ -65,22 +65,22 @@ function FeaturesSection() {
 
       <div className="max-w-6xl mx-auto px-5 sm:px-6 pt-14 pb-10">
         {/* top line */}
-        <div className="w-16 h-0.5 bg-orange-600 mx-auto mb-3" />
+        <div className="w-16 h-0.5 bg-[#DA8700] mx-auto mb-3" />
 
-        <p className="text-black text-lg font-semibold tracking-widest uppercase text-center mb-3">
+        <p className="text-black text-sm font-cinzel font-semibold tracking-widest uppercase text-center mb-3">
           FEATURES
         </p>
 
-        <h2 className="text-2xl sm:text-3xl md:text-4xl font-bold text-black uppercase text-center mb-4 leading-snug">
+        <h2 className="text-2xl sm:text-3xl md:text-3xl font-cinzel font-bold text-black uppercase text-center mb-4 leading-snug">
           WHY PEOPLE CHOOSE US
         </h2>
 
-        <p className="text-gray-700 text-center max-w-2xl mx-auto mb-14 px-2">
+        <p className="text-gray-700 text-center text-lg max-w-2xl mx-auto mb-14 px-2">
           Our guests choose us not just for the food, but for the complete
           experience.
         </p>
 
-        {/* ✅ responsive grid FIX */}
+        {/* responsive grid FIX */}
         <div className="grid grid-cols-1 md:grid-cols-3 gap-12 md:gap-10">
           {features.map((f) => (
             <div

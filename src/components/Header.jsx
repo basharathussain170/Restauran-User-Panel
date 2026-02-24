@@ -1,5 +1,9 @@
 import { useState, useEffect } from "react";
 import { NavLink, useNavigate } from "react-router-dom";
+import { FaFacebookF } from "react-icons/fa6";
+import { FaInstagram } from "react-icons/fa";
+import { BsTwitterX } from "react-icons/bs";
+import { IoLogoYoutube } from "react-icons/io";
 
 import logo from "../assets/logo.svg";
 
@@ -15,13 +19,6 @@ const navItems = [
   { label: "ABOUT US", to: "/about-us" },
 ];
 
-const socialLinks = [
-  { href: "https://www.facebook.com/", icon: "fa-brands fa-facebook" },
-  { href: "https://www.instagram.com/", icon: "fa-brands fa-instagram" },
-  { href: "https://www.youtube.com/", icon: "fa-brands fa-youtube" },
-  { href: "https://twitter.com/", icon: "fa-brands fa-x-twitter" },
-];
-
 function Header({ isScrolled = false }) {
   const [mobileOpen, setMobileOpen] = useState(false);
   const navigate = useNavigate();
@@ -31,7 +28,9 @@ function Header({ isScrolled = false }) {
   useEffect(() => {
     if (mobileOpen) document.body.style.overflow = "hidden";
     else document.body.style.overflow = "";
-    return () => { document.body.style.overflow = ""; };
+    return () => {
+      document.body.style.overflow = "";
+    };
   }, [mobileOpen]);
 
   return (
@@ -41,29 +40,47 @@ function Header({ isScrolled = false }) {
       {/* Desktop: expanded = stacked (logo top, nav bottom); compact = single row */}
       <div
         className={`relative flex flex-col transition-all duration-300 ${
-          isCompact ? "py-2 px-4 md:px-6 lg:py-2.5" : "py-5 px-6 sm:py-6 sm:px-8 md:py-7 md:px-10 lg:pt-0 lg:py-6 lg:px-8 lg:pb-6"
+          isCompact
+            ? "py-2 px-4 md:px-6 lg:py-2.5"
+            : "py-5 px-6 sm:py-6 sm:px-8 md:py-7 md:px-10 lg:pt-0 lg:py-6 lg:px-8 lg:pb-6"
         } ${
-          isCompact ? "lg:flex-row lg:items-center lg:justify-center lg:gap-6" : "lg:flex-col lg:gap-4"
+          isCompact
+            ? "lg:flex-row lg:items-center lg:justify-center lg:gap-6"
+            : "lg:flex-col lg:gap-4"
         }`}
       >
         {/* Top row: sm/md = hamburger left + logo center; desktop = logo center (no change) */}
-        <div className={`flex items-center w-full ${
-          isCompact ? "lg:hidden" : ""
-        } ${
-          !isCompact ? "lg:justify-center" : ""
-        }`}
+        <div
+          className={`flex items-center w-full ${
+            isCompact ? "lg:hidden" : ""
+          } ${!isCompact ? "lg:justify-center" : ""}`}
         >
           {/* sm/md: hamburger at left, logo at middle */}
           <div className="relative flex min-h-[3.5rem] flex-1 items-center justify-between lg:hidden">
             <button
-              className="p-2 text-white -m-2 shrink-0"
+              className="p-2 text-white -m-2 shrink-0 rounded-full hover:bg-white/10 transition-colors"
               onClick={() => setMobileOpen(!mobileOpen)}
             >
-              <svg className="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <svg
+                className="w-6 h-6"
+                fill="none"
+                stroke="currentColor"
+                viewBox="0 0 24 24"
+              >
                 {mobileOpen ? (
-                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M6 18L18 6M6 6l12 12"/>
+                  <path
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                    strokeWidth={2}
+                    d="M6 18L18 6M6 6l12 12"
+                  />
                 ) : (
-                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M4 6h16M4 12h16M4 18h16"/>
+                  <path
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                    strokeWidth={2}
+                    d="M4 6h16M4 12h16M4 18h16"
+                  />
                 )}
               </svg>
             </button>
@@ -99,38 +116,46 @@ function Header({ isScrolled = false }) {
 
         {/* Bottom row: nav + login - desktop only */}
         <div className="hidden lg:flex items-center justify-center w-full">
-        <nav className="flex flex-row items-center justify-center gap-0 flex-1">
-          {navItems.map((item, i) => (
-            <span key={item.to} className="flex items-center">
-              <NavLink
-                to={item.to}
-                className={({ isActive }) =>
-                  `text-white/95 text-xs font-semibold tracking-wider uppercase py-2 px-2 transition border-b-2 border-transparent ${
-                    isActive ? "text-white border-tagline-red" : "hover:text-white"
-                  }`
-                }
-              >
-                {item.label}
-              </NavLink>
-              {i < navItems.length - 1 && (
-                <span className="text-white/50 text-xs mx-1">|</span>
-              )}
-            </span>
-          ))}
-          <span className="text-white/50 text-xs mx-1 lg:mx-2">|</span>
-          <button
-            aria-label="Login"
-            onClick={() => navigate("/login")}
-            className="flex items-center gap-2 bg-tagline-red text-white py-2 px-4 rounded text-xs font-semibold tracking-wider uppercase hover:opacity-90 transition-opacity shrink-0"
-          >
-            <svg viewBox="0 0 24 24" fill="currentColor" width="18" height="18">
-              <path d="M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z"/>
-            </svg>
-            LOGIN
-          </button>
-        </nav>
-        </div>
+          <nav className="flex flex-row items-center justify-center font-cinzel gap-0 flex-1">
+            {navItems.map((item, i) => (
+              <span key={item.to} className="flex items-center">
+                <NavLink
+                  to={item.to}
+                  className={({ isActive }) =>
+                    `text-white/95 text-lg font-semibold tracking-wider uppercase py-2 px-1 transition border-b-2 border-transparent ${
+                      isActive
+                        ? "text-white border-tagline-red"
+                        : "hover:text-white"
+                    }`
+                  }
+                >
+                  {item.label}
+                </NavLink>
 
+                {/* Separator Line */}
+                {i < navItems.length - 1 && (
+                  <span className="mx-1 h-6 border-l-2 border-white/50"></span>
+                )}
+              </span>
+            ))}
+
+            <button
+              aria-label="Login"
+              onClick={() => navigate("/login")}
+              className="flex items-center gap-2 bg-red-800 text-white py-[14px] px-4 rounded-lg text-xs font-semibold tracking-wider uppercase hover:opacity-90 transition-opacity shrink-0 ml-2"
+            >
+              <svg
+                viewBox="0 0 24 24"
+                fill="currentColor"
+                width="18"
+                height="18"
+              >
+                <path d="M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z" />
+              </svg>
+              LOGIN
+            </button>
+          </nav>
+        </div>
       </div>
 
       {/* Full-screen overlay menu - sm/md only, slides from left to cover UI */}
@@ -146,8 +171,18 @@ function Header({ isScrolled = false }) {
             onClick={() => setMobileOpen(false)}
             className="absolute top-6 left-6 z-10 p-2 text-white hover:text-white/80 transition"
           >
-            <svg className="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M6 18L18 6M6 6l12 12"/>
+            <svg
+              className="w-6 h-6"
+              fill="none"
+              stroke="currentColor"
+              viewBox="0 0 24 24"
+            >
+              <path
+                strokeLinecap="round"
+                strokeLinejoin="round"
+                strokeWidth={2}
+                d="M6 18L18 6M6 6l12 12"
+              />
             </svg>
           </button>
 
@@ -158,8 +193,14 @@ function Header({ isScrolled = false }) {
               className="flex flex-col items-center"
               onClick={() => setMobileOpen(false)}
             >
-              <img src={logo} alt="The Second Wife" className="h-auto w-auto max-h-16 object-contain" />
-              <p className="text-white text-sm mt-2 tracking-wider uppercase">AUTHENTIC INDIAN FOOD</p>
+              <img
+                src={logo}
+                alt="The Second Wife"
+                className="h-auto w-auto max-h-16 object-contain"
+              />
+              <p className="text-white text-sm mt-2 tracking-wider uppercase">
+                AUTHENTIC INDIAN FOOD
+              </p>
             </NavLink>
           </div>
 
@@ -171,7 +212,7 @@ function Header({ isScrolled = false }) {
                 to={item.to}
                 onClick={() => setMobileOpen(false)}
                 className={({ isActive }) =>
-                  `font-cinzel py-2 text-white uppercase tracking-wide text-lg transition ${
+                  `font-cinzel py-1 text-white uppercase tracking-wide font-semibold text-lg transition ${
                     isActive ? "text-white" : "hover:text-white/90"
                   }`
                 }
@@ -181,11 +222,19 @@ function Header({ isScrolled = false }) {
             ))}
             {/* Login button - no gap after last route */}
             <button
-              onClick={() => { navigate("/login"); setMobileOpen(false); }}
-              className="flex items-center gap-2 bg-tagline-red text-white py-2 px-6 rounded text-sm font-semibold tracking-wider uppercase hover:opacity-90 transition w-fit"
+              onClick={() => {
+                navigate("/login");
+                setMobileOpen(false);
+              }}
+              className="flex items-center gap-2 bg-red-800 text-white py-[12px] px-4 rounded-lg text-sm font-semibold tracking-wider uppercase hover:opacity-90 transition w-fit"
             >
-              <svg viewBox="0 0 24 24" fill="currentColor" width="20" height="20">
-                <path d="M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z"/>
+              <svg
+                viewBox="0 0 24 24"
+                fill="currentColor"
+                width="20"
+                height="20"
+              >
+                <path d="M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z" />
               </svg>
               LOGIN
             </button>
@@ -193,17 +242,34 @@ function Header({ isScrolled = false }) {
 
           {/* Social icons - bottom */}
           <div className="mt-auto pt-10 pb-8 px-8 flex gap-6">
-            {socialLinks.map(({ href, icon }) => (
+            <div className="flex  items-center gap-2 sm:gap-3 md:gap-4">
               <a
-                key={href}
-                href={href}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="text-white/90 text-xl hover:text-[#d88900] transition"
+                href="#"
+                className="flex-shrink-0 w-9 h-9 sm:w-10 sm:h-10 flex items-center justify-center rounded-full bg-transparent hover:bg-[#DA8700] text-white transition-all duration-300"
               >
-                <i className={icon}></i>
+                <FaFacebookF size={20} />
               </a>
-            ))}
+
+              <a
+                href="#"
+                className="flex-shrink-0 w-9 h-9 sm:w-10 sm:h-10 flex items-center justify-center rounded-full bg-transparent hover:bg-[#DA8700] text-white transition-all duration-300"
+              >
+                <FaInstagram size={20} />
+              </a>
+              <a
+                href="#"
+                className="flex-shrink-0 w-9 h-9 sm:w-10 sm:h-10 flex items-center justify-center rounded-full bg-transparent hover:bg-[#DA8700] text-white transition-all duration-300"
+              >
+                <IoLogoYoutube size={20} />
+              </a>
+
+              <a
+                href="#"
+                className="flex-shrink-0 w-9 h-9 sm:w-10 sm:h-10 flex items-center justify-center rounded-full bg-transparent hover:bg-[#DA8700] text-white transition-all duration-300"
+              >
+                <BsTwitterX size={18} />
+              </a>
+            </div>
           </div>
         </div>
       </div>

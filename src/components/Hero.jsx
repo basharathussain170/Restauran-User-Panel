@@ -172,7 +172,7 @@ function Hero() {
 
             <div className="flex items-center justify-start gap-2 sm:gap-4 md:gap-6 mt-5">
               {/* Button */}
-              <button className="shrink-0 bg-yellow-500 text-white font-semibold py-2 px-2.5 md:py-2.5 md:px-6 font-cinzel rounded-lg hover:bg-yellow-600 transition">
+              <button className="shrink-0 bg-[#DA8700] text-white font-semibold py-2 px-2.5 md:py-2.5 md:px-6 font-cinzel rounded-lg hover:bg-[#c07500] transition">
                 Read More
               </button>
 
@@ -180,35 +180,35 @@ function Hero() {
               <div className="flex  items-center gap-2 sm:gap-3 md:gap-4">
                 <a
                   href="#"
-                  className="flex-shrink-0 w-9 h-9 sm:w-10 sm:h-10 flex items-center justify-center rounded-full bg-transparent hover:bg-orange-600 text-black  transition-all duration-300"
+                  className="flex-shrink-0 w-9 h-9 sm:w-10 sm:h-10 flex items-center justify-center rounded-full bg-transparent hover:bg-[#DA8700] text-black  transition-all duration-300"
                 >
                   <FaFacebookF size={25} />
                 </a>
 
                 <a
                   href="#"
-                  className="flex-shrink-0 w-9 h-9 sm:w-10 sm:h-10 flex items-center justify-center rounded-full bg-transparent hover:bg-orange-600 text-black transition-all duration-300"
+                  className="flex-shrink-0 w-9 h-9 sm:w-10 sm:h-10 flex items-center justify-center rounded-full bg-transparent hover:bg-[#DA8700] text-black transition-all duration-300"
                 >
                   <FaInstagram size={25} />
                 </a>
 
                 <a
                   href="#"
-                  className="flex-shrink-0 w-9 h-9 sm:w-10 sm:h-10 flex items-center justify-center rounded-full bg-transparent hover:bg-orange-600 text-black  transition-all duration-300"
+                  className="flex-shrink-0 w-9 h-9 sm:w-10 sm:h-10 flex items-center justify-center rounded-full bg-transparent hover:bg-[#DA8700] text-black  transition-all duration-300"
                 >
                   <FaThreads size={25} />
                 </a>
 
                 <a
                   href="#"
-                  className="flex-shrink-0 w-9 h-9 sm:w-10 sm:h-10 flex items-center justify-center rounded-full bg-transparent hover:bg-orange-600 text-black  transition-all duration-300"
+                  className="flex-shrink-0 w-9 h-9 sm:w-10 sm:h-10 flex items-center justify-center rounded-full bg-transparent hover:bg-[#DA8700] text-black  transition-all duration-300"
                 >
                   <BsTwitterX size={25} />
                 </a>
 
                 <a
                   href="#"
-                  className="flex-shrink-0 w-9 h-9 sm:w-10 sm:h-10 flex items-center justify-center rounded-full bg-transparent hover:bg-orange-600 text-black  transition-all duration-300"
+                  className="flex-shrink-0 w-9 h-9 sm:w-10 sm:h-10 flex items-center justify-center rounded-full bg-transparent hover:bg-[#DA8700] text-black  transition-all duration-300"
                 >
                   <FaPinterest size={25} />
                 </a>
@@ -223,99 +223,3 @@ function Hero() {
 
 export default Hero;
 
-// import { IMAGES } from "../config";
-
-// function Hero() {
-//   const heroImg = IMAGES.hero;
-//   const fallbackImg =
-//     "https://images.unsplash.com/photo-1414235077428-338989a2e8c0?w=1920&h=1080&fit=crop";
-
-//   return (
-//     <section
-//       className="relative min-h-screen flex items-center justify-center"
-//       id="home"
-//     >
-//       {/* Background */}
-//       <div className="absolute inset-0">
-//         <img
-//           // src={heroImg}
-//           src="https://api.secondwifebites.com/api/uploads/6883454cce644-prawns.png"
-//           alt=""
-//           className="w-full h-full object-cover blur-[3px]"
-//           onError={(e) => {
-//             e.target.src = fallbackImg;
-//           }}
-//         />
-//         <div className="absolute inset-0 bg-black/50" />
-//       </div>
-
-//       {/* Content */}
-//       <div className="relative z-10 text-center text-white px-6 sm:px-8 py-8 w-full max-w-4xl mx-auto">
-//         {/* WELCOME */}
-//         <h2 className="font-cinzel tracking-wide text-lg sm:text-xl md:text-2xl lg:text-[2.55rem] font-bold text-green-400 md:mb-4">
-//           <span className="text-[1.2em]  leading-none">W</span>
-//           ELCOME
-//         </h2>
-
-//         {/* TO */}
-//         <h2 className="font-cinzel text-lg sm:text-xl md:text-2xl lg:text-[2.55rem] font-bold text-green-400 md:mb-4 tracking-wide">
-//           TO
-//         </h2>
-
-//         {/* THE SECOND WIFE */}
-//         <h2 className="font-cinzel text-lg sm:text-xl md:text-2xl lg:text-[2.55rem] font-bold text-green-400 mb-2 md:mb-4 tracking-wide">
-//           <span className="text-[1.2em] leading-none">T</span>
-//           HE <span className="text-[1.2em] leading-none">S</span>ECOND{" "}
-//           <span className="text-[1.2em] leading-none">W</span>IFE
-//         </h2>
-
-//         {/* Divider */}
-//         <div className="w-full max-w-[730px] h-px bg-white my-2 mx-auto" />
-
-//         {/* Tagline */}
-//         <div className="my-2">
-//           <p className="font-cinzel text-lg sm:text-xl md:text-3xl lg:text-[2.25rem] font-bold text-white mt-2 md:mt-6 tracking-wide">
-//             <span className="text-[1.1em] leading-none">S</span>HE{" "}
-//             <span className="text-[1.1em] leading-none">A</span>TE IN{" "}
-//             <span className="text-[1.1em] leading-none">P</span>EACE —{" "}
-//             <span className="text-[1.1em] leading-none">B</span>ECAUSE
-//           </p>
-
-//           <p
-//             className="font-cinzel
-//             text-lg sm:text-xl md:text-3xl lg:text-[2.25rem]
-//             font-bold text-white mt-2 md:mt-4 leading-snug md:leading-normal tracking-wide"
-//           >
-//             THE <span className="text-[1.1em] leading-none">S</span>ECOND{" "}
-//             <span className="text-[1.1em] leading-none">W</span>IFE{" "}
-//             <span className="text-[1.1em] leading-none">C</span>OOKED IN{" "}
-//             <span className="whitespace-nowrap">
-//               <br className="hidden md:block" />
-//               <span className="md:mt-3 md:inline-block">
-//                 <span className="text-[1.1em] leading-none tracking-wide">
-//                   S
-//                 </span>
-//                 TYLE!
-//               </span>
-//             </span>
-//           </p>
-//         </div>
-
-//         {/* Divider */}
-//         <div className="w-full max-w-[730px] h-px bg-white my-2 mx-auto md:mt-6" />
-
-//         {/* Description */}
-
-//          <p>
-//           She deserves more than just a break—she deserves flavor crafted with
-//           care. At The Second Wife, every dish is a love letter from our kitchen
-//           to your table. Let her sit back, savor, and be truly served — because
-//           the second wife cherish and honors her devotion, resilience and
-//           wisdom.
-//         </p>
-//       </div>
-//     </section>
-//   );
-// }
-
-// export default Hero;

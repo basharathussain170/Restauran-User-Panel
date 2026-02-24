@@ -87,10 +87,10 @@ const Review = () => {
   return (
     <div className="py-16 px-4 text-center bg-gray-100">
       {/* Heading */}
-      <p className="text-orange-500 font-semibold text-lg">
+      <p className="text-[#DA8700] font-semibold  text-2xl">
         What our client say
       </p>
-      <h2 className="text-3xl font-serif mb-10 border-b-2 border-orange-400 inline-block pb-2">
+      <h2 className="text-2xl font-semibold font-serif mb-10 border-b-2 border-t-2 border-[#DA8700] inline-block pb-2">
         TESTIMONIALS
       </h2>
 
@@ -135,14 +135,14 @@ const Review = () => {
         {/* Desktop Arrows */}
         <button
           onClick={prev}
-          className="hidden md:flex absolute left-0 top-1/2 -translate-y-1/2 bg-orange-500 text-white w-12 h-12 rounded-full items-center justify-center shadow-lg"
+          className="hidden md:flex absolute left-0 top-1/2 -translate-y-1/2 bg-[#DA8700] text-white w-12 h-12 rounded-full items-center justify-center shadow-lg"
         >
           <IoArrowBackOutline size={25} />
         </button>
 
         <button
           onClick={next}
-          className="hidden md:flex absolute right-0 top-1/2 -translate-y-1/2 bg-orange-500 text-white w-12 h-12 rounded-full items-center justify-center shadow-lg"
+          className="hidden md:flex absolute right-0 top-1/2 -translate-y-1/2 bg-[#DA8700] text-white w-12 h-12 rounded-full items-center justify-center shadow-lg"
         >
           <IoArrowForwardOutline size={25} />
         </button>
@@ -152,14 +152,14 @@ const Review = () => {
       <div className="flex md:hidden justify-center gap-4 mt-8">
         <button
           onClick={prev}
-          className="bg-orange-500 text-white w-12 h-12 rounded-full shadow-lg flex items-center justify-center"
+          className="bg-[#DA8700] text-white w-12 h-12 rounded-full shadow-lg flex items-center justify-center"
         >
           <IoArrowBackOutline size={25} />
         </button>
 
         <button
           onClick={next}
-          className="bg-orange-500 text-white w-12 h-12 rounded-full shadow-lg flex items-center justify-center"
+          className="bg-[#DA8700] text-white w-12 h-12 rounded-full shadow-lg flex items-center justify-center"
         >
           <IoArrowForwardOutline size={25} />
         </button>

@@ -1,6 +1,28 @@
-import React from "react";
+// import React from "react";
+import React, { useState, useEffect } from "react";
+
+// function Reservation() {
 
 function Reservation() {
+  const [openModal, setOpenModal] = useState(null);
+
+  const [selectedDate, setSelectedDate] = useState("");
+  const [selectedTime, setSelectedTime] = useState("");
+  const [selectedPeople, setSelectedPeople] = useState("");
+
+  const [tempValue, setTempValue] = useState("");
+
+  useEffect(() => {
+    if (openModal) {
+      document.body.style.overflow = "hidden";
+    } else {
+      document.body.style.overflow = "auto";
+    }
+
+    return () => {
+      document.body.style.overflow = "auto";
+    };
+  }, [openModal]);
   return (
     <section className="relative py-16 md:py-24 bg-cover bg-center">
       {/* Background Image */}
@@ -48,9 +70,14 @@ function Reservation() {
                     Select Date
                   </label>
                   <input
-                    // type="date"
                     placeholder="SELECT DATE"
-                    className="w-full bg-gray-100 rounded-xl p-3 outline-none font-cinzel placeholder:text-gray-700 placeholder:opacity-100 hover:bg-gray-200 transition-colors duration-300"
+                    value={selectedDate}
+                    onClick={() => {
+                      setOpenModal("date");
+                      setTempValue(selectedDate);
+                    }}
+                    readOnly
+                    className="w-full bg-gray-100 rounded-xl p-3 outline-none  font-sansita"
                   />
                 </div>
 
@@ -59,9 +86,14 @@ function Reservation() {
                     Select Time
                   </label>
                   <input
-                    // type="time"
                     placeholder="SELECT TIME"
-                    className="w-full bg-gray-100 rounded-xl p-3 outline-none font-cinzel placeholder:text-gray-700 placeholder:opacity-100 hover:bg-gray-200 transition-colors duration-300"
+                    value={selectedTime}
+                    onClick={() => {
+                      setOpenModal("time");
+                      setTempValue(selectedTime);
+                    }}
+                    readOnly
+                    className="w-full bg-gray-100 rounded-xl font-semibold p-3 outline-none font-cinzel"
                   />
                 </div>
 
@@ -71,9 +103,14 @@ function Reservation() {
                   </label>
 
                   <input
-                    type="number"
                     placeholder="Number of People"
-                    className="w-full bg-gray-100 rounded-xl p-3 outline-none font-cinzel placeholder:text-gray-700 placeholder:opacity-100 hover:bg-gray-200 transition-colors duration-300"
+                    value={selectedPeople}
+                    onClick={() => {
+                      setOpenModal("people");
+                      setTempValue(selectedPeople);
+                    }}
+                    readOnly
+                    className="w-full bg-gray-100 rounded-xl p-3 outline-none font-semibold font-cinzel"
                   />
                 </div>
 
@@ -96,6 +133,134 @@ function Reservation() {
           </div>
         </div>
       </div>
+      {/* Modal Overlay */}
+      {openModal && (
+        <div className="fixed inset-0 bg-black/40 flex items-center justify-center z-50 px-4">
+          <div className="bg-white w-full max-w-2xl rounded-2xl p-6 md:p-10 relative max-h-[90vh] overflow-y-auto no-scrollbar">
+            {/* Top Heading */}
+            <div className="text-center mb-6">
+              <div className="w-12 h-[3px] bg-[#] mx-auto mb-3"></div>
+              <h3 className="font-cinzel text-xl md:text-2xl font-semibold uppercase">
+                {openModal === "date" && "Select Date"}
+                {openModal === "time" && "Select Time"}
+                {openModal === "people" && "Number of People"}
+              </h3>
+            </div>
+
+            {/* DATE POPUP */}
+            {openModal === "date" && (
+              <div className="grid grid-cols-7 gap-3 text-center text-gray-700">
+                {Array.from({ length: 30 }).map((_, i) => (
+                  <button
+                    key={i}
+                    onClick={() => setTempValue(`Feb ${i + 1}, 2026`)}
+                    className={`p-3 rounded-full transition
+                      ${
+                        tempValue === `Feb ${i + 1}, 2026`
+                          ? "bg-[#DA8700] text-white"
+                          : "hover:bg-[#DA8700] hover:text-white"
+                      }
+                    `}
+                  >
+                    {i + 1}
+                  </button>
+                ))}
+              </div>
+            )}
+
+            {/* TIME POPUP */}
+            {openModal === "time" && (
+              <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
+                {[
+                  "7:00 AM",
+                  "7:30 AM",
+                  "8:00 AM",
+                  "8:30 AM",
+                  "9:00 AM",
+                  "9:30 AM",
+                  "10:00 AM",
+                  "10:30 AM",
+                  "11:00 AM",
+                  "11:30 AM",
+                  "12:00 PM",
+                  "12:30 PM",
+                  "1:00 PM",
+                  "1:30 PM",
+                  "2:00 PM",
+                  "2:30 PM",
+                  "3:00 PM",
+                  "3:30 PM",
+                  "4:00 PM",
+                  "4:30 PM",
+                  "5:00 PM",
+                  "5:30 PM",
+                  "6:00 PM",
+                  "6:30 PM",
+                ].map((time) => (
+                  <button
+                    key={time}
+                    onClick={() => setTempValue(time)}
+                    className={`rounded-xl p-3 transition
+                      ${
+                        tempValue === time
+                          ? "bg-[#DA8700] text-white"
+                          : "bg-gray-200 hover:bg-[#DA8700] hover:text-white"
+                      }
+                    `}
+                  >
+                    {time}
+                  </button>
+                ))}
+              </div>
+            )}
+
+            {/* PEOPLE POPUP */}
+            {openModal === "people" && (
+              <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
+                {Array.from({ length: 20 }).map((_, i) => (
+                  <button
+                    key={i}
+                    onClick={() => setTempValue(`${i + 1}`)}
+                    className={`rounded-xl p-3 transition
+                    ${
+                      tempValue === `${i + 1}`
+                        ? "bg-[#DA8700] text-white"
+                        : "bg-gray-200 hover:bg-[#DA8700] hover:text-white"
+                    }
+                  `}
+                  >
+                    {i + 1} People
+                  </button>
+                ))}
+              </div>
+            )}
+
+            {/* Buttons */}
+            <div className="flex justify-between mt-8">
+              <button
+                onClick={() => setOpenModal(null)}
+                className="bg-gray-200 px-6 py-2 rounded-xl font-cinzel"
+              >
+                Cancel
+              </button>
+
+              <button
+                onClick={() => {
+                  if (openModal === "date") setSelectedDate(tempValue);
+                  if (openModal === "time") setSelectedTime(tempValue);
+                  if (openModal === "people") setSelectedPeople(tempValue);
+
+                  setTempValue("");
+                  setOpenModal(null);
+                }}
+                className="bg-[#DA8700] text-white px-6 py-2 rounded-xl font-cinzel"
+              >
+                Submit
+              </button>
+            </div>
+          </div>
+        </div>
+      )}
     </section>
   );
 }

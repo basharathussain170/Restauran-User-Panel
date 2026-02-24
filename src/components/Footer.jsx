@@ -1,3 +1,8 @@
+import { FaFacebook } from "react-icons/fa6";
+import { FaInstagram } from "react-icons/fa";
+import { BsTwitterX } from "react-icons/bs";
+import { FaPinterest } from "react-icons/fa";
+import { FaThreads } from "react-icons/fa6";
 export default function Footer() {
   return (
     <footer className="bg-black text-white pt-10">
@@ -7,18 +12,18 @@ export default function Footer() {
 
         {/* LOGO */}
         <img
-          src="src\image\logo.png"   // 👈 Put logo inside public folder
+          src="src\image\logo_white.png"   // 👈 Put logo inside public folder
           alt="The Second Wife"
-          className="mx-auto w-[150px] "
+          className="mx-auto w-[210px] "
         />
 
         {/* TAGLINE */}
-        <p className="text-[14px] tracking-wide text-white/90 ">
+        <p className="text-[15px] mt-2 tracking-wide text-white font-cinzel mb-4">
           She ate in peace—because The Second Wife cooked in style!
         </p>
 
         {/* DESCRIPTION */}
-        <p className="text-[13px] leading-[1.6] text-white/80 max-w-[700px] mx-auto">
+        <p className="text-[15px] leading-[1.6] text-white max-w-[700px] mx-auto font-cinzel">
           She deserves more than just a break—she deserves flavor crafted with care.
           At The Second Wife, every dish is a love letter from our kitchen to your table.
           Let her sit back, savor, and be truly served — because The Second Wife cherish
@@ -26,51 +31,46 @@ export default function Footer() {
         </p>
 
         {/* SOCIAL ICONS */}
-        <div className="flex justify-center gap-7 mt-7 text-[20px] text-white/90">
+        <div className="flex justify-center gap-7 mt-7 text-[20px] text-white">
 
           <a
             href="https://www.facebook.com/"
             target="_blank"
             rel="noopener noreferrer"
-            className="hover:text-[#d88900] transition"
           >
-            <i className="fa-brands fa-facebook"></i>
+            <FaFacebook size={25}/>
           </a>
 
           <a
             href="https://www.instagram.com/"
             target="_blank"
             rel="noopener noreferrer"
-            className="hover:text-[#d88900] transition"
           >
-            <i className="fa-brands fa-instagram"></i>
+            <FaInstagram size={25}/>
           </a>
 
           <a
             href="https://twitter.com/"
             target="_blank"
             rel="noopener noreferrer"
-            className="hover:text-[#d88900] transition"
           >
-            <i className="fa-brands fa-x-twitter"></i>
+            <BsTwitterX size={20}/>
           </a>
 
           <a
             href="https://www.pinterest.com/"
             target="_blank"
             rel="noopener noreferrer"
-            className="hover:text-[#d88900] transition"
           >
-            <i className="fa-brands fa-pinterest"></i>
+            <FaPinterest size={25}/>
           </a>
 
           <a
             href="https://www.threads.net/"
             target="_blank"
             rel="noopener noreferrer"
-            className="hover:text-[#d88900] transition"
           >
-            <i className="fa-brands fa-threads"></i>
+            <FaThreads size={25}/>
           </a>
 
         </div>
@@ -80,7 +80,7 @@ export default function Footer() {
       <div className="border-t border-[#d88900] mt-10"></div>
 
       {/* COPYRIGHT BAR */}
-      <div className="bg-[#0f1620] text-center text-[13px] py-2 tracking-wide">
+      <div className="bg-[#0f1620] text-center text-[13px] py-4 tracking-wide font-cinzel">
         COPYRIGHT © 2026 THE SECOND WIFE. ALL RIGHTS RESERVED.
       </div>
 
