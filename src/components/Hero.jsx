@@ -103,7 +103,7 @@ function Hero() {
         </div>
       </div>
 
-      <div className="w-full bg-header flex flex-col items-center justify-center py-5 px-4 text-center">
+      <div className="w-full bg-[#DA8700] flex flex-col items-center justify-center py-5 px-4 text-center">
         <div className="flex flex-col items-center justify-center">
           <p className="font-cinzel text-white font-semibold flex justify-center items-center mt-4 text-base sm:text-lg md:text-xl">
             <FaUtensils size={18} className="mr-2 sm:mr-4" />7 DAYS OF FLAVOURS!

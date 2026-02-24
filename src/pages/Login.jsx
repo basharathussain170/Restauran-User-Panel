@@ -54,7 +54,7 @@ export default function Login() {
       <div className="absolute inset-0 bg-black/50"></div>
 
       {/* CARD */}
-      <div className="relative bg-[#d88900] w-[560px] max-w-[94%] rounded-xl px-10 py-10 text-center shadow-2xl">
+      <div className="relative bg-[#DA8700] w-[500px] max-w-[80%] rounded-xl px-10 py-8 text-center shadow-2xl">
 
         <h1 className="text-white font-bold tracking-[0.25em] text-2xl">
           THE SEC<span className="text-red-600">O</span>ND WIFE
@@ -110,7 +110,7 @@ export default function Login() {
           {/* LOGIN BUTTON */}
           <button
             onClick={handleLogin}
-            className="w-full bg-red-500 hover:bg-red-600 transition text-white py-3 rounded-md text-sm font-semibold tracking-wide"
+            className="w-full bg-[#a50d17] transition text-white py-3 rounded-md text-sm font-semibold tracking-wide"
           >
             LOGIN
           </button>

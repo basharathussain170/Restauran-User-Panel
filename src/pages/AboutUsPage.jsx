@@ -17,8 +17,8 @@ export default function AboutUs() {
           {/* LEFT CONTENT */}
           <div className="w-full md:max-w-xl">
             <div className="flex items-center gap-3 mb-4">
-              <span className="w-10 md:w-12 h-[2px] bg-[#d88c18]" />
-              <p className="text-[#d88c18] uppercase tracking-widest text-[11px] md:text-sm">
+              <span className="w-10 md:w-12 h-[2px] bg-[#DA8700]" />
+              <p className="text-[#DA8700] uppercase tracking-widest text-[11px] md:text-sm">
                 About Us
               </p>
             </div>
@@ -41,8 +41,8 @@ export default function AboutUs() {
             </p>
 
             <div className="flex items-center gap-3 mb-4">
-              <span className="w-10 md:w-12 h-[2px] bg-[#d88c18]" />
-              <p className="text-[#d88c18] uppercase tracking-widest text-[11px] md:text-sm">
+              <span className="w-10 md:w-12 h-[2px] bg-[#DA8700]" />
+              <p className="text-[#DA8700] uppercase tracking-widest text-[11px] md:text-sm">
                 Our Promise
               </p>
             </div>
@@ -98,8 +98,8 @@ export default function AboutUs() {
           {/* RIGHT CONTENT */}
           <div className="w-full md:max-w-xl">
             <div className="flex items-center gap-3 mb-4">
-              <span className="w-10 md:w-12 h-[2px] bg-[#d88c18]" />
-              <p className="text-[#d88c18] uppercase tracking-widest text-[11px] md:text-sm">
+              <span className="w-10 md:w-12 h-[2px] bg-[#DA8700]" />
+              <p className="text-[#DA8700] uppercase tracking-widest text-[11px] md:text-sm">
                 About Us
               </p>
             </div>
@@ -115,16 +115,16 @@ export default function AboutUs() {
             </p>
 
             <div className="flex items-center gap-6 flex-wrap">
-              <button className="bg-[#d88c18] text-white px-6 py-3 rounded-md font-medium hover:bg-[#b87412] transition">
+              <button className="bg-[#DA8700] text-white px-6 py-3 rounded-md font-medium hover:bg-[#b87412] transition">
                 Read More
               </button>
 
               <div className="flex items-center gap-5 text-lg">
-                <FaFacebookF className="cursor-pointer hover:text-[#d88c18]" />
-                <FaInstagram className="cursor-pointer hover:text-[#d88c18]" />
-                <FaXTwitter className="cursor-pointer hover:text-[#d88c18]" />
-                <SiThreads className="cursor-pointer hover:text-[#d88c18]" />
-                <FaPinterestP className="cursor-pointer hover:text-[#d88c18]" />
+                <FaFacebookF className="cursor-pointer hover:text-[#DA8700]" />
+                <FaInstagram className="cursor-pointer hover:text-[#DA8700]" />
+                <FaXTwitter className="cursor-pointer hover:text-[#DA8700]" />
+                <SiThreads className="cursor-pointer hover:text-[#DA8700]" />
+                <FaPinterestP className="cursor-pointer hover:text-[#DA8700]" />
               </div>
             </div>
           </div>
