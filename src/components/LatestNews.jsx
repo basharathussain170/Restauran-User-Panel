@@ -70,36 +70,46 @@ function LatestNews() {
               {/* Icons */}
               <div className="flex  items-center gap-2 sm:gap-3 md:gap-4">
                 <a
-                  href="#"
-                  className="flex-shrink-0 w-9 h-9 sm:w-10 sm:h-10 flex items-center justify-center rounded-full bg-transparent hover:bg-orange-600 text-white transition-all duration-300"
+                  href="https://www.facebook.com/"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="flex-shrink-0 w-9 h-9 sm:w-10 sm:h-10 flex items-center justify-center rounded-full bg-transparent hover:bg-[#DA8700] text-white transition-all duration-300"
                 >
                   <FaFacebookF size={25} />
                 </a>
 
                 <a
-                  href="#"
-                  className="flex-shrink-0 w-9 h-9 sm:w-10 sm:h-10 flex items-center justify-center rounded-full bg-transparent hover:bg-orange-600 text-white transition-all duration-300"
+                  href="https://www.instagram.com/"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="flex-shrink-0 w-9 h-9 sm:w-10 sm:h-10 flex items-center justify-center rounded-full bg-transparent hover:bg-[#DA8700] text-white transition-all duration-300"
                 >
                   <FaInstagram size={25} />
                 </a>
 
                 <a
-                  href="#"
-                  className="flex-shrink-0 w-9 h-9 sm:w-10 sm:h-10 flex items-center justify-center rounded-full bg-transparent hover:bg-orange-600 text-white transition-all duration-300"
+                  href="https://www.threads.net/"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="flex-shrink-0 w-9 h-9 sm:w-10 sm:h-10 flex items-center justify-center rounded-full bg-transparent hover:bg-[#DA8700] text-white transition-all duration-300"
                 >
                   <FaThreads size={25} />
                 </a>
 
                 <a
-                  href="#"
-                  className="flex-shrink-0 w-9 h-9 sm:w-10 sm:h-10 flex items-center justify-center rounded-full bg-transparent hover:bg-orange-600 text-white transition-all duration-300"
+                  href="https://twitter.com/"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="flex-shrink-0 w-9 h-9 sm:w-10 sm:h-10 flex items-center justify-center rounded-full bg-transparent hover:bg-[#DA8700] text-white transition-all duration-300"
                 >
                   <BsTwitterX size={25} />
                 </a>
 
                 <a
-                  href="#"
-                  className="flex-shrink-0 w-9 h-9 sm:w-10 sm:h-10 flex items-center justify-center rounded-full bg-transparent hover:bg-orange-600 text-white transition-all duration-300"
+                  href="https://www.pinterest.com/"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="flex-shrink-0 w-9 h-9 sm:w-10 sm:h-10 flex items-center justify-center rounded-full bg-transparent hover:bg-[#DA8700] text-white transition-all duration-300"
                 >
                   <FaPinterest size={25} />
                 </a>
