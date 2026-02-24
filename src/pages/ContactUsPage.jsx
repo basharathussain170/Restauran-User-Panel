@@ -1,113 +1,137 @@
+import { useState } from "react";
+import Lottie from "lottie-react";
+import emailAnimation from "../assets/contact_us.json";
+
 export default function ContactPage() {
+
+  // ⭐ FORM STATE
+  const [form, setForm] = useState({
+    name: "",
+    email: "",
+    phone: "",
+    message: "",
+  });
+
+  const [errors, setErrors] = useState({});
+
+  const handleChange = (e) => {
+    setForm({ ...form, [e.target.name]: e.target.value });
+  };
+
+  // ⭐ VALIDATION
+  const handleSubmit = () => {
+    const newErrors = {};
+
+    if (!form.name.trim()) newErrors.name = "Please enter your name";
+    if (!form.email.trim()) newErrors.email = "Please enter your email address";
+    if (!form.phone.trim()) newErrors.phone = "Please enter your phone number";
+    if (!form.message.trim()) newErrors.message = "Please enter your message";
+
+    setErrors(newErrors);
+
+    if (Object.keys(newErrors).length === 0) {
+      console.log("Form Submitted:", form);
+    }
+  };
+
   return (
-    <section
-      className="
-        w-full
-        bg-[#efefef]
-        py-12
-        px-[15px]
-        font-['Playfair_Display',serif]
-      "
-    >
-      {/* ⭐ LOAD FONT ONLY FOR THIS PAGE */}
+    <section className="w-full bg-[#efefef] py-12 px-4 sm:px-6 font-['Playfair_Display',serif]">
+
+      {/* FONT */}
       <link
         href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600&display=swap"
         rel="stylesheet"
       />
 
       {/* ================= HEADER ================= */}
-      <div className="max-w-7xl mx-auto bg-[#cc7a00] rounded-[28px] py-10 text-center text-white">
-        <span className="bg-white text-[#cc7a00] text-[13px] px-5 py-2 rounded-xl font-semibold">
+      <div className="max-w-7xl mx-auto bg-[#DA8700] rounded-[20px] sm:rounded-[28px] py-8 sm:py-10 text-center text-white">
+        <span className="bg-white text-[#DA8700] text-[12px] sm:text-[13px] px-4 py-2 rounded-xl font-semibold">
           WRITE TO US
         </span>
 
-        <h2 className="mt-4 text-[30px] font-semibold tracking-wide">
+        <h2 className="mt-4 text-[24px] sm:text-[30px] font-semibold tracking-wide">
           GET IN TOUCH
         </h2>
       </div>
 
       {/* ================= MAIN GRID ================= */}
-      <div className="max-w-7xl mx-auto grid lg:grid-cols-2 gap-14 mt-16">
+      <div className="max-w-7xl mx-auto grid lg:grid-cols-2 gap-10 lg:gap-14 mt-12 sm:mt-16">
 
         {/* ================= LEFT FORM ================= */}
-        <div className="bg-[#f6f6f6] border border-[#d6d6d6] rounded-[12px] p-7">
+        <div className="bg-[#f6f6f6] border border-[#d6d6d6] rounded-[12px] p-5 sm:p-7">
 
-          <h3 className="text-[22px] font-semibold">LET’S TALK!</h3>
+          <h3 className="text-[20px] sm:text-[22px] font-semibold">LET’S TALK!</h3>
 
-          <p className="text-[#444] text-[15px] mt-1">
+          <p className="text-[#444] text-[14px] sm:text-[15px] mt-1">
             Get in touch us using the enquiry form or contact details below
           </p>
 
           <div className="border-b border-[#e3c8a6] my-5"></div>
 
           {/* ⭐ FORM */}
-          <form className="space-y-4">
+          <form className="space-y-4" onSubmit={(e)=>e.preventDefault()}>
 
-            <input
-              placeholder="Enter full name"
-              className="
-                w-full
-                bg-[#e9e9e9]
-                rounded-lg
-                px-4
-                py-3
-                outline-none
-                placeholder:font-['Playfair_Display',serif]
-              "
-            />
+            {/* NAME */}
+            <div>
+              <input
+                name="name"
+                value={form.name}
+                onChange={handleChange}
+                placeholder="Enter full name"
+                className={`w-full bg-[#e9e9e9] rounded-lg px-4 py-3 outline-none ${
+                  errors.name ? "border border-red-500" : ""
+                }`}
+              />
+              {errors.name && <p className="text-red-500 text-xs mt-1">{errors.name}</p>}
+            </div>
 
-            <input
-              placeholder="Enter email address"
-              className="
-                w-full
-                bg-[#e9e9e9]
-                rounded-lg
-                px-4
-                py-3
-                outline-none
-                placeholder:font-['Playfair_Display',serif]
-              "
-            />
+            {/* EMAIL */}
+            <div>
+              <input
+                name="email"
+                value={form.email}
+                onChange={handleChange}
+                placeholder="Enter email address"
+                className={`w-full bg-[#e9e9e9] rounded-lg px-4 py-3 outline-none ${
+                  errors.email ? "border border-red-500" : ""
+                }`}
+              />
+              {errors.email && <p className="text-red-500 text-xs mt-1">{errors.email}</p>}
+            </div>
 
-            <input
-              placeholder="Enter phone number"
-              className="
-                w-full
-                bg-[#e9e9e9]
-                rounded-lg
-                px-4
-                py-3
-                outline-none
-                placeholder:font-['Playfair_Display',serif]
-              "
-            />
+            {/* PHONE */}
+            <div>
+              <input
+                name="phone"
+                value={form.phone}
+                onChange={handleChange}
+                placeholder="Enter phone number"
+                className={`w-full bg-[#e9e9e9] rounded-lg px-4 py-3 outline-none ${
+                  errors.phone ? "border border-red-500" : ""
+                }`}
+              />
+              {errors.phone && <p className="text-red-500 text-xs mt-1">{errors.phone}</p>}
+            </div>
 
-            <textarea
-              rows={4}
-              placeholder="Enter message"
-              className="
-                w-full
-                bg-[#e9e9e9]
-                rounded-lg
-                px-4
-                py-3
-                outline-none
-                placeholder:font-['Playfair_Display',serif]
-              "
-            />
+            {/* MESSAGE */}
+            <div>
+              <textarea
+                name="message"
+                value={form.message}
+                onChange={handleChange}
+                rows={4}
+                placeholder="Enter message"
+                className={`w-full bg-[#e9e9e9] rounded-lg px-4 py-3 outline-none ${
+                  errors.message ? "border border-red-500" : ""
+                }`}
+              />
+              {errors.message && <p className="text-red-500 text-xs mt-1">{errors.message}</p>}
+            </div>
 
             <button
               type="button"
-              className="
-                w-full
-                bg-[#cc7a00]
-                text-white
-                font-semibold
-                py-3
-                rounded-lg
-                hover:bg-[#b96f00]
-                transition
-              "
+              onClick={handleSubmit}
+              className="w-full bg-[#DA8700] text-white font-semibold py-3 rounded-lg hover:bg-[#b96f00] transition"
             >
               SUBMIT
             </button>
@@ -117,20 +141,17 @@ export default function ContactPage() {
         {/* ================= RIGHT SIDE ================= */}
         <div className="flex flex-col items-center lg:items-start">
 
-          {/* IMAGE */}
-          <img
-            src="https://cdn-icons-png.flaticon.com/512/561/561127.png"
-            alt="contact"
-            className="w-[260px] mb-10 opacity-90"
+          <Lottie
+            animationData={emailAnimation}
+            loop
+            className="w-[220px] sm:w-[260px] mb-10 opacity-90"
           />
 
           {/* CONTACT DETAILS */}
           <div className="space-y-6">
 
             <div className="flex gap-4">
-              <div className="w-10 h-10 rounded-lg border border-[#ccc] flex items-center justify-center">
-                📞
-              </div>
+              <div className="w-10 h-10 rounded-lg border border-[#ccc] flex items-center justify-center">📞</div>
               <div>
                 <p className="text-[18px] font-medium">Phone Number</p>
                 <p className="text-[#444]">(408) 963-6690</p>
@@ -138,9 +159,7 @@ export default function ContactPage() {
             </div>
 
             <div className="flex gap-4">
-              <div className="w-10 h-10 rounded-lg border border-[#ccc] flex items-center justify-center">
-                ✉️
-              </div>
+              <div className="w-10 h-10 rounded-lg border border-[#ccc] flex items-center justify-center">✉️</div>
               <div>
                 <p className="text-[18px] font-medium">Email Address</p>
                 <p className="text-[#444]">thesecondwifeusa@gmail.com</p>
@@ -148,9 +167,7 @@ export default function ContactPage() {
             </div>
 
             <div className="flex gap-4">
-              <div className="w-10 h-10 rounded-lg border border-[#ccc] flex items-center justify-center">
-                📍
-              </div>
+              <div className="w-10 h-10 rounded-lg border border-[#ccc] flex items-center justify-center">📍</div>
               <div>
                 <p className="text-[18px] font-semibold">Address</p>
                 <p className="text-[#444] text-[14px]">

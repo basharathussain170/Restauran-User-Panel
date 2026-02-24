@@ -124,7 +124,7 @@ function Reservation() {
                   ></textarea>
                 </div>
                 <div>
-                  <button className="w-full bg-[rgba(251,98,3,0.84)] text-white py-2 rounded-xl font-cinzel font-semibold hover:bg-[#e1a009] transition-colors duration-300">
+                  <button className="w-full bg-[#DA8700] text-white py-2 rounded-xl font-cinzel font-semibold hover:bg-[#e1a009] transition-colors duration-300">
                     FIND A TABLE
                   </button>
                 </div>

@@ -461,9 +461,10 @@ const Menu = () => {
           Featured Dishes
         </h3>
 
-        {/* Center Title with Lines */}
-        <div className="flex items-center justify-center gap-6 mt-5">
-          {/* <div className="h-[1px] w-24 bg-gray-500"></div> */}
+  {/* Small Heading */}
+  <h3 className="text-[#DA8700] text-lg font-semibold tracking-widest uppercase">
+    Featured Dishes
+  </h3>
 
           <h2 className="inline-block text-xl md:text-2xl border-t-2 border-b-2 border-gray-900 px-4 py-1 font-cinzel tracking-[3px] uppercase text-gray-800">
             Explore Menu Options
