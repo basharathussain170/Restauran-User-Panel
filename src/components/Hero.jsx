@@ -5,21 +5,17 @@ import { FaInstagram } from "react-icons/fa";
 import { BsTwitterX } from "react-icons/bs";
 import { FaPinterest } from "react-icons/fa";
 import { FaThreads } from "react-icons/fa6";
+import heroBackground from "../assets/background.png";
 function Hero() {
   const heroImg = IMAGES?.hero;
-  const fallbackImg =
-    "https://images.unsplash.com/photo-1414235077428-338989a2e8c0?w=1920&h=1080&fit=crop";
-
+  const fallbackImg = heroBackground;
   return (
     <div>
       <div className="relative min-h-screen pt-24 md:pt-32 overflow-hidden px-10">
         {/* Background */}
         <div className="absolute inset-0 -z-10">
           <img
-            src={
-              heroImg ||
-              "https://api.secondwifebites.com/api/uploads/6883454cce644-prawns.png"
-            }
+           src={heroImg || heroBackground}
             alt="Hero background"
             className="w-full h-full object-cover"
             onError={(e) => {
@@ -32,7 +28,7 @@ function Hero() {
         <div className="flex flex-col justify-center items-center text-center px-4">
           {/* WELCOME */}
           <div>
-            <h2 className="font-cinzel tracking-wide text-lg sm:text-xl md:text-2xl lg:text-[2.55rem] font-bold text-green-400 md:mb-4">
+            <h2 className="font-cinzel tracking-wide text-lg sm:text-xl md:text-2xl lg:text-[2.1rem] font-bold text-green-400 md:mb-4">
               <span className="text-[1.2em] leading-none">W</span>
               ELCOME
             </h2>
@@ -40,13 +36,13 @@ function Hero() {
 
           {/* TO */}
           <div>
-            <h2 className="font-cinzel text-lg sm:text-xl md:text-2xl lg:text-[2.55rem] font-bold text-green-400 md:mb-4 tracking-wide">
+            <h2 className="font-cinzel text-lg sm:text-xl md:text-2xl lg:text-[2.1rem] font-bold text-green-400 md:mb-4 tracking-wide">
               TO
             </h2>
           </div>
 
           {/* THE SECOND WIFE */}
-          <h2 className="font-cinzel text-lg sm:text-xl md:text-2xl lg:text-[2.55rem] font-bold text-green-400 mb-2 md:mb-4 tracking-wide">
+          <h2 className="font-cinzel text-lg sm:text-xl md:text-2xl lg:text-[2.1rem] font-bold text-green-400 mb-2 md:mb-4 tracking-wide">
             <span className="text-[1.2em] leading-none">T</span>
             HE <span className="text-[1.2em] leading-none">S</span>ECOND{" "}
             <span className="text-[1.2em] leading-none">W</span>IFE
@@ -62,7 +58,7 @@ function Hero() {
           {/* line 1 */}
           <p
             className="font-cinzel font-bold text-white tracking-wide
-                         text-base sm:text-lg md:text-2xl lg:text-[2.25rem] mt-2"
+                         text-base sm:text-lg md:text-2xl lg:text-[2.1rem] mt-2"
           >
             <span className="text-[1.1em] leading-none">S</span>HE{" "}
             <span className="text-[1.1em] leading-none">A</span>TE IN{" "}
@@ -73,7 +69,7 @@ function Hero() {
           {/* line 2 + responsive break */}
           <p
             className="font-cinzel font-bold text-white tracking-wide mt-1
-                         text-base sm:text-lg md:text-2xl lg:text-[2.25rem]"
+                         text-base sm:text-lg md:text-2xl lg:text-[2.1rem]"
           >
             THE <span className="text-[1.1em] leading-none">S</span>ECOND{" "}
             <span className="text-[1.1em] leading-none">W</span>IFE{" "}
