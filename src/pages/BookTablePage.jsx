@@ -53,31 +53,31 @@ export default function BookTablePage() {
 
                 {/* DATE */}
                 <div>
-                  <label className="block mb-1 text-sm">Date to come</label>
+                  <label className="block mb-1 text-[17px] md:text-lg">Date to come</label>
                   <input
                     readOnly
                     value={date}
                     onClick={() => setOpenDateModal(true)}
                     placeholder="Select date"
-                    className="w-full bg-gray-200 rounded-lg px-4 py-3 outline-none cursor-pointer"
+                    className="w-full bg-gray-200 tracking-wide placeholder:text-black rounded-lg px-4 py-3 outline-none cursor-pointer"
                   />
                 </div>
 
                 {/* TIME */}
                 <div>
-                  <label className="block mb-1 text-sm">Time to come</label>
+                  <label className="block mb-1 text-[17px] md:text-lg">Time to come</label>
                   <input
                     readOnly
                     value={time}
                     onClick={() => setOpenTimeModal(true)}
                     placeholder="Select time"
-                    className="w-full bg-gray-200 rounded-lg px-4 py-3 outline-none cursor-pointer"
+                    className="w-full bg-gray-200 tracking-wide placeholder:text-black rounded-lg px-4 py-3 outline-none cursor-pointer"
                   />
                 </div>
 
                 {/* PEOPLE */}
                 <div>
-                  <label className="block mb-1 text-sm">
+                  <label className="block mb-1 text-[17px] md:text-lg">
                     Number of person
                   </label>
 
@@ -86,17 +86,17 @@ export default function BookTablePage() {
                     value={people ? `${people} PEOPLE` : ""}
                     onClick={() => setOpenPeopleModal(true)}
                     placeholder="How many person will attend"
-                    className="w-full bg-gray-200 rounded-lg px-4 py-3 outline-none cursor-pointer"
+                    className="w-full bg-gray-200 tracking-wide placeholder:text-black rounded-lg px-4 py-3 outline-none cursor-pointer"
                   />
                 </div>
 
                 {/* NOTES */}
                 <div>
-                  <label className="block mb-1 text-sm">Notes</label>
+                  <label className="block mb-1 text-[17px] md:text-lg">Notes</label>
                   <textarea
                     rows={3}
                     placeholder="e.g. Please provide 2 baby chair"
-                    className="w-full bg-gray-200 rounded-lg px-4 py-3 outline-none"
+                    className="w-full bg-gray-200 tracking-wide placeholder:text-black rounded-lg px-4 py-3 outline-none"
                   />
                 </div>
 
