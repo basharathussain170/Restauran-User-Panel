@@ -32,7 +32,7 @@ function FeaturesSection() {
         {/* small gold line */}
         <div className="w-16 h-0.5 bg-[#DA8700] mx-auto mb-3" />
 
-        <p className="text-black text-sm font-cinzel font-semibold tracking-widest uppercase text-center mb-3">
+        <p className="text-black text-sm font-cinzel font-semibold tracking-wider uppercase text-center mb-3 ">
           FEATURES
         </p>
 
