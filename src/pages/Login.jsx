@@ -1,5 +1,6 @@
 import { useState } from "react";
 import { useNavigate } from "react-router-dom";
+import logoMain from "../assets/logo.svg"; // ✅ correct import
 
 export default function Login() {
   const navigate = useNavigate();
@@ -54,19 +55,14 @@ export default function Login() {
       <div className="absolute inset-0 bg-black/50"></div>
 
       {/* CARD */}
-      <div className="relative bg-[#DA8700] w-[500px] max-w-[80%] rounded-xl px-10 py-8 text-center shadow-2xl">
+      <div className="relative bg-[#d88900] w-[560px] max-w-[94%] rounded-xl px-10 py-10 text-center shadow-2xl">
 
-        <h1 className="text-white font-bold tracking-[0.25em] text-2xl">
-          THE SEC<span className="text-red-600">O</span>ND WIFE
-        </h1>
-
-        <p className="text-white/90 text-xs mt-1">
-          its not what you think 😉
-        </p>
-
-        <span className="inline-block mt-2 bg-white text-red-600 text-[10px] tracking-widest font-semibold px-3 py-[3px] rounded">
-          AUTHENTIC INDIAN FOOD
-        </span>
+        {/* ✅ LOGO */}
+        <img
+          src={logoMain}
+          alt="The Second Wife"
+          className="mx-auto h-auto w-auto max-h-16 sm:max-h-20 md:max-h-24 object-contain"
+        />
 
         {/* FORM */}
         <div className="mt-8 space-y-4">
@@ -110,7 +106,7 @@ export default function Login() {
           {/* LOGIN BUTTON */}
           <button
             onClick={handleLogin}
-            className="w-full bg-[#a50d17] transition text-white py-3 rounded-md text-sm font-semibold tracking-wide"
+            className="w-full bg-red-500 hover:bg-red-600 transition text-white py-3 rounded-md text-sm font-semibold tracking-wide"
           >
             LOGIN
           </button>
