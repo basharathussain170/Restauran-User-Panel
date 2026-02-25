@@ -122,10 +122,8 @@ function Header({ isScrolled = false }) {
                 <NavLink
                   to={item.to}
                   className={({ isActive }) =>
-                    `text-white/95 text-lg font-semibold tracking-wider uppercase py-2 px-1 transition border-b-2 border-transparent ${
-                      isActive
-                        ? "text-white border-tagline-red"
-                        : "hover:text-white"
+                    `text-lg font-semibold tracking-wider uppercase py-2 px-1 transition border-b-2 border-transparent ${
+                      isActive ? "text-white font-black" : "text-slate-100"
                     }`
                   }
                 >
@@ -198,9 +196,6 @@ function Header({ isScrolled = false }) {
                 alt="The Second Wife"
                 className="h-auto w-auto max-h-16 object-contain"
               />
-              <p className="text-white text-sm mt-2 tracking-wider uppercase">
-                AUTHENTIC INDIAN FOOD
-              </p>
             </NavLink>
           </div>
 
