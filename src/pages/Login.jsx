@@ -71,7 +71,7 @@ export default function Login() {
             name="mobile"
             onChange={handleChange}
             placeholder="Enter mobile number"
-            className="w-full bg-gray-200 px-4 py-3 rounded-md outline-none text-sm"
+            className="w-full placeholder:text-gray-700 placeholder:md:text-lg placeholder:text-[18px] px-4 py-3 rounded-md outline-none "
           />
 
           {/* OR */}
@@ -85,7 +85,7 @@ export default function Login() {
             name="email"
             onChange={handleChange}
             placeholder="Enter email address"
-            className="w-full bg-gray-200 px-4 py-3 rounded-md outline-none text-sm"
+            className="w-full  placeholder:text-gray-700 placeholder:md:text-lg placeholder:text-[18px] px-4 py-3 rounded-md outline-none"
           />
 
           <input
@@ -93,12 +93,12 @@ export default function Login() {
             type="password"
             onChange={handleChange}
             placeholder="Enter password"
-            className="w-full bg-gray-200 px-4 py-3 rounded-md outline-none text-sm"
+            className="w-full placeholder:text-gray-700 placeholder:md:text-lg placeholder:text-[18px] px-4 py-3 rounded-md outline-none text-sm"
           />
 
           <p
             onClick={() => navigate("/forget-password")}
-            className="text-right text-white text-xs cursor-pointer hover:underline"
+            className="text-right text-white text-sm md:text-lg cursor-pointer hover:underline"
           >
             Forget Password?
           </p>
@@ -106,14 +106,14 @@ export default function Login() {
           {/* LOGIN BUTTON */}
           <button
             onClick={handleLogin}
-            className="w-full bg-red-500 hover:bg-red-600 transition text-white py-3 rounded-md text-sm font-semibold tracking-wide"
+            className="w-full bg-red-500 hover:bg-red-600 transition text-white py-3 rounded-md text-sm font-bold tracking-wide font-cinzel"
           >
             LOGIN
           </button>
 
           <button
             onClick={() => navigate("/register")}
-            className="w-full bg-gray-700 hover:bg-gray-800 transition text-white py-3 rounded-md text-sm font-semibold tracking-wide"
+            className="w-full bg-gray-700 hover:bg-gray-800 transition text-white py-3 rounded-md text-sm font-semibold tracking-wide font-cinzel"
           >
             REGISTER NOW
           </button>

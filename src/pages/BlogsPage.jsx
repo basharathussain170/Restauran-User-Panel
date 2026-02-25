@@ -29,10 +29,10 @@ export default function BlogsPage() {
   }, []);
 
   return (
-    <section className="w-full lg:mt-10 bg-[#efefef] py-[50px] px-[15px] min-h-[60vh]">
+    <section className="w-full lg:mt-10  py-[50px] px-[15px] min-h-[60vh]">
       
       {/*  HEADING */}
-      <h2 className="text-center text-[20px] font-semibold text-[#c87400] mb-8">
+      <h2 className="text-center text-[24px] font-sansita tracking-wide font-semibold text-[#DA8700] mb-8">
         The Second Wife's Featured Blogs
       </h2>
 
@@ -53,7 +53,6 @@ export default function BlogsPage() {
               key={blog.id}
               className="
                 flex items-center gap-4
-                bg-[#f7f7f7]
                 border border-[#dddddd]
                 rounded-[18px]
                 px-5 py-4
@@ -66,7 +65,7 @@ export default function BlogsPage() {
               />
 
               <div>
-                <h3 className="text-[#c87400] text-[16px] font-medium">
+                <h3 className="text-[#DA8700] text-[20px] font-semibold">
                   {blog.title}
                 </h3>
 
