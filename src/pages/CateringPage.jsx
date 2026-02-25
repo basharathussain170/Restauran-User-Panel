@@ -188,6 +188,18 @@ export default function CateringPage() {
     });
   }, [active]);
 
+  useEffect(() => {
+    if (openModal) {
+      document.body.style.overflow = "hidden";
+    } else {
+      document.body.style.overflow = "auto";
+    }
+
+    return () => {
+      document.body.style.overflow = "auto";
+    };
+  }, [openModal]);
+
   const limits = { appetizers: 2, soup: 1, main: 1, };
 
   const handleSelect = (section, item) => {
@@ -219,11 +231,15 @@ export default function CateringPage() {
     return (
       <div
         onClick={() => handleSelect(sectionKey, text)}
-        className={`cursor-pointer rounded-xl shadow-lg px-4 py-3 text-sm md:text-base font-medium transition ${
-          isActive
-            ? "bg-[#DA8700] text-white"
-            : "bg-[#f5f5f5] text-gray-700 hover:shadow-lg"
-        }`}
+        className={`font-cinzel cursor-pointer font-bold rounded-xl
+          px-3 min-[380px]:px-4 py-3
+          text-[13.5px] min-[380px]:text-[14px] md:text-[16px]
+          leading-snug tracking-wide
+          transition-all duration-200 ${
+            isActive
+              ? "bg-[#DA8700] text-white shadow-[0_2px_12px_rgba(0,0,0,0.15)]"
+              : "text-gray-700 shadow-[0_2px_10px_rgba(0,0,0,0.12)] hover:shadow-[0_4px_16px_rgba(0,0,0,0.18)]"
+          }`}
       >
         {text}
       </div>
@@ -273,10 +289,10 @@ export default function CateringPage() {
   };
 
   return (
-    <section className="max-w-7xl mx-auto px-4 md:px-8 py-6">
+    <section className="max-w-7xl lg:mt-10 mx-auto px-4 md:px-8 py-6">
       {/* PACKAGE TABS */}
-      <div className="w-full overflow-x-auto scrollbar-hide border-b pb-3">
-        <div className="flex flex-nowrap justify-center whitespace-nowrap gap-6 text-sm md:text-base min-w-max mx-auto">
+      <div className="w-full overflow-x-auto border-b pb-3 scrollbar-hide">
+        <div className="flex flex-nowrap justify-center whitespace-nowrap gap-6 text-sm md:text-base min-w-max mx-auto mt-6">
           {packages.map((pkg, i) => (
             <button
               key={i}
@@ -294,7 +310,7 @@ export default function CateringPage() {
       </div>
 
       {/* HERO BANNER */}
-      <div
+          <div
   className="relative mt-6 rounded-2xl overflow-hidden 
              h-[200px] sm:h-[240px] md:h-[280px] lg:h-[320px]
              bg-center bg-cover flex items-center justify-center text-center
@@ -443,14 +459,13 @@ export default function CateringPage() {
                 />
               </div>
 
-          {/*  CUSTOM DATE INPUT */}
-          <input
-            readOnly
-            value={selectedDate ? selectedDate.toDateString() : ""}
-            placeholder="Select date"
-            onClick={() => setShowDatePicker(true)}
-            className="border rounded-lg p-3 bg-gray-100 cursor-pointer"
-          />
+              <div>
+                <p className="text-sm mb-1">Notes (Optional)</p>
+                <textarea
+                  placeholder="Enter note"
+                  className="w-full border rounded-lg p-3 bg-gray-100 text-black placeholder:text-black"
+                />
+              </div>
 
               <button
                 type="button"
