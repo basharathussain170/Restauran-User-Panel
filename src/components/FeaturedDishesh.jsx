@@ -102,7 +102,7 @@ const dishes = [
 
 const FeaturedDishes = () => {
   return (
-    <section className="bg-white py-12 px-4 md:px-16">
+    <section className="bg-white py-12 px-4 sm:px-6 md:px-16 overflow-hidden">
       {/* Heading */}
       <div className="text-center mb-12">
         <h2 className="text-[#c47a1b] font-sansita text-xl md:text-2xl font-semibold">
@@ -129,7 +129,7 @@ const FeaturedDishes = () => {
       {/* Items */}
       <div className="grid md:grid-cols-2 gap-14">
         {dishes.map((item) => (
-          <div key={item.id} className="flex gap-4 items-start">
+          <div key={item.id} className="flex gap-4 items-start min-w-0">
             {/* Image */}
             <img
               src={item.image}
@@ -138,11 +138,11 @@ const FeaturedDishes = () => {
             />
 
             {/* Content */}
-            <div className="flex-1">
+            <div className="flex-1 min-w-0">
               {/* Title + Line + Price */}
-              <div className="flex items-start">
+              <div className="flex items-start min-w-0">
                 {/* Title (wrap allowed) */}
-                <h4 className="text-[#c47a1b] font-cinzel text-lg md:text-xl uppercase font-semibold w-[45%] leading-snug">
+                <h4 className="text-[#c47a1b] font-cinzel text-base sm:text-lg md:text-xl uppercase font-semibold flex-1 min-w-0 leading-snug break-words">
                   {item.name}
                 </h4>
 
@@ -150,7 +150,7 @@ const FeaturedDishes = () => {
                 <div className="border-b-2 border-gray-600 mx-3 flex-1 mt-4"></div>
 
                 {/* Price (fixed width) */}
-                <span className="text-[#c47a1b] font-semibold w-[70px] text-right">
+                <span className="text-[#c47a1b] font-semibold w-[70px] shrink-0 text-right">
                   ${item.price}
                 </span>
               </div>
@@ -164,7 +164,7 @@ const FeaturedDishes = () => {
         ))}
       </div>
       <div className="text-center mt-16">
-        <div className="inline-block min-w-[280px] md:min-w-[340px]">
+        <div className="inline-block w-full max-w-[340px]">
           {/* Top Line */}
           <div className="h-[1px] bg-[#c47a1b] w-full mb-4"></div>
 

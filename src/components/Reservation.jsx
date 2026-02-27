@@ -1,4 +1,6 @@
 import React, { useState, useEffect } from "react";
+import Lottie from "lottie-react"; 
+import booktable from "../assets/book_table (1).json"
 
 function Reservation() {
   const [selectedTime, setSelectedTime] = useState("");
@@ -54,12 +56,11 @@ function Reservation() {
           <div className="grid md:grid-cols-2 gap-10 items-center">
             {/* LEFT ICON (Desktop) / TOP ICON (Mobile) */}
             <div className="flex justify-center">
-              <div className="w-64 h-64 md:w-96 md:h-96 rounded-full border-[14px] border-[#d4a03c] flex items-center justify-center">
+              <div className=" border-[#d4a03c] flex items-center justify-center">
                 {/* Replace with your image */}
-                <img
-                  src="/icon.png"
-                  alt="Reservation"
-                  className="w-32 md:w-52"
+                <Lottie
+                  animationData={booktable}
+                  loop={true}
                 />
               </div>
             </div>
@@ -300,11 +301,10 @@ function Reservation() {
                             key={i}
                             onClick={() => setTempDate(formatted)}
                             className={`h-10 w-10 mx-auto flex items-center justify-center rounded-full transition
-                    ${
-                      tempDate === formatted
-                        ? "bg-[#DA8700] text-white"
-                        : "hover:bg-[#DA8700] hover:text-white text-gray-700"
-                    }
+                    ${tempDate === formatted
+                                ? "bg-[#DA8700] text-white"
+                                : "hover:bg-[#DA8700] hover:text-white text-gray-700"
+                              }
                     `}
                           >
                             {i + 1}
@@ -371,10 +371,9 @@ function Reservation() {
                     key={time}
                     onClick={() => setTempValue(time)}
                     className={`rounded-xl p-3 transition
-                      ${
-                        tempValue === time
-                          ? "bg-[#DA8700] text-white"
-                          : "bg-gray-200 hover:bg-[#DA8700] hover:text-white"
+                      ${tempValue === time
+                        ? "bg-[#DA8700] text-white"
+                        : "bg-gray-200 hover:bg-[#DA8700] hover:text-white"
                       }
                     `}
                   >
@@ -392,11 +391,10 @@ function Reservation() {
                     key={i}
                     onClick={() => setTempValue(`${i + 1}`)}
                     className={`rounded-xl p-3 transition
-                    ${
-                      tempValue === `${i + 1}`
+                    ${tempValue === `${i + 1}`
                         ? "bg-[#DA8700] text-white"
                         : "bg-gray-200 hover:bg-[#DA8700] hover:text-white"
-                    }
+                      }
                   `}
                   >
                     {i + 1} People

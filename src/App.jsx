@@ -50,7 +50,7 @@ function App() {
   ];
 
   return (
-    <div className="min-h-screen flex flex-col">
+    <div className="min-h-screen flex flex-col overflow-x-hidden w-full max-w-[100vw]">
 
       {/* ✅ Header hidden on auth pages */}
       {!hideHeaderRoutes.includes(location.pathname) && (
@@ -59,14 +59,14 @@ function App() {
 
      
       <main
-  className={`${
-    hideHeaderRoutes.includes(location.pathname)
-      ? "pt-0"
-      : isScrolled
-      ? "pt-20"
-      : "pt-24"
-  }`}
->
+        className={`w-full overflow-x-hidden ${
+          hideHeaderRoutes.includes(location.pathname)
+            ? "pt-0"
+            : isScrolled
+            ? "pt-16 sm:pt-20 md:pt-20 lg:pt-24"
+            : "pt-[5.5rem] sm:pt-24 md:pt-28 lg:pt-40"
+        }`}
+      >
         <Routes>
           <Route path="/" element={<HomePage />} />
           <Route path="/menu" element={<MenuPage />} />
