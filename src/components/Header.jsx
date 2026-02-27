@@ -35,15 +35,15 @@ function Header({ isScrolled = false }) {
 
   return (
     <header
-      className="fixed  top-0 left-0   right-0 z-50 text-white transition-all duration-300 bg-[#DA8700]"
+      className="fixed top-0 left-0 right-0 z-50 w-full max-w-[100vw] overflow-x-hidden text-white bg-[#DA8700] lg:transition-all lg:duration-300"
     >
       {/* Desktop: expanded = stacked (logo top, nav bottom); compact = single row */}
       <div
-        className={`relative flex flex-col transition-all duration-300 ${
+        className={`relative flex flex-col w-full ${
           isCompact
-            ? "py-2 px-4 md:px-6 lg:py-2.5"
-            : "py-5 px-6 sm:py-6 sm:px-8 md:py-7 md:px-10 lg:pt-0 lg:py-6 lg:px-8 lg:pb-6"
-        } ${
+            ? "py-2 px-3 sm:px-4 md:px-6 lg:py-2.5"
+            : "py-4 px-4 sm:py-5 sm:px-6 md:py-6 md:px-8 lg:pt-0 lg:py-6 lg:px-8 lg:pb-6"
+        } lg:transition-all lg:duration-300 ${
           isCompact
             ? "lg:flex-row lg:items-center lg:justify-center lg:gap-6"
             : "lg:flex-col lg:gap-4"

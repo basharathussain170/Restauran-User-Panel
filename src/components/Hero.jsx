@@ -1,3 +1,4 @@
+import { useState } from "react";
 import { IMAGES } from "../config";
 import { FaUtensils } from "react-icons/fa6";
 import { FaFacebookF } from "react-icons/fa6";
@@ -9,9 +10,11 @@ import heroBackground from "../assets/background.png";
 function Hero() {
   const heroImg = IMAGES?.hero;
   const fallbackImg = heroBackground;
+  const [showPromoPopup, setShowPromoPopup] = useState(true);
+
   return (
-    <div>
-      <div className="relative min-h-screen pt-24 md:pt-32 overflow-hidden px-10">
+    <div className="-mt-2 overflow-hidden">
+      <div className="relative min-h-screen pt-2 sm:pt-4 md:pt-6 overflow-hidden px-4 sm:px-6 md:px-10">
         {/* Background */}
         <div className="absolute inset-0 -z-10">
           <img
@@ -25,10 +28,42 @@ function Hero() {
           <div className="absolute inset-0 bg-black/40" />
         </div>
 
+        {showPromoPopup && (
+          <div className="fixed inset-0 z-[70] flex items-center justify-center px-4 bg-black/40">
+            <div className="relative w-full max-w-[680px] rounded-2xl bg-white p-5 sm:p-7 shadow-2xl">
+              <button
+                aria-label="Close promotion popup"
+                onClick={() => setShowPromoPopup(false)}
+                className="absolute right-3 top-3 h-8 w-8 rounded-full bg-gray-100 text-gray-500 hover:bg-gray-200"
+              >
+                x
+              </button>
+              <div className="mx-auto max-w-[360px] text-center">
+                <p className="font-cinzel text-[#b55a5a] italic text-sm sm:text-base">
+                  Special Promotion
+                </p>
+                <h3 className="mt-2 text-2xl font-semibold text-gray-900">
+                  7 Days of Flavors!
+                </h3>
+                <p className="mt-2 text-sm text-gray-600 leading-6">
+                  Enjoy our Lunch Buffet (11:00 AM - 3:00 PM)
+                  <br />& A la Carte Dining (4:30 PM - 9:30 PM)
+                </p>
+                <button
+                  onClick={() => setShowPromoPopup(false)}
+                  className="mt-4 w-full rounded-full bg-[#ef4444] py-2 text-sm font-semibold text-white hover:bg-[#dc2626]"
+                >
+                  Order Now!
+                </button>
+              </div>
+            </div>
+          </div>
+        )}
+
         <div className="flex flex-col justify-center items-center text-center px-4">
           {/* WELCOME */}
           <div>
-            <h2 className="font-cinzel tracking-wide text-lg sm:text-xl md:text-2xl lg:text-[2.1rem] font-bold text-green-400 md:mb-4">
+            <h2 className="font-cinzel  tracking-wide text-lg sm:text-xl md:text-2xl lg:text-[2.1rem] font-bold text-green-400 md:mb-4">
               <span className="text-[1.2em] leading-none">W</span>
               ELCOME
             </h2>
@@ -122,25 +157,15 @@ function Hero() {
         </div>
       </div>
 
-      <div className="w-full bg-white py-12 px-4 md:px-12 lg:px-20 mt-10 shadow-lg">
-        <div className="max-w-7xl mx-auto flex flex-col md:flex-row items-center gap-10">
+      <div className="w-full bg-white py-12 px-4 sm:px-6 md:px-12 lg:px-20 mt-10 shadow-lg overflow-hidden">
+        <div className="max-w-7xl mx-auto flex flex-col md:flex-row items-center gap-8 md:gap-10">
           {/* Image */}
           {/* Image */}
           <div className="w-full md:w-1/2 flex justify-center">
             <img
               src="https://images.unsplash.com/photo-1414235077428-338989a2e8c0?w=800"
               alt="Delicious Dish"
-              className="
-                w-full
-                max-w-[520px]
-                h-[220px]
-                sm:h-[260px]
-                md:h-[320px]
-                lg:h-[380px]
-                xl:h-[420px]
-                object-cover
-                shadow-md
-              "
+              className="w-full max-w-[520px] h-[200px] sm:h-[260px] md:h-[320px] lg:h-[380px] xl:h-[420px] object-cover shadow-md min-w-0"
             />
           </div>
 

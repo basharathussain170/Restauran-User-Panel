@@ -22,10 +22,10 @@ const features = [
 
 function FeaturesSection() {
   return (
-    <section className="py-12 md:py-20 bg-white">
+    <section className="py-12 md:py-20 bg-white overflow-hidden">
       
       {/* top dotted line */}
-      <div className="mx-10 md:mx-[120px] h-[2px] bg-[linear-gradient(to_right,#9ca3af_0,#9ca3af_5px,transparent_5px,transparent_12px)] bg-[length:12px_2px] bg-repeat-x" />
+      <div className="mx-4 sm:mx-8 md:mx-[120px] h-[2px] bg-[linear-gradient(to_right,#9ca3af_0,#9ca3af_5px,transparent_5px,transparent_12px)] bg-[length:12px_2px] bg-repeat-x" />
 
       <div className="max-w-6xl mx-auto px-5 sm:px-6 pt-14 pb-10">
         
@@ -70,7 +70,7 @@ function FeaturesSection() {
       </div>
 
       {/* bottom dotted line */}
-      <div className="mx-10 md:mx-[120px] h-[2px] bg-[linear-gradient(to_right,#9ca3af_0,#9ca3af_5px,transparent_5px,transparent_12px)] bg-[length:12px_2px] bg-repeat-x" />
+      <div className="mx-4 sm:mx-8 md:mx-[120px] h-[2px] bg-[linear-gradient(to_right,#9ca3af_0,#9ca3af_5px,transparent_5px,transparent_12px)] bg-[length:12px_2px] bg-repeat-x" />
     </section>
   );
 }
