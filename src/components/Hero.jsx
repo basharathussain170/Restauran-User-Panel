@@ -60,7 +60,7 @@ function Hero() {
           </div>
         )}
 
-        <div className="flex flex-col justify-center items-center text-center px-4">
+        <div className="flex flex-col justify-center items-center text-center px-4 mt-20">
           {/* WELCOME */}
           <div>
             <h2 className="font-cinzel  tracking-wide text-lg sm:text-xl md:text-2xl lg:text-[2.1rem] font-bold text-green-400 md:mb-4">
