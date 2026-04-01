@@ -16,6 +16,7 @@ import AboutUsPage from './pages/AboutUsPage'
 import Login from './pages/Login'
 import ForgetPassword from './pages/Forgetpassword'
 import Register from './pages/Register'
+import ScheduleTastingPage from './pages/ScheduleTastingPage'
  
 const SCROLL_THRESHOLD = 80;
 
@@ -40,6 +41,7 @@ function App() {
     "/forget-password",
     "/register",
     "/order-online",
+    "/schedule-tasting",
   ];
 
   // ✅ Added for hiding header
@@ -47,6 +49,8 @@ function App() {
     "/login",
     "/forget-password",
     "/register",
+    "/catering",
+    "/schedule-tasting",
   ];
 
   return (
@@ -71,6 +75,7 @@ function App() {
           <Route path="/" element={<HomePage />} />
           <Route path="/menu" element={<MenuPage />} />
           <Route path="/catering" element={<CateringPage />} />
+          <Route path="/schedule-tasting" element={<ScheduleTastingPage />} />
           <Route path="/book-a-table" element={<BookTablePage />} />
           <Route path="/order-online" element={<OrderOnlinePage />} />
           <Route path="/gallery" element={<GalleryPage />} />
