@@ -72,6 +72,14 @@ export default function ScheduleTastingContent() {
   const [modal, setModal] = useState({ open: false, message: "" });
   const [showShareModal, setShowShareModal] = useState(false);
   const [copyStatus, setCopyStatus] = useState("");
+  const [showCheckoutInquiryModal, setShowCheckoutInquiryModal] = useState(false);
+  const [inquiryForm, setInquiryForm] = useState({
+    name: "",
+    email: "",
+    phone: "",
+    message: "",
+  });
+  const [inquirySubmitting, setInquirySubmitting] = useState(false);
   const calendarRef = useRef(null);
 
   useEffect(() => {
@@ -83,6 +91,13 @@ export default function ScheduleTastingContent() {
     document.addEventListener("mousedown", handleClickOutside);
     return () => document.removeEventListener("mousedown", handleClickOutside);
   }, []);
+
+  useEffect(() => {
+    document.body.style.overflow = showCheckoutInquiryModal ? "hidden" : "";
+    return () => {
+      document.body.style.overflow = "";
+    };
+  }, [showCheckoutInquiryModal]);
 
   const activeItems = tastingItemsByTab[activeTab] || [];
   const subtotal = cartItems.reduce((sum, item) => sum + item.unitPrice * item.quantity, 0);
@@ -171,11 +186,78 @@ export default function ScheduleTastingContent() {
     window.open(`https://wa.me/?text=${text}`, "_blank", "noopener,noreferrer");
   };
 
+  const isValidEmail = (value) => /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value.trim());
+
+  const handleOpenCheckoutInquiry = () => {
+    if (cartItems.length === 0) return;
+    setShowCheckoutInquiryModal(true);
+  };
+
+  const handleInquiryFieldChange = (field, value) => {
+    setInquiryForm((prev) => ({ ...prev, [field]: value }));
+  };
+
+  const handleInquirySubmit = async (e) => {
+    e.preventDefault();
+    const { name, email, phone, message } = inquiryForm;
+    if (!name.trim()) {
+      setModal({ open: true, message: "Please enter your name." });
+      return;
+    }
+    if (!isValidEmail(email)) {
+      setModal({ open: true, message: "Please enter a valid email address." });
+      return;
+    }
+    if (!phone.trim() || phone.replace(/\D/g, "").length < 7) {
+      setModal({ open: true, message: "Please enter a valid phone number." });
+      return;
+    }
+    if (!message.trim()) {
+      setModal({ open: true, message: "Please enter a message." });
+      return;
+    }
+
+    const inquiryPayload = {
+      source: "schedule-tasting-checkout",
+      name: name.trim(),
+      email: email.trim(),
+      phone: phone.trim(),
+      message: message.trim(),
+      orderType,
+      date: formattedDate || null,
+      address: addressValue,
+      cartItems: cartItems.map((row) => ({
+        id: row.id,
+        itemName: row.itemName,
+        selectedOption: row.selectedOption,
+        quantity: row.quantity,
+        unitPrice: row.unitPrice,
+      })),
+      cartSubtotal: subtotal,
+      cartTax: tax,
+      cartTotal: total,
+      submittedAt: new Date().toISOString(),
+    };
+
+    try {
+      setInquirySubmitting(true);
+      console.info("Schedule tasting checkout inquiry:", inquiryPayload);
+      setShowCheckoutInquiryModal(false);
+      setInquiryForm({ name: "", email: "", phone: "", message: "" });
+      setModal({
+        open: true,
+        message: "Thank you! Your inquiry was sent. We'll contact you shortly.",
+      });
+    } finally {
+      setInquirySubmitting(false);
+    }
+  };
+
   return (
     <section className="bg-[#f7f4ef] pt-24 text-[#1f2937] sm:pt-28">
       <div className="mx-auto max-w-7xl px-4 py-8 sm:px-6 sm:py-10">
         <div
-          className="rounded-2xl bg-cover bg-center p-5 sm:p-8"
+          className="rounded-2xl bg-cover bg-center p-6 sm:p-11 min-h-[240px] sm:min-h-[320px]"
           style={{
             backgroundImage:
               "url('https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?w=1600&auto=format&fit=crop')",
@@ -357,7 +439,11 @@ export default function ScheduleTastingContent() {
                   <div className="flex justify-between"><span>Tax:</span><span>${tax.toFixed(2)}</span></div>
                   <div className="flex justify-between font-semibold"><span>Total order:</span><span>${total.toFixed(2)} USD</span></div>
                 </div>
-                <button className="mt-4 w-full rounded-xl bg-[#da8700] py-3 font-cinzel font-bold text-white">
+                <button
+                  type="button"
+                  onClick={handleOpenCheckoutInquiry}
+                  className="mt-4 w-full rounded-xl bg-[#da8700] py-3 font-cinzel font-bold text-white hover:bg-[#b96f00]"
+                >
                   CHECKOUT
                 </button>
                 <div className="mt-3 grid grid-cols-2 gap-3">
@@ -381,7 +467,7 @@ export default function ScheduleTastingContent() {
       </div>
 
       {modal.open && (
-        <div className="fixed inset-0 z-[120] flex items-center justify-center bg-black/45 px-4">
+        <div className="fixed inset-0 z-[135] flex items-center justify-center bg-black/45 px-4">
           <div className="w-full max-w-md rounded-2xl bg-white p-6 text-center shadow-2xl">
             <p className="font-cinzel text-2xl font-semibold text-[#1f2937]">{modal.message}</p>
             <button
@@ -390,6 +476,108 @@ export default function ScheduleTastingContent() {
             >
               OK
             </button>
+          </div>
+        </div>
+      )}
+
+      {showCheckoutInquiryModal && (
+        <div className="fixed inset-0 z-[125] flex items-center justify-center overflow-y-auto bg-black/50 px-4 py-8">
+          <div
+            className="relative w-full max-w-lg rounded-2xl bg-white p-6 shadow-2xl"
+            role="dialog"
+            aria-modal="true"
+            aria-labelledby="tasting-inquiry-title"
+          >
+            <button
+              type="button"
+              onClick={() => setShowCheckoutInquiryModal(false)}
+              className="absolute right-4 top-4 text-2xl leading-none text-[#6b7280] hover:text-[#111827]"
+              aria-label="Close inquiry form"
+            >
+              ×
+            </button>
+            <h2
+              id="tasting-inquiry-title"
+              className="pr-8 font-cinzel text-2xl font-bold text-[#DA8700]"
+            >
+              Checkout inquiry
+            </h2>
+            <p className="mt-2 text-sm text-[#6b7280]">
+              Tell us how to reach you about this tasting order (${total.toFixed(2)} total).
+            </p>
+            <form onSubmit={handleInquirySubmit} className="mt-6 space-y-4">
+              <div>
+                <label htmlFor="tasting-inquiry-name" className="mb-1 block text-sm font-semibold text-[#374151]">
+                  Name
+                </label>
+                <input
+                  id="tasting-inquiry-name"
+                  type="text"
+                  autoComplete="name"
+                  value={inquiryForm.name}
+                  onChange={(e) => handleInquiryFieldChange("name", e.target.value)}
+                  className="w-full rounded-lg border border-[#e5e7eb] px-3 py-2 text-[#111827] outline-none ring-[#DA8700] focus:ring-2"
+                  placeholder="Your full name"
+                />
+              </div>
+              <div>
+                <label htmlFor="tasting-inquiry-email" className="mb-1 block text-sm font-semibold text-[#374151]">
+                  Email
+                </label>
+                <input
+                  id="tasting-inquiry-email"
+                  type="email"
+                  autoComplete="email"
+                  value={inquiryForm.email}
+                  onChange={(e) => handleInquiryFieldChange("email", e.target.value)}
+                  className="w-full rounded-lg border border-[#e5e7eb] px-3 py-2 text-[#111827] outline-none ring-[#DA8700] focus:ring-2"
+                  placeholder="you@example.com"
+                />
+              </div>
+              <div>
+                <label htmlFor="tasting-inquiry-phone" className="mb-1 block text-sm font-semibold text-[#374151]">
+                  Phone
+                </label>
+                <input
+                  id="tasting-inquiry-phone"
+                  type="tel"
+                  autoComplete="tel"
+                  value={inquiryForm.phone}
+                  onChange={(e) => handleInquiryFieldChange("phone", e.target.value)}
+                  className="w-full rounded-lg border border-[#e5e7eb] px-3 py-2 text-[#111827] outline-none ring-[#DA8700] focus:ring-2"
+                  placeholder="Your phone number"
+                />
+              </div>
+              <div>
+                <label htmlFor="tasting-inquiry-message" className="mb-1 block text-sm font-semibold text-[#374151]">
+                  Message
+                </label>
+                <textarea
+                  id="tasting-inquiry-message"
+                  rows={4}
+                  value={inquiryForm.message}
+                  onChange={(e) => handleInquiryFieldChange("message", e.target.value)}
+                  className="w-full resize-y rounded-lg border border-[#e5e7eb] px-3 py-2 text-[#111827] outline-none ring-[#DA8700] focus:ring-2"
+                  placeholder="Preferred time, party size, dietary notes…"
+                />
+              </div>
+              <div className="flex flex-col-reverse gap-3 pt-2 sm:flex-row sm:justify-end">
+                <button
+                  type="button"
+                  onClick={() => setShowCheckoutInquiryModal(false)}
+                  className="rounded-lg border border-[#d1d5db] px-6 py-2.5 font-cinzel text-sm font-semibold text-[#374151] hover:bg-[#f9fafb]"
+                >
+                  Cancel
+                </button>
+                <button
+                  type="submit"
+                  disabled={inquirySubmitting}
+                  className="rounded-lg bg-[#DA8700] px-6 py-2.5 font-cinzel text-sm font-bold uppercase tracking-wider text-white hover:bg-[#b96f00] disabled:opacity-60"
+                >
+                  {inquirySubmitting ? "Sending…" : "Send inquiry"}
+                </button>
+              </div>
+            </form>
           </div>
         </div>
       )}
