@@ -10,11 +10,12 @@ import logo from "../assets/logo.svg";
 const navItems = [
   { label: "HOME", to: "/" },
   { label: "MENU", to: "/menu" },
+  { label: "CORPORATE LUNCH", to: "/corporate-lunch" },
   { label: "CATERING", to: "/catering" },
   { label: "BOOK A TABLE", to: "/book-a-table" },
   { label: "ORDER ONLINE", to: "/order-online" },
   { label: "GALLERY", to: "/gallery" },
-  { label: "BLOGS", to: "/blogs" },
+  // { label: "BLOGS", to: "/blogs" },
   { label: "CONTACT US", to: "/contact-us" },
   { label: "ABOUT US", to: "/about-us" },
 ];
@@ -122,7 +123,7 @@ function Header({ isScrolled = false }) {
                 <NavLink
                   to={item.to}
                   className={({ isActive }) =>
-                    `text-lg font-semibold tracking-wider uppercase py-2 px-1 transition border-b-2 border-transparent ${
+                    `text-[16px] font-semibold tracking-wider uppercase py-2 px-1 transition border-b-2 border-transparent ${
                       isActive ? "text-white font-black" : "text-slate-100"
                     }`
                   }

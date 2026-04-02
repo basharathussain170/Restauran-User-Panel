@@ -17,6 +17,7 @@ import Login from './pages/Login'
 import ForgetPassword from './pages/Forgetpassword'
 import Register from './pages/Register'
 import ScheduleTastingPage from './pages/ScheduleTastingPage'
+import CorporateLunch from './pages/CorporateLunch';
  
 const SCROLL_THRESHOLD = 80;
 
@@ -74,6 +75,7 @@ function App() {
         <Routes>
           <Route path="/" element={<HomePage />} />
           <Route path="/menu" element={<MenuPage />} />
+          <Route path="/corporate-lunch" element={<CorporateLunch />} />
           <Route path="/catering" element={<CateringPage />} />
           <Route path="/schedule-tasting" element={<ScheduleTastingPage />} />
           <Route path="/book-a-table" element={<BookTablePage />} />
