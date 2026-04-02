@@ -25,22 +25,22 @@ function FeaturesSection() {
     <section className="py-12 md:py-20 bg-white overflow-hidden">
       
       {/* top dotted line */}
-      <div className="mx-4 sm:mx-8 md:mx-[120px] h-[2px] bg-[linear-gradient(to_right,#9ca3af_0,#9ca3af_5px,transparent_5px,transparent_12px)] bg-[length:12px_2px] bg-repeat-x" />
+      <div className="mx-4 sm:mx-8 md:mx-[110px] h-[1px] bg-[linear-gradient(to_right,#9ca3af_0,#9ca3af_5px,transparent_5px,transparent_12px)] bg-[length:12px_2px] bg-repeat-x" />
 
       <div className="max-w-6xl mx-auto px-5 sm:px-6 pt-14 pb-10">
         
         {/* small gold line */}
-        <div className="w-16 h-0.5 bg-[#DA8700] mx-auto mb-3" />
+        <div className="w-14 h-[3px] bg-[#da8700] mx-auto mb-3" />
 
         <p className="text-black text-sm font-cinzel font-semibold tracking-wider uppercase text-center mb-3 ">
           FEATURES
         </p>
 
-        <h2 className="text-2xl sm:text-3xl md:text-3xl font-cinzel font-bold text-black uppercase text-center mb-4 leading-snug">
-          WHY PEOPLE CHOOSE US
+        <h2 className="text-2xl font-cinzel font-bold text-black uppercase text-center mb-4 leading-snug tracking-wider">
+          <span className="text-3xl">W</span>HY PEOPLE CHOOSE US
         </h2>
 
-        <p className="text-gray-700 text-center text-lg max-w-2xl mx-auto mb-14 px-2">
+        <p className="text-gray-800 text-center text-lg max-w-2xl mx-auto mb-14 px-2">
           Our guests choose us not just for the food, but for the complete
           experience.
         </p>
@@ -54,14 +54,14 @@ function FeaturesSection() {
               <img
                 src={f.icon}
                 alt={f.title}
-                className="w-16 h-16 mx-auto mb-5"
+                className="w-32 h-16 mx-auto mb-5 scale-150"
               />
 
-              <h3 className="text-lg md:text-xl font-bold text-black uppercase mb-2">
+              <h3 className="text-lg md:text-xl font-bold text-black uppercase mb-2 mt-10">
                 {f.title}
               </h3>
 
-              <p className="text-gray-600 text-sm md:text-base">
+              <p className="text-black text-base md:text-lg font-bold">
                 {f.desc}
               </p>
             </div>
@@ -70,7 +70,7 @@ function FeaturesSection() {
       </div>
 
       {/* bottom dotted line */}
-      <div className="mx-4 sm:mx-8 md:mx-[120px] h-[2px] bg-[linear-gradient(to_right,#9ca3af_0,#9ca3af_5px,transparent_5px,transparent_12px)] bg-[length:12px_2px] bg-repeat-x" />
+      <div className="mx-4 sm:mx-8 md:mx-[110px] h-[2px] bg-[linear-gradient(to_right,#9ca3af_0,#9ca3af_5px,transparent_5px,transparent_12px)] bg-[length:12px_2px] bg-repeat-x" />
     </section>
   );
 }

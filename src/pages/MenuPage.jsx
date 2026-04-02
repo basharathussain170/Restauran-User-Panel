@@ -1,4 +1,5 @@
 import React, { useState, useEffect } from "react";
+import tandoori_chicken from "../assets/menu/appetizer/tandoori_chicken.jpeg"
 
 const categories = [
   "Appetizer & Tandoor",
@@ -22,7 +23,7 @@ const menuData = {
       price: "26.99",
       description:
         "Roasted chicken with bones & special blend of spicesRoasted chicken with bones & special blend of spices",
-      image: "https://images.unsplash.com/photo-1604908176997-125f25cc6f3d",
+      image: tandoori_chicken,
     },
     {
       id: 2,
@@ -439,7 +440,6 @@ const Menu = () => {
   const [activeCategory, setActiveCategory] = useState(categories[0]);
   const [items, setItems] = useState([]);
 
-  // 🔥 Simulating backend fetch
   useEffect(() => {
     // In future replace this with fetch call
     // fetch(`/api/menu?category=${activeCategory}`)
@@ -457,16 +457,14 @@ const Menu = () => {
           Featured Dishes
         </h3>
 
-  {/* Small Heading */}
-  <h3 className="text-[#DA8700] text-lg font-semibold tracking-widest uppercase">
-    Featured Dishes
-  </h3>
+        {/* Small Heading */}
+        <h3 className="text-[#DA8700] text-lg font-semibold tracking-widest uppercase">
+          Featured Dishes
+        </h3>
 
-          <h2 className="inline-block text-xl md:text-2xl border-t-2 border-b-2 border-gray-900 px-4 py-1 font-cinzel tracking-[3px] uppercase text-gray-800">
-            Explore Menu Options
-          </h2>
-
-         
+        <h2 className="inline-block text-xl md:text-2xl border-t-2 border-b-2 border-gray-900 px-4 py-1 font-cinzel tracking-[3px] uppercase text-gray-800">
+          Explore Menu Options
+        </h2>
       </div>
       <div className=" m-10 min-h-screen">
         {/* CATEGORY BAR */}

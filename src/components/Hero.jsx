@@ -1,16 +1,21 @@
 import { useState } from "react";
+import { useNavigate } from "react-router-dom";
 import { IMAGES } from "../config";
-import { FaUtensils } from "react-icons/fa6";
 import { FaFacebookF } from "react-icons/fa6";
 import { FaInstagram } from "react-icons/fa";
 import { BsTwitterX } from "react-icons/bs";
 import { FaPinterest } from "react-icons/fa";
 import { FaThreads } from "react-icons/fa6";
+import { RxCross1 } from "react-icons/rx";
 import heroBackground from "../assets/background.png";
+import aboutImg from "../assets/aboutImg.jpeg"
+import popup from "../assets/popup.jpg"
+
 function Hero() {
   const heroImg = IMAGES?.hero;
   const fallbackImg = heroBackground;
   const [showPromoPopup, setShowPromoPopup] = useState(true);
+  const navigate = useNavigate();
 
   return (
     <div className="-mt-2 overflow-hidden">
@@ -30,40 +35,54 @@ function Hero() {
 
         {showPromoPopup && (
           <div className="fixed inset-0 z-[70] flex items-center justify-center px-4 bg-black/40">
-            <div className="relative w-full max-w-[680px] rounded-2xl bg-white p-5 sm:p-7 shadow-2xl">
+            <div className="relative w-full max-w-[780px] min-h-[300px] sm:min-h-[350px] lg:h-[300px]  rounded-2xl bg-white shadow-2xl overflow-hidden flex flex-col sm:flex-row mt-28">
+              
+              {/* Close button */}
               <button
                 aria-label="Close promotion popup"
                 onClick={() => setShowPromoPopup(false)}
-                className="absolute right-3 top-3 h-8 w-8 rounded-full bg-gray-100 text-gray-500 hover:bg-gray-200"
+                className="absolute right-3 top-3 z-10 h-8 w-8 rounded-full  text-black bg-white hover:bg-gray-200 flex items-center justify-center transition "
               >
-                x
+                <RxCross1 fontSize={18} className="stroke-[0.5]"/>
               </button>
-              <div className="mx-auto max-w-[360px] text-center">
-                <p className="font-cinzel text-[#b55a5a] italic text-sm sm:text-base">
+
+              {/* Image */}
+              <div className="w-full sm:w-[45%] flex-shrink-0">
+                <img
+                  src={popup}
+                  alt="Lunch buffet"
+                  className="w-full h-48 sm:h-full object-cover"
+                />
+              </div>
+
+              {/* Content */}
+              <div className="flex flex-col justify-center px-6 py-8 sm:px-8">
+                <p className="font-cinzel text-[#b33d44] text-sm tracking-wide mb-2 font-medium">
                   Special Promotion
                 </p>
-                <h3 className="mt-2 text-2xl font-semibold text-gray-900">
-                  7 Days of Flavors!
+                <h3 className="font-cinzel font-bold text-xl sm:text-2xl tracking-wide text-black mb-3">
+                  7 Days of Lunch Buffet!
                 </h3>
-                <p className="mt-2 text-sm text-gray-600 leading-6">
-                  Enjoy our Lunch Buffet (11:00 AM - 3:00 PM)
-                  <br />& A la Carte Dining (4:30 PM - 9:30 PM)
+                <p className="font-cinzel text-black text-sm sm:text-base leading-relaxed mb-6">
+                  Enjoy our Lunch Buffet (11:00 AM – 3:00 PM)
+                  <br />& À la Carte Dining (4:30 PM – 9:30 PM)
                 </p>
                 <button
                   onClick={() => setShowPromoPopup(false)}
-                  className="mt-4 w-full rounded-full bg-[#ef4444] py-2 text-sm font-semibold text-white hover:bg-[#dc2626]"
+                  className="w-full rounded-lg bg-[#e40a19] hover:bg-[#dc2626] py-3 text-base font-semibold text-white tracking-normal font-cinzel"
                 >
-                  Order Now!
+                  Order Now
                 </button>
               </div>
+
             </div>
           </div>
         )}
 
-        <div className="flex flex-col justify-center items-center text-center px-4 mt-20">
+        <div className="flex flex-col justify-center items-center text-center px-4 mt-16">
           {/* WELCOME */}
           <div>
-            <h2 className="font-cinzel  tracking-wide text-lg sm:text-xl md:text-2xl lg:text-[2.1rem] font-bold text-green-400 md:mb-4">
+            <h2 className="font-cinzel  tracking-wide text-lg sm:text-xl md:text-2xl lg:text-[2.5rem] font-bold text-green-400 md:mb-4">
               <span className="text-[1.2em] leading-none">W</span>
               ELCOME
             </h2>
@@ -71,13 +90,13 @@ function Hero() {
 
           {/* TO */}
           <div>
-            <h2 className="font-cinzel text-lg sm:text-xl md:text-2xl lg:text-[2.1rem] font-bold text-green-400 md:mb-4 tracking-wide">
+            <h2 className="font-cinzel text-lg sm:text-xl md:text-2xl lg:text-[2.5rem] font-bold text-green-400 md:mb-4 tracking-wide">
               TO
             </h2>
           </div>
 
           {/* THE SECOND WIFE */}
-          <h2 className="font-cinzel text-lg sm:text-xl md:text-2xl lg:text-[2.1rem] font-bold text-green-400 mb-2 md:mb-4 tracking-wide">
+          <h2 className="font-cinzel text-lg sm:text-xl md:text-2xl lg:text-[2.5rem] font-bold text-green-400 mb-2 md:mb-4 tracking-wide">
             <span className="text-[1.2em] leading-none">T</span>
             HE <span className="text-[1.2em] leading-none">S</span>ECOND{" "}
             <span className="text-[1.2em] leading-none">W</span>IFE
@@ -85,7 +104,7 @@ function Hero() {
         </div>
 
         <div>
-          <div className="w-full max-w-[730px] h-px bg-white my-2 mx-auto md:mt-6" />
+          <div className="w-full max-w-[730px] h-px bg-white my-2 mx-auto md:mt-1" />
         </div>
 
         {/* Tagline */}
@@ -93,7 +112,7 @@ function Hero() {
           {/* line 1 */}
           <p
             className="font-cinzel font-bold text-white tracking-wide
-                         text-base sm:text-lg md:text-2xl lg:text-[2.1rem] mt-2"
+                         text-base sm:text-lg md:text-2xl lg:text-[2.5rem] mt-2"
           >
             <span className="text-[1.1em] leading-none">S</span>HE{" "}
             <span className="text-[1.1em] leading-none">A</span>TE IN{" "}
@@ -103,8 +122,8 @@ function Hero() {
 
           {/* line 2 + responsive break */}
           <p
-            className="font-cinzel font-bold text-white tracking-wide mt-1
-                         text-base sm:text-lg md:text-2xl lg:text-[2.1rem]"
+            className="font-cinzel font-bold text-white tracking-wide mt-2
+                         text-base sm:text-lg md:text-2xl lg:text-[2.5rem]"
           >
             THE <span className="text-[1.1em] leading-none">S</span>ECOND{" "}
             <span className="text-[1.1em] leading-none">W</span>IFE{" "}
@@ -112,7 +131,7 @@ function Hero() {
             {/* small screens → same line | md+ → break */}
             <span className="hidden md:block" />
             {/* STYLE line */}
-            <span className="block text-center mt-3">
+            <span className="block text-center mt-4">
               <span className="text-[1.1em] leading-none ">S</span>
               TYLE!
             </span>
@@ -134,24 +153,24 @@ function Hero() {
         </div>
       </div>
 
-      <div className="w-full bg-[#DA8700] flex flex-col items-center justify-center py-5 px-4 text-center">
+      <div className="w-full bg-[#ff9d00] flex flex-col items-center justify-center py-5 px-4 text-center">
         <div className="flex flex-col items-center justify-center">
-          <p className="font-cinzel text-white font-semibold flex justify-center items-center mt-4 text-base sm:text-lg md:text-xl">
-            <FaUtensils size={18} className="mr-2 sm:mr-4" />7 DAYS OF FLAVOURS!
+          <p className="text-white font-bold flex justify-center items-center mt-4 text-lg sm:text-xl md:text-2xl font-cinzel">
+            7 DAYS OF LUNCH BUFFET!
           </p>
         </div>
 
         <div className="flex flex-col items-center justify-center">
-          <p className="font-cinzel text-white font-semibold mt-3 text-base sm:text-lg md:text-xl">
-            ENJOY OUR LUNCH BUFFET (11:30AM - 3PM)
+          <p className="font-cinzel text-white mt-3 text-base sm:text-lg md:text-md tracking-wider">
+            ENJOY OUR LUNCH BUFFET (11:00AM - 3PM)
           </p>
-          <p className="font-cinzel text-white font-semibold text-base sm:text-lg md:text-xl">
-            & A LA CARTE DINING (4:30PM - 9:30PM)
+          <p className="font-cinzel text-white text-base sm:text-lg md:text-md tracking-wider">
+            & Á LA CARTE DINING (4:30PM - 9:30PM)
           </p>
         </div>
 
         <div className="mb-2">
-          <button className="bg-white text-orange-600 font-cinzel font-bold py-2 px-6 sm:px-8 rounded-full mt-5 hover:bg-gray-200 transition text-sm sm:text-base">
+          <button className="bg-white text-[#ffbb00] font-cinzel font-semibold py-3 px-4 sm:px-6 rounded-full mt-5 text-sm sm:text-base " onClick={()=>navigate("/menu")}>
             Order Now
           </button>
         </div>
@@ -159,11 +178,11 @@ function Hero() {
 
       <div className="w-full bg-white py-12 px-4 sm:px-6 md:px-12 lg:px-20 mt-10 shadow-lg overflow-hidden">
         <div className="max-w-7xl mx-auto flex flex-col md:flex-row items-center gap-8 md:gap-10">
-          {/* Image */}
+          
           {/* Image */}
           <div className="w-full md:w-1/2 flex justify-center">
             <img
-              src="https://images.unsplash.com/photo-1414235077428-338989a2e8c0?w=800"
+              src={aboutImg}
               alt="Delicious Dish"
               className="w-full max-w-[520px] h-[200px] sm:h-[260px] md:h-[320px] lg:h-[380px] xl:h-[420px] object-cover shadow-md min-w-0"
             />
@@ -172,63 +191,67 @@ function Hero() {
           {/* Content */}
           <div className="w-full md:w-1/2 text-left px-2 sm:px-0">
             {/* About label with line */}
-            <p className="text-orange-600 font-cinzel tracking-widest text-sm sm:text-base mb-3 flex items-center gap-3">
-              <span className="w-10 h-[2px] bg-orange-600"></span>
+            <p className="text-[#da8700] font-cinzel tracking-widest text-sm sm:text-base mb-10 flex items-center gap-3">
+              <span className="w-10 h-[3px] bg-[#da8700]"></span>
               ABOUT US
             </p>
 
             {/* Heading */}
-            <h2 className="text-2xl sm:text-3xl lg:text-4xl font-bold text-gray-900 mb-4 leading-tight">
+            <h2 className="text-xl sm:text-2xl lg:text-3xl font-bold text-gray-900 mb-4 leading-tight">
               Experience the Perfect Blend of Taste, Ambiance, and Hospitality.
             </h2>
 
             {/* Paragraph */}
-            <p className="text-gray-600 mb-6 text-sm sm:text-base leading-relaxed max-w-xl">
-              At our restaurant, we take pride in offering deliciously crafted
-              dishes made with the freshest ingredients, all served in a warm
-              and welcoming environment. Whether you're joining us for a casual
-              meal, a special occasion, or just a relaxing evening out, we're
-              here to make it unforgettable.
+            <p className="text-black mb-6 text-sm sm:text-base leading-relaxed max-w-xl">
+              At our restaurant, we take pride in offering deliciously crafted dishes made with the freshest ingredients, all served in a warm and welcoming environment. Whether you're joining us for a casual meal, a special occasion, or just a relaxing evening out, we’re here to make it unforgettable. Come savor the flavors and let us treat you to an exceptional dining experience.
             </p>
 
             <div className="flex items-center justify-start gap-2 sm:gap-4 md:gap-6 mt-5">
               {/* Button */}
-              <button className="shrink-0 bg-[#DA8700] text-white font-semibold py-2 px-2.5 md:py-2.5 md:px-6 font-cinzel rounded-lg hover:bg-[#c07500] transition">
+              <button
+                className="shrink-0 bg-[#DA8700] text-white text-lg font-semibold py-2 px-2.5 md:py-2.5 md:px-3 font-cinzel rounded-xl transition-all duration-150 active:scale-95 active:brightness-75 active:shadow-inner focus:outline-none focus-visible:ring-2 focus-visible:ring-yellow-300 focus-visible:ring-offset-2"
+                onClick={() => navigate("/about-us")}
+              >
                 Read More
               </button>
 
               {/* Icons */}
               <div className="flex  items-center gap-2 sm:gap-3 md:gap-4">
                 <a
-                  href="#"
+                  href="https://www.facebook.com/thesecondwifeusa"
+                  target="_blank"
                   className="flex-shrink-0 w-9 h-9 sm:w-10 sm:h-10 flex items-center justify-center rounded-full bg-transparent hover:bg-[#DA8700] text-black  transition-all duration-300"
                 >
                   <FaFacebookF size={25} />
                 </a>
 
                 <a
-                  href="#"
+                  href="https://www.instagram.com/thesecondwifeusa/"
+                  target="_blank"
                   className="flex-shrink-0 w-9 h-9 sm:w-10 sm:h-10 flex items-center justify-center rounded-full bg-transparent hover:bg-[#DA8700] text-black transition-all duration-300"
                 >
                   <FaInstagram size={25} />
                 </a>
 
                 <a
-                  href="#"
-                  className="flex-shrink-0 w-9 h-9 sm:w-10 sm:h-10 flex items-center justify-center rounded-full bg-transparent hover:bg-[#DA8700] text-black  transition-all duration-300"
-                >
-                  <FaThreads size={25} />
-                </a>
-
-                <a
-                  href="#"
+                  href="https://x.com/thesecondwifee"
+                  target="_blank"
                   className="flex-shrink-0 w-9 h-9 sm:w-10 sm:h-10 flex items-center justify-center rounded-full bg-transparent hover:bg-[#DA8700] text-black  transition-all duration-300"
                 >
                   <BsTwitterX size={25} />
                 </a>
 
                 <a
-                  href="#"
+                  href="https://www.threads.com/@thesecondwifeusa"
+                  target="_blank"
+                  className="flex-shrink-0 w-9 h-9 sm:w-10 sm:h-10 flex items-center justify-center rounded-full bg-transparent hover:bg-[#DA8700] text-black  transition-all duration-300"
+                >
+                  <FaThreads size={25} />
+                </a>
+
+                <a
+                  href="https://www.pinterest.com/thesecondwifeusa/"
+                  target="_blank"
                   className="flex-shrink-0 w-9 h-9 sm:w-10 sm:h-10 flex items-center justify-center rounded-full bg-transparent hover:bg-[#DA8700] text-black  transition-all duration-300"
                 >
                   <FaPinterest size={25} />

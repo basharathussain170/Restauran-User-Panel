@@ -1,118 +1,76 @@
+import kidsMenu from "../assets/onlineOrder/kidsMenu.avif"
+import soups from "../assets/onlineOrder/soup.avif"
+import indianFood from "../assets/onlineOrder/indianFood.jpg"
+import desert from "../assets/onlineOrder/desert.avif"
+import nonAlchohol from "../assets/onlineOrder/nonAlchohol.avif"
+import drinks from "../assets/onlineOrder/drinks.avif"
+
 const categories = [
   {
-    title: "KIDS MENU",
-    image:
-      "https://images.unsplash.com/photo-1568901346375-23c9450c58cd?w=400&h=300&fit=crop",
+    title: "Kids Menu",
+    image:kidsMenu,
   },
   {
-    title: "SOUPS",
-    image:
-      "https://images.unsplash.com/photo-1547592166-23ac45744acd?w=400&h=300&fit=crop",
+    title: "Soups",
+    image:soups,
   },
   {
-    title: "INDIAN MEALS",
-    image:
-      "https://images.unsplash.com/photo-1585937421612-70a008356fbe?w=400&h=300&fit=crop",
+    title: "Indian Meals",
+    image: indianFood,
   },
   {
-    title: "KIDS MENU",
-    image:
-      "https://images.unsplash.com/photo-1568901346375-23c9450c58cd?w=400&h=300&fit=crop",
+    title: "Desserts",
+    image: desert,
   },
   {
-    title: "SOUPS",
-    image:
-      "https://images.unsplash.com/photo-1547592166-23ac45744acd?w=400&h=300&fit=crop",
+    title: "Non Alcoholic Drinks",
+    image: nonAlchohol,
   },
   {
-    title: "INDIAN MEALS",
-    image:
-      "https://images.unsplash.com/photo-1585937421612-70a008356fbe?w=400&h=300&fit=crop",
-  },
-  {
-    title: "DESSERTS",
-    image:
-      "https://images.unsplash.com/photo-1578985545062-69928b1d9587?w=400&h=300&fit=crop",
-  },
-  {
-    title: "NON ALCOHOLIC DRINKS",
-    image:
-      "https://images.unsplash.com/photo-1621506289937-a8e4df240d0b?w=400&h=300&fit=crop",
-  },
-  {
-    title: "DRINKS",
-    image:
-      "https://images.unsplash.com/photo-1514362545857-3bc16c4c7d1b?w=400&h=300&fit=crop",
+    title: "Drinks",
+    image: drinks,
   },
 ];
 
-function OrderOnlineSection() {
+function Card({ cat }) {
   return (
-    <section className="py-12 md:py-18 bg-gray-50" id="order-online">
-      <div className="max-w-7xl mx-auto px-5 sm:px-6 text-center">
-        {/* heading */}
-        <p className="text-[#c47a1b] font-semibold mb-5 text-2xl">
+    <div className="group flex-shrink-0 w-[220px] sm:w-[240px] md:w-[270px] lg:w-[300px] rounded-2xl overflow-hidden relative h-[320px] sm:h-[350px] md:h-[390px] lg:h-[420px] border-[3px] border-gray-500 cursor-pointer">
+      <img
+        src={cat.image}
+        alt={cat.title}
+        className="w-full h-full object-cover group-hover:scale-105 transition duration-500"
+      />
+      <div className="absolute bottom-0 inset-x-0 py-2 bg-black/20 backdrop-blur-lg text-center">
+        <span className="text-white text-sm sm:text-base  uppercase tracking-widest font-cinzel">
+          {cat.title}
+        </span>
+      </div>
+    </div>
+  );
+}
+
+export default function OrderOnlineSection() {
+  return (
+    <section className="py-1" id="order-online">
+      <div className="text-center mb-10 px-4">
+        <p className="text-[#da8700] font-semibold text-2xl mb-4">
           Classic Indian ingredients with a contemporary twist
         </p>
-
-        <a
-          href="#"
-          className="relative text-2xl font-cinzel md:text-2xl font-bold text-gray-900 uppercase inline-block mb-12 hover:text-[#c47a1b] transition"
-        >
-          <span className="relative z-10 px-6 py-4">ORDER ONLINE</span>
-
-          {/* Top Line */}
-          <span className="absolute left-0 -top-2 w-full h-[1.5px] bg-black"></span>
-
-          {/* Bottom Line */}
-          <span className="absolute left-0 -bottom-2 w-full h-[1.5px] bg-black"></span>
-        </a>
-
-        {/* SCROLL ON ALL SCREENS */}
-        <div className="flex overflow-x-auto gap-4 md:gap-6 lg:gap-8 pb-4 scrollbar-hide">
-          {categories.map((cat, i) => (
-            <div
-              key={i}
-              className="
-              flex-shrink-0
-              w-[150px]       /* mobile */
-              sm:w-[170px]
-              md:w-[220px]
-              lg:w-[260px]
-              xl:w-[300px]    /* big screen */
-"
-            >
-              <Card cat={cat} />
-            </div>
-          ))}
+        <div className="relative inline-block px-8 py-2">
+          <span className="absolute top-0 left-0 right-0 h-[1.5px] bg-gray-500" />
+          <span className="font-cinzel font-bold text-xl uppercase tracking-widest text-gray-900">
+            Order Online
+          </span>
+          <span className="absolute bottom-0 left-0 right-0 h-[1.5px] bg-gray-500" />
         </div>
+      </div>
+
+      {/* Scrollable row — scrollbar hidden */}
+      <div className="flex overflow-x-auto gap-3 sm:gap-4 px-4 sm:px-6 pb-4 scrollbar-hide">
+        {categories.map((cat, i) => (
+          <Card key={i} cat={cat} />
+        ))}
       </div>
     </section>
   );
 }
-
-/*  reusable card */
-function Card({ cat }) {
-  return (
-    <a
-      href="#"
-      className="group block rounded-2xl overflow-hidden shadow-md hover:shadow-xl transition"
-    >
-      <div className="relative aspect-[3/4] overflow-hidden">
-        <img
-          src={cat.image}
-          alt={cat.title}
-          className="w-full h-full object-cover group-hover:scale-110 transition duration-500"
-        />
-
-        <div className="absolute inset-x-0 bottom-0 h-16 bg-gradient-to-t from-black/70 via-black/30 to-transparent backdrop-blur-sm" />
-
-        <span className="absolute bottom-4 left-0 right-0 text-white font-semibold text-sm uppercase tracking-wide text-center">
-          {cat.title}
-        </span>
-      </div>
-    </a>
-  );
-}
-
-export default OrderOnlineSection;
