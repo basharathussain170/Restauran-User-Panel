@@ -2,7 +2,8 @@ import { useEffect, useRef, useState } from "react";
 import Calendar from "react-calendar";
 import "react-calendar/dist/Calendar.css";
 import { addCateringItemToCart, fetchCateringCatalog } from "../api/cateringApi";
-
+import cateringbanner from '../assets/catering-banner.png';
+import cateringbanner2 from '../assets/catering-banner2.jpg'
 const fallbackCategories = [
   "Chaat",
   "Appetizers",
@@ -209,6 +210,14 @@ export default function CateringLandingContent() {
   const [alertModal, setAlertModal] = useState({ open: false, message: "" });
   const [showShareModal, setShowShareModal] = useState(false);
   const [copyStatus, setCopyStatus] = useState("");
+  const [showCheckoutInquiryModal, setShowCheckoutInquiryModal] = useState(false);
+  const [inquiryForm, setInquiryForm] = useState({
+    name: "",
+    email: "",
+    phone: "",
+    message: "",
+  });
+  const [inquirySubmitting, setInquirySubmitting] = useState(false);
   const calendarRef = useRef(null);
 
   useEffect(() => {
@@ -253,6 +262,13 @@ export default function CateringLandingContent() {
 
     loadCatalog();
   }, []);
+
+  useEffect(() => {
+    document.body.style.overflow = showCheckoutInquiryModal ? "hidden" : "";
+    return () => {
+      document.body.style.overflow = "";
+    };
+  }, [showCheckoutInquiryModal]);
 
   const addressLabel =
     orderType === "pickup" ? "Pickup Address" : "Delivery Address";
@@ -379,16 +395,83 @@ export default function CateringLandingContent() {
     window.open(`https://wa.me/?text=${text}`, "_blank", "noopener,noreferrer");
   };
 
+  const isValidEmail = (value) => /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value.trim());
+
+  const handleOpenCheckoutInquiry = () => {
+    if (cartItems.length === 0) return;
+    setShowCheckoutInquiryModal(true);
+  };
+
+  const handleInquiryFieldChange = (field, value) => {
+    setInquiryForm((prev) => ({ ...prev, [field]: value }));
+  };
+
+  const handleInquirySubmit = async (e) => {
+    e.preventDefault();
+    const { name, email, phone, message } = inquiryForm;
+    if (!name.trim()) {
+      setAlertModal({ open: true, message: "Please enter your name." });
+      return;
+    }
+    if (!isValidEmail(email)) {
+      setAlertModal({ open: true, message: "Please enter a valid email address." });
+      return;
+    }
+    if (!phone.trim() || phone.replace(/\D/g, "").length < 7) {
+      setAlertModal({ open: true, message: "Please enter a valid phone number." });
+      return;
+    }
+    if (!message.trim()) {
+      setAlertModal({ open: true, message: "Please enter a message." });
+      return;
+    }
+
+    const inquiryPayload = {
+      source: "catering-by-tray-checkout",
+      name: name.trim(),
+      email: email.trim(),
+      phone: phone.trim(),
+      message: message.trim(),
+      orderType,
+      date: formattedDate || null,
+      address: addressValue,
+      cartItems: cartItems.map((row) => ({
+        id: row.id,
+        itemName: row.itemName,
+        selectedOption: row.selectedOption,
+        quantity: row.quantity,
+        unitPrice: row.unitPrice,
+      })),
+      cartSubtotal,
+      cartTax,
+      cartTotal,
+      submittedAt: new Date().toISOString(),
+    };
+
+    try {
+      setInquirySubmitting(true);
+      // Backend: POST /api/inquiries or similar when ready
+      console.info("Catering checkout inquiry:", inquiryPayload);
+      setShowCheckoutInquiryModal(false);
+      setInquiryForm({ name: "", email: "", phone: "", message: "" });
+      setAlertModal({
+        open: true,
+        message: "Thank you! Your inquiry was sent. We'll contact you shortly.",
+      });
+    } finally {
+      setInquirySubmitting(false);
+    }
+  };
+
   return (
     <section className="bg-[#f7f4ef] pt-24 text-[#1f2937] sm:pt-28">
-      <div className="mx-auto max-w-7xl px-4 py-8 sm:px-6 sm:py-10">
+      <div className="w-full px-0 py-8 sm:py-10">
         <div
-          className="rounded-2xl bg-cover bg-center p-5 sm:p-8"
-          style={{
-            backgroundImage:
-              "url('https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?w=1600&auto=format&fit=crop')",
-          }}
-        >
+  className="rounded-2xl bg-cover bg-center p-6 sm:p-11 min-h-[240px] sm:min-h-[320px]"
+  style={{
+    backgroundImage: `url(${window.innerWidth < 640 ? cateringbanner : cateringbanner2})`,
+  }}
+>         
           <div className="rounded-xl bg-black/55 p-4 sm:p-6">
             <div className="grid gap-3 md:grid-cols-3">
               <div>
@@ -486,24 +569,25 @@ export default function CateringLandingContent() {
           </div>
         </div>
 
-        <h2 className="mt-8 font-cinzel text-2xl font-bold text-[#DA8700]">
-          Catering By Tray
-        </h2>
-        <div className="mt-4 flex flex-wrap gap-3 pb-2">
-          {categories.map((cat) => (
-            <button
-              key={cat}
-              onClick={() => setActiveCategory(cat)}
-              className={`whitespace-nowrap rounded-full border px-4 py-1.5 text-sm ${
-                activeCategory === cat
-                  ? "border-[#DA8700] bg-[#DA8700] text-white"
-                  : "border-[#DA8700]/30 bg-white text-[#4b5563]"
-              }`}
-            >
-              {cat}
-            </button>
-          ))}
-        </div>
+        <div className="mx-auto max-w-7xl px-4 sm:px-6">
+          <h2 className="mt-8 font-cinzel text-2xl font-bold text-[#DA8700]">
+            Catering By Tray
+          </h2>
+          <div className="mt-4 flex flex-wrap gap-3 pb-2">
+            {categories.map((cat) => (
+              <button
+                key={cat}
+                onClick={() => setActiveCategory(cat)}
+                className={`whitespace-nowrap rounded-full border px-4 py-1.5 text-sm ${
+                  activeCategory === cat
+                    ? "border-[#DA8700] bg-[#DA8700] text-white"
+                    : "border-[#DA8700]/30 bg-white text-[#4b5563]"
+                }`}
+              >
+                {cat}
+              </button>
+            ))}
+          </div>
 
         <div className="mt-8 grid gap-6 lg:grid-cols-3">
           <div className="grid gap-6 sm:grid-cols-2 lg:col-span-2">
@@ -619,7 +703,11 @@ export default function CateringLandingContent() {
                   </div>
                 </div>
 
-                <button className="mt-4 w-full rounded-xl bg-[#da8700] py-3 font-cinzel font-bold text-white hover:bg-[#b96f00]">
+                <button
+                  type="button"
+                  onClick={handleOpenCheckoutInquiry}
+                  className="mt-4 w-full rounded-xl bg-[#da8700] py-3 font-cinzel font-bold text-white hover:bg-[#b96f00]"
+                >
                   CHECKOUT
                 </button>
                 <div className="mt-3 grid grid-cols-2 gap-3">
@@ -642,8 +730,10 @@ export default function CateringLandingContent() {
         </div>
       </div>
 
+      </div>
+
       {alertModal.open && (
-        <div className="fixed inset-0 z-[120] flex items-center justify-center bg-black/45 px-4">
+        <div className="fixed inset-0 z-[135] flex items-center justify-center bg-black/45 px-4">
           <div className="w-full max-w-md rounded-2xl bg-white p-6 text-center shadow-2xl">
             <div className="mx-auto mb-4 flex h-14 w-14 items-center justify-center rounded-full border-2 border-[#DA8700] text-[#DA8700]">
               !
@@ -657,6 +747,108 @@ export default function CateringLandingContent() {
             >
               OK
             </button>
+          </div>
+        </div>
+      )}
+
+      {showCheckoutInquiryModal && (
+        <div className="fixed inset-0 z-[125] flex items-center justify-center overflow-y-auto bg-black/50 px-4 py-8">
+          <div
+            className="relative w-full max-w-lg rounded-2xl bg-white p-6 shadow-2xl"
+            role="dialog"
+            aria-modal="true"
+            aria-labelledby="catering-inquiry-title"
+          >
+            <button
+              type="button"
+              onClick={() => setShowCheckoutInquiryModal(false)}
+              className="absolute right-4 top-4 text-2xl leading-none text-[#6b7280] hover:text-[#111827]"
+              aria-label="Close inquiry form"
+            >
+              ×
+            </button>
+            <h2
+              id="catering-inquiry-title"
+              className="font-cinzel text-2xl font-bold text-[#DA8700] pr-8"
+            >
+              Checkout inquiry
+            </h2>
+            <p className="mt-2 text-sm text-[#6b7280]">
+              Tell us how to reach you about this catering order (${cartTotal.toFixed(2)} total).
+            </p>
+            <form onSubmit={handleInquirySubmit} className="mt-6 space-y-4">
+              <div>
+                <label htmlFor="catering-inquiry-name" className="mb-1 block text-sm font-semibold text-[#374151]">
+                  Name
+                </label>
+                <input
+                  id="catering-inquiry-name"
+                  type="text"
+                  autoComplete="name"
+                  value={inquiryForm.name}
+                  onChange={(e) => handleInquiryFieldChange("name", e.target.value)}
+                  className="w-full rounded-lg border border-[#e5e7eb] px-3 py-2 text-[#111827] outline-none ring-[#DA8700] focus:ring-2"
+                  placeholder="Your full name"
+                />
+              </div>
+              <div>
+                <label htmlFor="catering-inquiry-email" className="mb-1 block text-sm font-semibold text-[#374151]">
+                  Email
+                </label>
+                <input
+                  id="catering-inquiry-email"
+                  type="email"
+                  autoComplete="email"
+                  value={inquiryForm.email}
+                  onChange={(e) => handleInquiryFieldChange("email", e.target.value)}
+                  className="w-full rounded-lg border border-[#e5e7eb] px-3 py-2 text-[#111827] outline-none ring-[#DA8700] focus:ring-2"
+                  placeholder="you@example.com"
+                />
+              </div>
+              <div>
+                <label htmlFor="catering-inquiry-phone" className="mb-1 block text-sm font-semibold text-[#374151]">
+                  Phone
+                </label>
+                <input
+                  id="catering-inquiry-phone"
+                  type="tel"
+                  autoComplete="tel"
+                  value={inquiryForm.phone}
+                  onChange={(e) => handleInquiryFieldChange("phone", e.target.value)}
+                  className="w-full rounded-lg border border-[#e5e7eb] px-3 py-2 text-[#111827] outline-none ring-[#DA8700] focus:ring-2"
+                  placeholder="Your phone number"
+                />
+              </div>
+              <div>
+                <label htmlFor="catering-inquiry-message" className="mb-1 block text-sm font-semibold text-[#374151]">
+                  Message
+                </label>
+                <textarea
+                  id="catering-inquiry-message"
+                  rows={4}
+                  value={inquiryForm.message}
+                  onChange={(e) => handleInquiryFieldChange("message", e.target.value)}
+                  className="w-full resize-y rounded-lg border border-[#e5e7eb] px-3 py-2 text-[#111827] outline-none ring-[#DA8700] focus:ring-2"
+                  placeholder="Special requests, event date notes, dietary needs…"
+                />
+              </div>
+              <div className="flex flex-col-reverse gap-3 pt-2 sm:flex-row sm:justify-end">
+                <button
+                  type="button"
+                  onClick={() => setShowCheckoutInquiryModal(false)}
+                  className="rounded-lg border border-[#d1d5db] px-6 py-2.5 font-cinzel text-sm font-semibold text-[#374151] hover:bg-[#f9fafb]"
+                >
+                  Cancel
+                </button>
+                <button
+                  type="submit"
+                  disabled={inquirySubmitting}
+                  className="rounded-lg bg-[#DA8700] px-6 py-2.5 font-cinzel text-sm font-bold uppercase tracking-wider text-white hover:bg-[#b96f00] disabled:opacity-60"
+                >
+                  {inquirySubmitting ? "Sending…" : "Send inquiry"}
+                </button>
+              </div>
+            </form>
           </div>
         </div>
       )}
