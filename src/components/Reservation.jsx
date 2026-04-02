@@ -1,6 +1,7 @@
 import React, { useState, useEffect } from "react";
-import Lottie from "lottie-react"; 
-import booktable from "../assets/book_table (1).json"
+import Lottie from "lottie-react";
+import booktable from "../assets/book_table (1).json";
+import makeReserved from "../assets/makeReserved.jpg"
 
 function Reservation() {
   const [selectedTime, setSelectedTime] = useState("");
@@ -43,9 +44,12 @@ function Reservation() {
   };
 
   return (
-    <section className="relative py-16 md:py-24 bg-cover bg-center">
+    <section className="relative py-16 md:py-20 bg-cover bg-center mt-10">
       {/* Background Image */}
-      <div className="absolute inset-0 bg-[url('/your-bg.jpg')] bg-cover bg-center"></div>
+      <div
+  className="absolute inset-0 bg-cover bg-center"
+  style={{ backgroundImage: `url(${makeReserved})` }}
+></div>
 
       {/* Overlay */}
       <div className="absolute inset-0 bg-black/30"></div>
@@ -55,13 +59,9 @@ function Reservation() {
           {/* Grid Layout */}
           <div className="grid md:grid-cols-2 gap-10 items-center">
             {/* LEFT ICON (Desktop) / TOP ICON (Mobile) */}
-            <div className="flex justify-center">
-              <div className=" border-[#d4a03c] flex items-center justify-center">
-                {/* Replace with your image */}
-                <Lottie
-                  animationData={booktable}
-                  loop={true}
-                />
+            <div className="hidden md:flex justify-center">
+              <div className="border-[#d4a03c] flex items-center justify-center">
+                <Lottie animationData={booktable} loop={true} />
               </div>
             </div>
 
@@ -69,9 +69,9 @@ function Reservation() {
             <div>
               {/* Small Heading */}
               <div className="text-center">
-                <div className="w-12 h-[3px] bg-[#d4a03c] mx-auto mb-3"></div>
+                <div className="w-14 h-[3px] bg-[#da8700] mx-auto mb-3"></div>
 
-                <p className="uppercase tracking-widest font-cinzel font-semibold text-gray-700">
+                <p className="uppercase tracking-widest font-cinzel font-semibold text-gray-800">
                   Book A Table
                 </p>
               </div>
@@ -80,6 +80,13 @@ function Reservation() {
               <h2 className="text-2xl md:text-3xl font-cinzel font-bold mt-3 mb-8 text-center ">
                 Make A Reservation
               </h2>
+              <div className="flex justify-center mb-6 md:hidden">
+                <Lottie
+                  animationData={booktable}
+                  loop={true}
+                  className="w-52 h-52"
+                />
+              </div>
 
               {/* Form */}
               <div className="space-y-5">
@@ -95,7 +102,7 @@ function Reservation() {
                       setOpenModal("date");
                       setTempDate(selectedDate);
                     }}
-                    className="w-full bg-gray-100 rounded-xl p-3 outline-none font-semibold font-cinzel"
+                    className="w-full bg-gray-100 rounded-xl p-3 outline-none font-semibold font-cinzel placeholder:text-black placeholder:font-normal"
                   />
                 </div>
 
@@ -111,7 +118,7 @@ function Reservation() {
                       setTempValue(selectedTime);
                     }}
                     readOnly
-                    className="w-full bg-gray-100 rounded-xl font-semibold p-3 outline-none font-cinzel"
+                    className="w-full bg-gray-100 rounded-xl font-semibold p-3 outline-none font-cinzel placeholder:text-black placeholder:font-normal"
                   />
                 </div>
 
@@ -128,7 +135,7 @@ function Reservation() {
                       setTempValue(selectedPeople);
                     }}
                     readOnly
-                    className="w-full bg-gray-100 rounded-xl p-3 outline-none font-semibold font-cinzel"
+                    className="w-full bg-gray-100 rounded-xl p-3 outline-none font-semibold font-cinzel placeholder:text-black placeholder:font-normal"
                   />
                 </div>
 
@@ -142,7 +149,7 @@ function Reservation() {
                   ></textarea>
                 </div>
                 <div>
-                  <button className="w-full bg-[#DA8700] text-white py-2 rounded-xl font-cinzel font-semibold hover:bg-[#e1a009] transition-colors duration-300">
+                  <button className="w-full bg-[#DA8700] text-white py-2.5 rounded-xl font-cinzel font-semibold hover:bg-[#e1a009] transition-colors duration-300">
                     FIND A TABLE
                   </button>
                 </div>
@@ -301,10 +308,11 @@ function Reservation() {
                             key={i}
                             onClick={() => setTempDate(formatted)}
                             className={`h-10 w-10 mx-auto flex items-center justify-center rounded-full transition
-                    ${tempDate === formatted
-                                ? "bg-[#DA8700] text-white"
-                                : "hover:bg-[#DA8700] hover:text-white text-gray-700"
-                              }
+                    ${
+                      tempDate === formatted
+                        ? "bg-[#DA8700] text-white"
+                        : "hover:bg-[#DA8700] hover:text-white text-gray-700"
+                    }
                     `}
                           >
                             {i + 1}
@@ -371,9 +379,10 @@ function Reservation() {
                     key={time}
                     onClick={() => setTempValue(time)}
                     className={`rounded-xl p-3 transition
-                      ${tempValue === time
-                        ? "bg-[#DA8700] text-white"
-                        : "bg-gray-200 hover:bg-[#DA8700] hover:text-white"
+                      ${
+                        tempValue === time
+                          ? "bg-[#DA8700] text-white"
+                          : "bg-gray-200 hover:bg-[#DA8700] hover:text-white"
                       }
                     `}
                   >
@@ -391,10 +400,11 @@ function Reservation() {
                     key={i}
                     onClick={() => setTempValue(`${i + 1}`)}
                     className={`rounded-xl p-3 transition
-                    ${tempValue === `${i + 1}`
+                    ${
+                      tempValue === `${i + 1}`
                         ? "bg-[#DA8700] text-white"
                         : "bg-gray-200 hover:bg-[#DA8700] hover:text-white"
-                      }
+                    }
                   `}
                   >
                     {i + 1} People

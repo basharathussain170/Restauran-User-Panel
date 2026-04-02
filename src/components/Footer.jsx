@@ -5,14 +5,14 @@ import { FaPinterest } from "react-icons/fa";
 import { FaThreads } from "react-icons/fa6";
 export default function Footer() {
   return (
-    <footer className="bg-black text-white pt-10">
+    <footer className="bg-[#181A1F] text-white pt-10">
 
       {/* MAIN CONTENT */}
       <div className="max-w-[800px] mx-auto px-6 text-center">
 
         {/* LOGO */}
         <img
-          src="src\image\logo_white.png"   // 👈 Put logo inside public folder
+          src="src\image\logo_white.png"
           alt="The Second Wife"
           className="mx-auto w-[210px] "
         />
@@ -23,7 +23,7 @@ export default function Footer() {
         </p>
 
         {/* DESCRIPTION */}
-        <p className="text-[15px] leading-[1.6] text-white max-w-[700px] mx-auto font-cinzel">
+        <p className="text-[15px] leading-[1.2] text-white max-w-[700px] mx-auto font-cinzel">
           She deserves more than just a break—she deserves flavor crafted with care.
           At The Second Wife, every dish is a love letter from our kitchen to your table.
           Let her sit back, savor, and be truly served — because The Second Wife cherish
@@ -34,7 +34,7 @@ export default function Footer() {
         <div className="flex justify-center gap-7 mt-7 text-[20px] text-white">
 
           <a
-            href="https://www.facebook.com/"
+            href="https://www.facebook.com/thesecondwifeusa"
             target="_blank"
             rel="noopener noreferrer"
           >
@@ -42,7 +42,7 @@ export default function Footer() {
           </a>
 
           <a
-            href="https://www.instagram.com/"
+            href="https://www.instagram.com/thesecondwifeusa/"
             target="_blank"
             rel="noopener noreferrer"
           >
@@ -50,7 +50,7 @@ export default function Footer() {
           </a>
 
           <a
-            href="https://twitter.com/"
+            href="https://x.com/thesecondwifee"
             target="_blank"
             rel="noopener noreferrer"
           >
@@ -58,7 +58,7 @@ export default function Footer() {
           </a>
 
           <a
-            href="https://www.pinterest.com/"
+            href="https://www.pinterest.com/thesecondwifeusa/"
             target="_blank"
             rel="noopener noreferrer"
           >
@@ -66,7 +66,7 @@ export default function Footer() {
           </a>
 
           <a
-            href="https://www.threads.net/"
+            href="https://www.threads.com/@thesecondwifeusa"
             target="_blank"
             rel="noopener noreferrer"
           >
@@ -80,7 +80,7 @@ export default function Footer() {
       <div className="border-t border-[#d88900] mt-10"></div>
 
       {/* COPYRIGHT BAR */}
-      <div className="bg-[#0f1620] text-center text-[13px] py-4 tracking-wide font-cinzel">
+      <div className="bg-[#181A1F] text-center text-[13px] py-4 tracking-wide font-cinzel">
         COPYRIGHT © 2026 THE SECOND WIFE. ALL RIGHTS RESERVED.
       </div>
 
