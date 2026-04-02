@@ -34,7 +34,7 @@ const categories = [
 
 function Card({ cat }) {
   return (
-    <div className="group flex-shrink-0 w-[220px] sm:w-[240px] md:w-[270px] lg:w-[300px] rounded-2xl overflow-hidden relative h-[320px] sm:h-[350px] md:h-[390px] lg:h-[420px] border-[3px] border-gray-500 cursor-pointer">
+    <div className="group flex-shrink-0 w-[220px] sm:w-[240px] md:w-[270px] lg:w-[300px] rounded-2xl overflow-hidden relative h-[320px] sm:h-[350px] md:h-[390px] lg:h-[420px] border-[3px] border-gray-500 ">
       <img
         src={cat.image}
         alt={cat.title}
@@ -51,7 +51,7 @@ function Card({ cat }) {
 
 export default function OrderOnlineSection() {
   return (
-    <section className="py-1" id="order-online">
+    <section className="py-1" id="order-online"    >
       <div className="text-center mb-10 px-4">
         <p className="text-[#da8700] font-semibold text-2xl mb-4">
           Classic Indian ingredients with a contemporary twist

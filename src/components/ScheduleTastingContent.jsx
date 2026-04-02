@@ -241,6 +241,7 @@ export default function ScheduleTastingContent() {
 
     try {
       setInquirySubmitting(true);
+      // Backend: POST /api/inquiries (or your real endpoint) when ready
       console.info("Schedule tasting checkout inquiry:", inquiryPayload);
       setShowCheckoutInquiryModal(false);
       setInquiryForm({ name: "", email: "", phone: "", message: "" });
