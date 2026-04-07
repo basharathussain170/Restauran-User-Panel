@@ -1,14 +1,16 @@
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import { useNavigate } from "react-router-dom";
-import logoMain from "../assets/logo.svg"; // ✅ SAME LOGO AS LOGIN
+import { registerUser } from "../api/auth";
+import errorHandler from "../utils/errorHandler";
+import logoMain from "../assets/logo.svg";
+import login_background from "../image/login_background.avif";
 
 export default function Register() {
   const navigate = useNavigate();
 
-  // 🔥 form state
   const [form, setForm] = useState({
     name: "",
-    mobile: "",
+    phone_number: "",
     email: "",
     password: "",
     confirm: "",
@@ -23,46 +25,71 @@ export default function Register() {
   };
 
   // register click
-  const handleRegister = () => {
+  const handleRegister = async () => {
     setErrorMsg("");
 
     if (
       !form.name ||
-      !form.mobile ||
+      !form.phone_number ||
       !form.email ||
       !form.password ||
       !form.confirm
     ) {
-      setLoading(true);
-
-      setTimeout(() => {
-        setLoading(false);
-        setErrorMsg("ALL FIELDS ARE REQUIRED");
-      }, 700);
-
+      setErrorMsg("ALL FIELDS ARE REQUIRED");
       return;
     }
 
-    console.log("Register success");
+    if (form.password !== form.confirm) {
+      setErrorMsg("PASSWORDS DO NOT MATCH");
+      return;
+    }
+
+    try {
+      setLoading(true);
+      const payload = {
+        name: form.name,
+        phone_number: form.phone_number,
+        email: form.email,
+        password: form.password,
+      };
+
+      const res = await registerUser(payload);
+
+      console.log(res.data);
+
+      setLoading(false);
+
+      setErrorMsg("REGISTER SUCCESS");
+
+      setTimeout(() => {
+        navigate("/verify-otp");
+      }, 1000);
+    } catch (err) {
+      setLoading(false);
+      setErrorMsg(errorHandler(err));
+    }
   };
+
+  useEffect(() => {
+    if (!errorMsg) return;
+    const timer = setTimeout(() => setErrorMsg(""), 3000);
+    return () => clearTimeout(timer);
+  }, [errorMsg]);
 
   return (
     <section className="min-h-screen relative flex items-center justify-center overflow-hidden">
-
       {/* BACKGROUND */}
       <div
-        className="absolute mx-4 inset-0 bg-cover bg-center blur-[4px] scale-110"
+        className="absolute  inset-0 bg-cover bg-center blur-[5px] scale-100"
         style={{
-          backgroundImage:
-            "url('https://images.unsplash.com/photo-1555396273-367ea4eb4db5?q=80&w=1600&auto=format&fit=crop')",
+          backgroundImage: `url(${login_background})`,
         }}
       />
 
-      <div className="absolute inset-0 bg-black/50"></div>
+      <div className="absolute inset-0 bg-black/1"></div>
 
       {/* CARD */}
       <div className="relative bg-[#DA8700] w-[500px] max-w-[80%] rounded-xl px-10 py-8 text-center shadow-2xl">
-
         {/* ✅ LOGO IMAGE (REPLACED TEXT LOGO) */}
         <img
           src={logoMain}
@@ -72,12 +99,38 @@ export default function Register() {
 
         {/* FORM */}
         <div className="mt-8 space-y-4">
-
-          <input name="name" onChange={handleChange} placeholder="Enter full name" className="w-full bg-gray-200 px-4 py-3 rounded-md outline-none text-sm"/>
-          <input name="mobile" onChange={handleChange} placeholder="Enter mobile number" className="w-full bg-gray-200 px-4 py-3 rounded-md outline-none text-sm"/>
-          <input name="email" onChange={handleChange} placeholder="Enter email address" className="w-full bg-gray-200 px-4 py-3 rounded-md outline-none text-sm"/>
-          <input name="password" type="password" onChange={handleChange} placeholder="Enter password" className="w-full bg-gray-200 px-4 py-3 rounded-md outline-none text-sm"/>
-          <input name="confirm" type="password" onChange={handleChange} placeholder="Confirm password" className="w-full bg-gray-200 px-4 py-3 rounded-md outline-none text-sm"/>
+          <input
+            name="name"
+            onChange={handleChange}
+            placeholder="Enter full name"
+            className="w-full bg-gray-200 px-4 py-3 rounded-md outline-none text-sm"
+          />
+          <input
+            name="phone_number"
+            onChange={handleChange}
+            placeholder="Enter mobile number"
+            className="w-full bg-gray-200 px-4 py-3 rounded-md outline-none text-sm"
+          />
+          <input
+            name="email"
+            onChange={handleChange}
+            placeholder="Enter email address"
+            className="w-full bg-gray-200 px-4 py-3 rounded-md outline-none text-sm"
+          />
+          <input
+            name="password"
+            type="password"
+            onChange={handleChange}
+            placeholder="Enter password"
+            className="w-full bg-gray-200 px-4 py-3 rounded-md outline-none text-sm"
+          />
+          <input
+            name="confirm"
+            type="password"
+            onChange={handleChange}
+            placeholder="Confirm password"
+            className="w-full bg-gray-200 px-4 py-3 rounded-md outline-none text-sm"
+          />
 
           <button
             onClick={handleRegister}
@@ -104,7 +157,7 @@ export default function Register() {
 
       {/* 🔥 ERROR MESSAGE */}
       {errorMsg && (
-        <div className="fixed bottom-10 bg-gray-700 text-white px-6 py-2 rounded-md text-xs tracking-wide">
+        <div className="fixed bottom-28 sm:bottom-20 bg-gray-700 text-white px-4 py-2 rounded-md text-sm tracking-wide font-cinzel">
           {errorMsg}
         </div>
       )}

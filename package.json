@@ -12,6 +12,7 @@
   "dependencies": {
     "@fontsource/cinzel": "^5.2.8",
     "@fontsource/sansita": "^5.2.8",
+    "axios": "^1.14.0",
     "date-fns": "^4.1.0",
     "lottie-react": "^2.4.1",
     "react": "^18.2.0",

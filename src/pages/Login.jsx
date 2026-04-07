@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { useNavigate } from "react-router-dom";
-import logoMain from "../assets/logo.svg"; // ✅ correct import
+import logoMain from "../assets/logo.svg"; // 
+import login_background from "../image/login_background.avif"
 
 export default function Login() {
   const navigate = useNavigate();
@@ -45,14 +46,13 @@ export default function Login() {
 
       {/* BACKGROUND */}
       <div
-        className="absolute inset-0 bg-cover bg-center blur-[4px] scale-110"
+        className="absolute inset-0 bg-cover bg-center blur-[5px] scale-100"
         style={{
-          backgroundImage:
-            "url('https://images.unsplash.com/photo-1555396273-367ea4eb4db5?q=80&w=1600&auto=format&fit=crop')",
+          backgroundImage:`url(${login_background})`,
         }}
       />
 
-      <div className="absolute inset-0 bg-black/50"></div>
+      <div className="absolute inset-0 bg-black/1"></div>
 
       {/* CARD */}
       <div className="relative bg-[#d88900] w-[560px] max-w-[94%] rounded-xl px-10 py-10 text-center shadow-2xl">

@@ -18,6 +18,7 @@ import ForgetPassword from './pages/Forgetpassword'
 import Register from './pages/Register'
 import ScheduleTastingPage from './pages/ScheduleTastingPage'
 import CorporateLunch from './pages/CorporateLunch';
+import VerifyOtp from './pages/VerifyOtp';
  
 const SCROLL_THRESHOLD = 80;
 
@@ -43,6 +44,7 @@ function App() {
     "/register",
     "/order-online",
     "/schedule-tasting",
+    "/verify-otp"
   ];
 
   // ✅ Added for hiding header
@@ -52,6 +54,7 @@ function App() {
     "/register",
     "/catering",
     "/schedule-tasting",
+    "/verify-otp"
   ];
 
   return (
@@ -84,9 +87,10 @@ function App() {
           <Route path="/blogs" element={<BlogsPage />} />
           <Route path="/contact-us" element={<ContactUsPage />} />
           <Route path="/about-us" element={<AboutUsPage />} />
-          <Route path="/login" element={<Login />} />  
           <Route path="/forget-password" element={<ForgetPassword />} /> 
           <Route path='/register' element={<Register />} />
+          <Route path='/verify-otp' element={<VerifyOtp/>}/>
+          <Route path="/login" element={<Login />} />  
         </Routes>
       </main>
 
