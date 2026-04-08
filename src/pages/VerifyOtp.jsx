@@ -1,26 +1,31 @@
 import React, { useState, useRef, useEffect } from "react";
-import { useNavigate } from "react-router-dom";
+import { useNavigate, useLocation } from "react-router-dom";
 import { verifyOtp as verifyOtpAPI } from "../api/auth";
+import { resendOtp } from "../api/auth";
 import errorHandler from "../utils/errorHandler";
 import logoMain from "../assets/logo.svg";
 import login_background from "../image/login_background.avif";
 
 function VerifyAccount() {
   const navigate = useNavigate();
+  const location = useLocation();
   const [otp, setOtp] = useState(["", "", "", "", "", ""]);
-  const [timer, setTimer] = useState(0);
+  const [timer, setTimer] = useState(45);
   const [toast, setToast] = useState(true);
-  const [resendClicked, setResendClicked] = useState(false);
+  const [resendClicked, setResendClicked] = useState(true);
   const inputRefs = useRef([]);
+  const email = location.state?.email;
+  const [errorMsg, setErrorMsg] = useState(location.state?.error || "");
+  // console.log("Received error message:", errorMsg);
 
   // Timer only runs after Resend is clicked
   useEffect(() => {
-    if (!resendClicked || timer <= 0) return;
+    if (timer <= 0) return;
     const interval = setInterval(() => {
       setTimer((prev) => (prev > 0 ? prev - 1 : 0));
     }, 1000);
     return () => clearInterval(interval);
-  }, [timer, resendClicked]);
+  }, [timer]);
 
   const formatTime = (t) => {
     const m = String(Math.floor(t / 60)).padStart(2, "0");
@@ -31,22 +36,28 @@ function VerifyAccount() {
   const verifyOtp = async (filledOtp) => {
     if (filledOtp.every((d) => d !== "")) {
       try {
-        const finalOtp = filledOtp.join(""); // ["1","2","3"] → "123"
-
+        const finalOtp = filledOtp.join("");
         const payload = {
           otp: finalOtp,
-          // agar backend email bhi mangta hai to ye add kar:
-          // email: "aryan@gmail.com"
+          email: email,
         };
-
         const res = await verifyOtpAPI(payload);
-
-        console.log(res.data);
-
-        navigate("/login");
+        setErrorMsg(res?.data?.messages || "OTP Verified Successfully");
+        setTimeout(() => {
+          navigate("/login");
+        }, 1000);
+        navigate("/login", {
+          state: {
+            email: email,
+            success: res?.data?.messages || "OTP Verified Successfully",
+          },
+        });
       } catch (err) {
-        console.log(err);
-        alert(errorHandler(err)); // ya toast use kar
+        setErrorMsg(errorHandler(err));
+        setOtp(["", "", "", "", "", ""]);
+        setTimeout(() => {
+          inputRefs.current[0]?.focus();
+        }, 50);
       }
     }
   };
@@ -83,20 +94,28 @@ function VerifyAccount() {
     verifyOtp(newOtp);
   };
 
-  const handleResend = () => {
-    if (resendClicked && timer > 0) return; // blocked while timer running
-    setOtp(["", "", "", "", "", ""]);
-    setTimeout(() => inputRefs.current[0]?.focus(), 50);
-    setResendClicked(true);
-    setTimer(75); // 1 min 15 sec
-    setToast(true);
-    setTimeout(() => setToast(false), 3000);
+  const handleResend = async () => {
+    if (resendClicked && timer > 0) return;
+    try {
+      const res = await resendOtp({ email });
+      setOtp(["", "", "", "", "", ""]);
+      setTimeout(() => inputRefs.current[0]?.focus(), 50);
+      setResendClicked(true);
+      setTimer(45);
+      setToast(true);
+      setTimeout(() => setToast(false), 3000);
+    } catch (err) {
+      setErrorMsg(errorHandler(err));
+    }
   };
 
-  // While timer is running → Resend is white + disabled
-  // Before first click or after timer ends → Resend is red + clickable
-  const resendRunning = resendClicked && timer > 0;
+  useEffect(() => {
+    if (!errorMsg) return;
+    const timer = setTimeout(() => setErrorMsg(""), 3000);
+    return () => clearTimeout(timer);
+  }, [errorMsg]);
 
+  const resendRunning = resendClicked && timer > 0;
   return (
     <section className="min-h-screen relative flex items-center justify-center overflow-hidden">
       {/* BACKGROUND */}
@@ -127,10 +146,9 @@ function VerifyAccount() {
         <p className="text-white text-xl tracking-wide font-sansita font-medium">
           Please enter the verification code we sent to your email address
         </p>
-        <p className="text-white text-xl leading-relaxed tracking-wide font-sansita mt-1 mb-10 font-medium">
-          aryan@gmail.com
+        <p className="text-white text-xl leading-relaxed tracking-wide font-sansita mt-1 mb-10 font-medium break-words">
+          {email}
         </p>
-
         {/* OTP INPUTS */}
         <div
           className="flex justify-center gap-1 sm:gap-3 mb-8"
@@ -186,6 +204,12 @@ function VerifyAccount() {
           OTP SENT SUCCESSFULLY. PLEASE VERIFY.
         </div>
       )} */}
+
+      {errorMsg && (
+        <div className="fixed bottom-28 sm:bottom-20 bg-gray-700 text-white px-4 py-2 rounded-md text-sm tracking-wide font-cinzel">
+          {errorMsg}
+        </div>
+      )}
     </section>
   );
 }

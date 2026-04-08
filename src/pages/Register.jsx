@@ -38,6 +38,20 @@ export default function Register() {
       setErrorMsg("ALL FIELDS ARE REQUIRED");
       return;
     }
+    // EMAIL VALIDATION
+    const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+    if (!emailRegex.test(form.email)) {
+      setErrorMsg("INVALID EMAIL");
+      return;
+    }
+
+    const phoneRegex = /^[6-9]\d{9}$/;
+
+    if (!phoneRegex.test(form.phone_number)) {
+      setErrorMsg("INVALID PHONE NUMBER");
+      return;
+    }
 
     if (form.password !== form.confirm) {
       setErrorMsg("PASSWORDS DO NOT MATCH");
@@ -59,10 +73,12 @@ export default function Register() {
 
       setLoading(false);
 
-      setErrorMsg("REGISTER SUCCESS");
+      setErrorMsg(res?.data?.message);
 
       setTimeout(() => {
-        navigate("/verify-otp");
+        navigate("/verify-otp", {
+          state: { email: form.email },
+        });
       }, 1000);
     } catch (err) {
       setLoading(false);
@@ -89,8 +105,8 @@ export default function Register() {
       <div className="absolute inset-0 bg-black/1"></div>
 
       {/* CARD */}
-      <div className="relative bg-[#DA8700] w-[500px] max-w-[80%] rounded-xl px-10 py-8 text-center shadow-2xl">
-        {/* ✅ LOGO IMAGE (REPLACED TEXT LOGO) */}
+      <div className="relative bg-[#DA8700] w-[550px] max-w-[85%] rounded-lg px-10 py-8 text-center shadow-2xl">
+        
         <img
           src={logoMain}
           alt="The Second Wife"
@@ -103,59 +119,60 @@ export default function Register() {
             name="name"
             onChange={handleChange}
             placeholder="Enter full name"
-            className="w-full bg-gray-200 px-4 py-3 rounded-md outline-none text-sm"
+            className="w-full bg-white px-4 py-3 rounded-md outline-none text-base font-bold placeholder:font-normal placeholder:text-black"
           />
           <input
             name="phone_number"
             onChange={handleChange}
             placeholder="Enter mobile number"
-            className="w-full bg-gray-200 px-4 py-3 rounded-md outline-none text-sm"
+            className="w-full bg-white px-4 py-3 rounded-md outline-none text-base placeholder:font-normal placeholder:text-black"
           />
           <input
             name="email"
+            type="email"
             onChange={handleChange}
             placeholder="Enter email address"
-            className="w-full bg-gray-200 px-4 py-3 rounded-md outline-none text-sm"
+            className="w-full bg-white px-4 py-3 rounded-md outline-none text-base placeholder:font-normal placeholder:text-black"
           />
           <input
             name="password"
-            type="password"
+            type="text"
             onChange={handleChange}
             placeholder="Enter password"
-            className="w-full bg-gray-200 px-4 py-3 rounded-md outline-none text-sm"
+            className="w-full bg-white px-4 py-3 rounded-md outline-none text-base placeholder:font-normal placeholder:text-black"
           />
           <input
             name="confirm"
-            type="password"
+            type="text"
             onChange={handleChange}
             placeholder="Confirm password"
-            className="w-full bg-gray-200 px-4 py-3 rounded-md outline-none text-sm"
+            className="w-full bg-white px-4 py-3 rounded-md outline-none text-base placeholder:font-normal placeholder:text-black"
           />
 
           <button
             onClick={handleRegister}
-            className="w-full bg-red-500 hover:bg-red-600 transition text-white py-3 rounded-md text-sm font-semibold tracking-wide"
+            className="w-full bg-red-500 hover:bg-red-600 transition text-white py-3  rounded-md text-base font-semibold tracking-wide font-cinzel"
           >
             REGISTER
           </button>
 
           <button
             onClick={() => navigate("/login")}
-            className="w-full bg-gray-700 hover:bg-gray-800 transition text-white py-3 rounded-md text-sm font-semibold tracking-wide"
+            className="w-full bg-gray-700 hover:bg-gray-800 transition text-white py-3 rounded-md text-base font-semibold tracking-wide font-cinzel"
           >
             LOGIN NOW
           </button>
         </div>
       </div>
 
-      {/* 🔥 LOADER */}
+      {/*  LOADER */}
       {loading && (
         <div className="fixed inset-0 flex items-center justify-center z-50">
           <div className="w-14 h-14 border-4 border-white border-t-transparent rounded-full animate-spin"></div>
         </div>
       )}
 
-      {/* 🔥 ERROR MESSAGE */}
+      {/*  ERROR MESSAGE */}
       {errorMsg && (
         <div className="fixed bottom-28 sm:bottom-20 bg-gray-700 text-white px-4 py-2 rounded-md text-sm tracking-wide font-cinzel">
           {errorMsg}

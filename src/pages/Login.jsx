@@ -1,63 +1,107 @@
-import { useState } from "react";
-import { useNavigate } from "react-router-dom";
-import logoMain from "../assets/logo.svg"; // 
-import login_background from "../image/login_background.avif"
+import { useState, useEffect, use } from "react";
+import { useLocation, useNavigate } from "react-router-dom";
+import logoMain from "../assets/logo.svg";
+import login_background from "../image/login_background.avif";
+import { loginUser } from "../api/auth";
+import errorHandler from "../utils/errorHandler";
 
 export default function Login() {
   const navigate = useNavigate();
+  const location = useLocation();
+  const successMsg = location.state?.success;
 
-  // 🔥 states
   const [form, setForm] = useState({
-    mobile: "",
+    phone_number: "",
     email: "",
     password: "",
   });
 
   const [loading, setLoading] = useState(false);
-  const [errorMsg, setErrorMsg] = useState("");
+  const [errorMsg, setErrorMsg] = useState(successMsg || "");
 
-  // input change
   const handleChange = (e) => {
     setForm({ ...form, [e.target.name]: e.target.value });
   };
 
-  // submit
-  const handleLogin = () => {
+  const handleLogin = async () => {
     setErrorMsg("");
-
-    // ❌ validation
-    if (!form.password || (!form.mobile && !form.email)) {
-      setLoading(true);
-
-      setTimeout(() => {
-        setLoading(false);
-        setErrorMsg("ALL FIELDS ARE REQUIRED");
-      }, 700);
-
+    if (!form.password) {
+      setErrorMsg("PASSWORD IS REQUIRED");
       return;
     }
+    if (!form.email.trim() && !form.phone_number.trim()) {
+      setErrorMsg("ENTER EMAIL OR PHONE");
+      return;
+    }
+    if (form.email.trim()) {
+      const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+      if (!emailRegex.test(form.email)) {
+        setErrorMsg("INVALID EMAIL");
+        return;
+      }
+    }
 
-    // ✅ success logic later
-    console.log("Login success");
+    if (form.phone_number) {
+      const phoneRegex = /^[6-9]\d{9}$/;
+      if (!phoneRegex.test(form.phone_number)) {
+        setErrorMsg("INVALID PHONE NUMBER");
+        return;
+      }
+    }
+
+    try {
+      setLoading(true);
+      const payload = {
+        password: form.password,
+        ...(form.phone_number
+          ? { phone_number: form.phone_number }
+          : { email: form.email }),
+      };
+      const res = await loginUser(payload);
+      localStorage.setItem("token", res?.data?.data?.token);
+      console.log(res?.data?.data);
+      setLoading(false);
+      setErrorMsg(res?.data?.message);
+      setTimeout(() => {
+        navigate("/");
+      }, 1000);
+    } catch (err) {
+      setLoading(false);
+      const message = err?.response?.data?.message || "Something went wrong";
+      setErrorMsg(message);
+      if (message.toLowerCase().includes("email not verified")) {
+        navigate("/verify-otp", {
+          state: {
+            email: form.email,
+            error: message,
+          },
+        });
+      }
+    }
   };
+
+  // Auto-clear error after 3 seconds
+  useEffect(() => {
+    if (!errorMsg) return;
+    const timer = setTimeout(() => setErrorMsg(""), 3000);
+    return () => clearTimeout(timer);
+  }, [errorMsg]);
 
   return (
     <section className="min-h-screen relative flex items-center justify-center overflow-hidden">
-
       {/* BACKGROUND */}
       <div
         className="absolute inset-0 bg-cover bg-center blur-[5px] scale-100"
         style={{
-          backgroundImage:`url(${login_background})`,
+          backgroundImage: `url(${login_background})`,
         }}
       />
 
       <div className="absolute inset-0 bg-black/1"></div>
 
       {/* CARD */}
-      <div className="relative bg-[#d88900] w-[560px] max-w-[94%] rounded-xl px-10 py-10 text-center shadow-2xl">
-
-        {/* ✅ LOGO */}
+      <div className="relative bg-[#d88900] w-[550px] max-w-[84%] rounded-xl px-5 py-10 text-center shadow-2xl">
+        {/*  LOGO */}
         <img
           src={logoMain}
           alt="The Second Wife"
@@ -66,34 +110,35 @@ export default function Login() {
 
         {/* FORM */}
         <div className="mt-8 space-y-4">
-
           <input
-            name="mobile"
+            name="phone_number"
             onChange={handleChange}
+            disabled={form.email} // Disable if email is entered
             placeholder="Enter mobile number"
-            className="w-full placeholder:text-gray-700 placeholder:md:text-lg placeholder:text-[18px] px-4 py-3 rounded-md outline-none "
+            className="w-full placeholder:text-gray-700 placeholder:md:text-lg placeholder:text-[18px] px-4 py-3 rounded-xl outline-none text-lg font-bold placeholder:font-normal"
           />
 
           {/* OR */}
           <div className="flex items-center gap-3 text-white text-xs">
-            <div className="h-[1px] bg-white/60 flex-1"></div>
-            OR
-            <div className="h-[1px] bg-white/60 flex-1"></div>
+            <div className="h-[1px] bg-white flex-1"></div>
+            <span className="font-cinzel">OR</span>
+            <div className="h-[1px] bg-white flex-1"></div>
           </div>
 
           <input
             name="email"
+            disabled={form.phone_number} // Disable if phone number is entered
             onChange={handleChange}
             placeholder="Enter email address"
-            className="w-full  placeholder:text-gray-700 placeholder:md:text-lg placeholder:text-[18px] px-4 py-3 rounded-md outline-none"
+            className="w-full  placeholder:text-gray-700 placeholder:md:text-lg placeholder:text-[18px] px-4 py-3 rounded-xl outline-none placeholder:font-normal font-bold"
           />
 
           <input
             name="password"
-            type="password"
+            type="text"
             onChange={handleChange}
             placeholder="Enter password"
-            className="w-full placeholder:text-gray-700 placeholder:md:text-lg placeholder:text-[18px] px-4 py-3 rounded-md outline-none text-sm"
+            className="w-full placeholder:text-gray-700 placeholder:md:text-lg placeholder:text-[18px] px-4 py-3 rounded-xl outline-none font-bold placeholder:font-normal"
           />
 
           <p
@@ -120,16 +165,16 @@ export default function Login() {
         </div>
       </div>
 
-      {/* 🔥 LOADER */}
+      {/*  LOADER */}
       {loading && (
         <div className="fixed inset-0 flex items-center justify-center z-50">
           <div className="w-14 h-14 border-4 border-white border-t-transparent rounded-full animate-spin"></div>
         </div>
       )}
 
-      {/* 🔥 ERROR MESSAGE */}
+      {/* ERROR MESSAGE */}
       {errorMsg && (
-        <div className="fixed bottom-10 bg-gray-700 text-white px-6 py-2 rounded-md text-xs tracking-wide">
+        <div className="fixed bottom-28 sm:bottom-20 bg-gray-700 text-white px-4 py-2 rounded-md text-sm tracking-wide font-cinzel">
           {errorMsg}
         </div>
       )}
