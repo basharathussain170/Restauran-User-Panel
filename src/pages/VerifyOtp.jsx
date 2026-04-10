@@ -1,6 +1,6 @@
 import React, { useState, useRef, useEffect } from "react";
 import { useNavigate, useLocation } from "react-router-dom";
-import { verifyOtp as verifyOtpAPI } from "../api/auth";
+import { verifyOtp as verifyOtpAPI, isMatchedOtp } from "../api/auth";
 import { resendOtp } from "../api/auth";
 import errorHandler from "../utils/errorHandler";
 import logoMain from "../assets/logo.svg";
@@ -15,8 +15,8 @@ function VerifyAccount() {
   const [resendClicked, setResendClicked] = useState(true);
   const inputRefs = useRef([]);
   const email = location.state?.email;
+  const type = location.state?.type;
   const [errorMsg, setErrorMsg] = useState(location.state?.error || "");
-  // console.log("Received error message:", errorMsg);
 
   // Timer only runs after Resend is clicked
   useEffect(() => {
@@ -37,27 +37,35 @@ function VerifyAccount() {
     if (filledOtp.every((d) => d !== "")) {
       try {
         const finalOtp = filledOtp.join("");
-        const payload = {
-          otp: finalOtp,
-          email: email,
-        };
-        const res = await verifyOtpAPI(payload);
-        setErrorMsg(res?.data?.messages || "OTP Verified Successfully");
-        setTimeout(() => {
-          navigate("/login");
-        }, 1000);
-        navigate("/login", {
-          state: {
-            email: email,
-            success: res?.data?.messages || "OTP Verified Successfully",
-          },
-        });
+        const payload = { otp: finalOtp, email: email };
+
+        if (type === "forgot-password") {
+          const res = await isMatchedOtp(payload);
+          setErrorMsg(res?.data?.messages || "OTP Verified");
+          setTimeout(() => {
+            navigate("/reset-password", {
+              state: {
+                email: email,
+                success: res?.data?.messages || "OTP Verified",
+              },
+            });
+          }, 1000);
+        } else {
+          const res = await verifyOtpAPI(payload);
+          setErrorMsg(res?.data?.messages || "OTP Verified Successfully");
+          setTimeout(() => {
+            navigate("/login", {
+              state: {
+                email: email,
+                success: res?.data?.messages || "OTP Verified Successfully",
+              },
+            });
+          }, 1000);
+        }
       } catch (err) {
         setErrorMsg(errorHandler(err));
         setOtp(["", "", "", "", "", ""]);
-        setTimeout(() => {
-          inputRefs.current[0]?.focus();
-        }, 50);
+        setTimeout(() => inputRefs.current[0]?.focus(), 50);
       }
     }
   };

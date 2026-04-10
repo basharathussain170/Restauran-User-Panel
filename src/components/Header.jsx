@@ -24,6 +24,13 @@ function Header({ isScrolled = false }) {
   const [mobileOpen, setMobileOpen] = useState(false);
   const navigate = useNavigate();
 
+  const [isLoggedIn, setIsLoggedIn] = useState(!!localStorage.getItem("token"));
+  const handleLogout = () => {
+    localStorage.removeItem("token");
+    setIsLoggedIn(false);
+    navigate("/login");
+  };
+
   const isCompact = isScrolled;
 
   useEffect(() => {
@@ -35,9 +42,7 @@ function Header({ isScrolled = false }) {
   }, [mobileOpen]);
 
   return (
-    <header
-      className="fixed top-0 left-0 right-0 z-50 w-full max-w-[100vw] overflow-x-hidden text-white bg-[#DA8700] lg:transition-all lg:duration-300"
-    >
+    <header className="fixed top-0 left-0 right-0 z-50 w-full max-w-[100vw] overflow-x-hidden text-white bg-[#DA8700] lg:transition-all lg:duration-300">
       {/* Desktop: expanded = stacked (logo top, nav bottom); compact = single row */}
       <div
         className={`relative flex flex-col w-full ${
@@ -123,7 +128,7 @@ function Header({ isScrolled = false }) {
                 <NavLink
                   to={item.to}
                   className={({ isActive }) =>
-                    `text-[16px] font-semibold tracking-wider uppercase py-2 px-1 transition border-b-2 border-transparent ${
+                    `text-[16px] font-semibold tracking-wider uppercase py-2 px-[2x] transition border-b-2 border-transparent ${
                       isActive ? "text-white font-black" : "text-slate-100"
                     }`
                   }
@@ -137,22 +142,53 @@ function Header({ isScrolled = false }) {
                 )}
               </span>
             ))}
+            {isLoggedIn && (
+              <span className="flex items-center">
+                <span className="mx-1 h-6 border-l-2 border-white/50"></span>
+                <NavLink
+                  to="/my-profile"
+                  className={({ isActive }) =>
+                    `text-[16px] font-semibold tracking-wider uppercase py-2 px-[2x] transition border-b-2 border-transparent ${
+                      isActive ? "text-white font-black" : "text-slate-100"
+                    }`
+                  }
+                >
+                  My Profile
+                </NavLink>
+              </span>
+            )}
 
-            <button
-              aria-label="Login"
-              onClick={() => navigate("/login")}
-              className="flex items-center gap-2 bg-red-800 text-white py-[14px] px-4 rounded-lg text-xs font-semibold tracking-wider uppercase hover:opacity-90 transition-opacity shrink-0 ml-2"
-            >
-              <svg
-                viewBox="0 0 24 24"
-                fill="currentColor"
-                width="18"
-                height="18"
+            {isLoggedIn ? (
+              <button
+                onClick={handleLogout}
+                className="flex items-center gap-2 bg-red-800 text-white py-[14px] px-4 rounded-lg text-xs font-semibold tracking-wider uppercase hover:opacity-90 transition-opacity shrink-0 ml-2 font-cinzel"
               >
-                <path d="M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z" />
-              </svg>
-              LOGIN
-            </button>
+                <svg
+                  viewBox="0 0 24 24"
+                  fill="currentColor"
+                  width="18"
+                  height="18"
+                >
+                  <path d="M17 7l-1.41 1.41L18.17 11H8v2h10.17l-2.58 2.58L17 17l5-5-5-5zM4 5h8V3H4c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h8v-2H4V5z" />
+                </svg>
+                Logout
+              </button>
+            ) : (
+              <button
+                onClick={() => navigate("/login")}
+                className="flex items-center gap-2 bg-red-800 text-white py-[14px] px-4 rounded-lg text-xs font-semibold tracking-wider uppercase hover:opacity-90 transition-opacity shrink-0 ml-2 font-cinzel"
+              >
+                <svg
+                  viewBox="0 0 24 24"
+                  fill="currentColor"
+                  width="18"
+                  height="18"
+                >
+                  <path d="M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z" />
+                </svg>
+                Login
+              </button>
+            )}
           </nav>
         </div>
       </div>
@@ -216,24 +252,59 @@ function Header({ isScrolled = false }) {
                 {item.label}
               </NavLink>
             ))}
-            {/* Login button - no gap after last route */}
-            <button
-              onClick={() => {
-                navigate("/login");
-                setMobileOpen(false);
-              }}
-              className="flex items-center gap-2 bg-red-800 text-white py-[12px] px-4 rounded-lg text-sm font-semibold tracking-wider uppercase hover:opacity-90 transition w-fit"
-            >
-              <svg
-                viewBox="0 0 24 24"
-                fill="currentColor"
-                width="20"
-                height="20"
+
+            {isLoggedIn && (
+              <NavLink
+                to="/my-profile"
+                onClick={() => setMobileOpen(false)}
+                className={({ isActive }) =>
+                  `font-cinzel py-1 text-white uppercase tracking-wide font-semibold text-lg transition ${
+                    isActive ? "text-white" : "hover:text-white/90"
+                  }`
+                }
               >
-                <path d="M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z" />
-              </svg>
-              LOGIN
-            </button>
+                MY PROFILE
+              </NavLink>
+            )}
+
+            {/* Login button - no gap after last route */}
+            {isLoggedIn ? (
+              <button
+                onClick={() => {
+                  handleLogout();
+                  setMobileOpen(false);
+                }}
+                className="flex items-center gap-2 bg-red-800 text-white py-[12px] px-4 rounded-lg text-sm font-semibold tracking-wider uppercase hover:opacity-90 transition w-fit font-cinzel"
+              >
+                <svg
+                  viewBox="0 0 24 24"
+                  fill="currentColor"
+                  width="20"
+                  height="20"
+                >
+                  <path d="M17 7l-1.41 1.41L18.17 11H8v2h10.17l-2.58 2.58L17 17l5-5-5-5zM4 5h8V3H4c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h8v-2H4V5z" />
+                </svg>
+                Logout
+              </button>
+            ) : (
+              <button
+                onClick={() => {
+                  navigate("/login");
+                  setMobileOpen(false);
+                }}
+                className="flex items-center gap-2 bg-red-800 text-white py-[12px] px-4 rounded-lg text-sm font-semibold tracking-wider uppercase hover:opacity-90 transition w-fit font-cinzel"
+              >
+                <svg
+                  viewBox="0 0 24 24"
+                  fill="currentColor"
+                  width="20"
+                  height="20"
+                >
+                  <path d="M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z" />
+                </svg>
+                Login
+              </button>
+            )}
           </div>
 
           {/* Social icons - bottom */}

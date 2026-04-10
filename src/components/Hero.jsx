@@ -10,12 +10,17 @@ import { RxCross1 } from "react-icons/rx";
 import heroBackground from "../assets/background.png";
 import aboutImg from "../assets/aboutImg.jpeg"
 import popup from "../assets/popup.jpg"
+const BASE_URL = import.meta.env.VITE_S3_BASE_URL;
+import { useHome } from "../contexts/HomeContext";
 
 function Hero() {
   const heroImg = IMAGES?.hero;
   const fallbackImg = heroBackground;
   const [showPromoPopup, setShowPromoPopup] = useState(true);
   const navigate = useNavigate();
+
+  const { homeData } = useHome();
+  console.log("homeData in Hero:", homeData?.hero); // Debugging log
 
   return (
     <div className="-mt-2 overflow-hidden">

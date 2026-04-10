@@ -26,17 +26,17 @@ export default function Login() {
   const handleLogin = async () => {
     setErrorMsg("");
     if (!form.password) {
-      setErrorMsg("PASSWORD IS REQUIRED");
+      setErrorMsg("Password Is Required");
       return;
     }
     if (!form.email.trim() && !form.phone_number.trim()) {
-      setErrorMsg("ENTER EMAIL OR PHONE");
+      setErrorMsg("Enter Email or Phone Number");
       return;
     }
     if (form.email.trim()) {
       const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
       if (!emailRegex.test(form.email)) {
-        setErrorMsg("INVALID EMAIL");
+        setErrorMsg("Invalid Email");
         return;
       }
     }
@@ -44,7 +44,7 @@ export default function Login() {
     if (form.phone_number) {
       const phoneRegex = /^[6-9]\d{9}$/;
       if (!phoneRegex.test(form.phone_number)) {
-        setErrorMsg("INVALID PHONE NUMBER");
+        setErrorMsg("Invalid Phone Number");
         return;
       }
     }
@@ -115,7 +115,7 @@ export default function Login() {
             onChange={handleChange}
             disabled={form.email} // Disable if email is entered
             placeholder="Enter mobile number"
-            className="w-full placeholder:text-gray-700 placeholder:md:text-lg placeholder:text-[18px] px-4 py-3 rounded-xl outline-none text-lg font-bold placeholder:font-normal"
+            className="w-full placeholder:text-gray-700 placeholder:md:text-lg placeholder:text-[18px] px-4 py-3 rounded-xl outline-none text-lg font-bold placeholder:font-normal disabled:opacity-100 disabled:cursor-not-allowed disabled:bg-white disabled:text-inherit"
           />
 
           {/* OR */}
@@ -130,7 +130,7 @@ export default function Login() {
             disabled={form.phone_number} // Disable if phone number is entered
             onChange={handleChange}
             placeholder="Enter email address"
-            className="w-full  placeholder:text-gray-700 placeholder:md:text-lg placeholder:text-[18px] px-4 py-3 rounded-xl outline-none placeholder:font-normal font-bold"
+            className="w-full placeholder:text-gray-700 placeholder:md:text-lg placeholder:text-[18px] px-4 py-3 rounded-xl outline-none text-lg font-bold placeholder:font-normal disabled:opacity-100 disabled:cursor-not-allowed disabled:bg-white disabled:text-inherit"
           />
 
           <input
@@ -143,7 +143,7 @@ export default function Login() {
 
           <p
             onClick={() => navigate("/forget-password")}
-            className="text-right text-white text-sm md:text-lg cursor-pointer hover:underline"
+            className="text-right text-white text-sm md:text-lg cursor-pointer mr-2"
           >
             Forget Password?
           </p>
@@ -151,16 +151,16 @@ export default function Login() {
           {/* LOGIN BUTTON */}
           <button
             onClick={handleLogin}
-            className="w-full bg-red-500 hover:bg-red-600 transition text-white py-3 rounded-md text-sm font-bold tracking-wide font-cinzel"
+            className="w-full bg-red-500 hover:bg-red-600 transition text-white py-3 rounded-lg text-sm font-bold tracking-wide font-cinzel"
           >
-            LOGIN
+            Login
           </button>
 
           <button
             onClick={() => navigate("/register")}
-            className="w-full bg-gray-700 hover:bg-gray-800 transition text-white py-3 rounded-md text-sm font-semibold tracking-wide font-cinzel"
+            className="w-full bg-gray-700 hover:bg-gray-800 transition text-white py-3 rounded-lg text-sm font-semibold tracking-wide font-cinzel"
           >
-            REGISTER NOW
+            Register Now
           </button>
         </div>
       </div>

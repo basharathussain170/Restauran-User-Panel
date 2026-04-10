@@ -6,10 +6,11 @@ import Reservation from "../components/Reservation";
 import FeaturedDishesh from "../components/FeaturedDishesh";
 import LatestNews from "../components/LatestNews";
 import Review from "../components/Review";
+import { HomeProvider } from "../contexts/HomeContext";
 
 export default function HomePage() {
   return (
-    <>
+    <HomeProvider>
       <Hero />
       <FeaturesSection />
       <OrderOnlineSection />
@@ -18,6 +19,6 @@ export default function HomePage() {
       <LatestNews />
       <Review/>
       {/* <AboutSection /> */}
-    </>
+    </HomeProvider>
   );
 }

@@ -35,26 +35,26 @@ export default function Register() {
       !form.password ||
       !form.confirm
     ) {
-      setErrorMsg("ALL FIELDS ARE REQUIRED");
+      setErrorMsg("All Fields Are Required");
       return;
     }
     // EMAIL VALIDATION
     const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
     if (!emailRegex.test(form.email)) {
-      setErrorMsg("INVALID EMAIL");
+      setErrorMsg("Invalid Email");
       return;
     }
 
     const phoneRegex = /^[6-9]\d{9}$/;
 
     if (!phoneRegex.test(form.phone_number)) {
-      setErrorMsg("INVALID PHONE NUMBER");
+      setErrorMsg("Invalid Phone Number");
       return;
     }
 
     if (form.password !== form.confirm) {
-      setErrorMsg("PASSWORDS DO NOT MATCH");
+      setErrorMsg("Passwords Do Not Match");
       return;
     }
 
@@ -66,7 +66,11 @@ export default function Register() {
         email: form.email,
         password: form.password,
       };
-
+      if(form?.password.length < 6){
+        setLoading(false);
+        setErrorMsg("Password must 6 characters");
+        return;
+      }
       const res = await registerUser(payload);
 
       console.log(res.data);
@@ -77,7 +81,7 @@ export default function Register() {
 
       setTimeout(() => {
         navigate("/verify-otp", {
-          state: { email: form.email },
+          state: { email: form.email, type: "register" },
         });
       }, 1000);
     } catch (err) {
@@ -151,16 +155,16 @@ export default function Register() {
 
           <button
             onClick={handleRegister}
-            className="w-full bg-red-500 hover:bg-red-600 transition text-white py-3  rounded-md text-base font-semibold tracking-wide font-cinzel"
+            className="w-full bg-red-500 hover:bg-red-600 transition text-white py-3  rounded-lg text-base font-semibold tracking-wide font-cinzel"
           >
-            REGISTER
+            Register
           </button>
 
           <button
             onClick={() => navigate("/login")}
-            className="w-full bg-gray-700 hover:bg-gray-800 transition text-white py-3 rounded-md text-base font-semibold tracking-wide font-cinzel"
+            className="w-full bg-gray-700 hover:bg-gray-800 transition text-white py-3 rounded-lg text-base font-semibold tracking-wide font-cinzel"
           >
-            LOGIN NOW
+            Login Now
           </button>
         </div>
       </div>
